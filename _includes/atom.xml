@@ -4,13 +4,1333 @@
  <title>hpc.social - Aggregated Personal Blog</title>
  <link href="https://hpc.social/atom.xml" rel="self"/>
  <link href="https://hpc.social/"/>
- <updated>2026-11-30T05:00:02-07:00</updated>
+ <updated>2026-12-01T12:41:05-07:00</updated>
  <id>https://hpc.social</id>
  <author>
    <name>hpc.social</name>
    <email>info@hpc.social</email>
  </author>
 
+ 
+ <entry>
+   <title>SC&apos;26 recap</title>
+   <link href="https://hpc.social/2026/sc-26-recap/"/>
+   <updated>2026-12-01T07:28:06-07:00</updated>
+   <id>https://hpc.social/2026/sc-26-recap</id>
+   <content type="html">&lt;p&gt;SC26, the premier community-run conference for large-scale scientific
+computing, was held last month and brought together more than 23,000
+attendees to Chicago. Although the start was unusually rocky on account
+of a &lt;a href=&quot;https://mast.hpc.social/@Shahin/117619540028131783&quot;&gt;nationwide
+grounding of flights&lt;/a&gt; and some &lt;a href=&quot;https://mast.hpc.social/@quinn/117620986168769397&quot;&gt;A/V issues&lt;/a&gt;
+at McCormick Place, this year&apos;s conference exceeded last year&apos;s
+attendance by over 40%, and sessions, hallways, and restaurants felt as
+packed as ever.&lt;span&gt;&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;&lt;/p&gt;
+&lt;div class=&quot;separator&quot; style=&quot;clear: both; text-align: center;&quot;&gt;&lt;figure&gt;&lt;/figure&gt;&lt;/div&gt;
+&lt;p&gt;This year was also the busiest I&apos;ve ever been personally. Speaking
+engagements, business meetings, personal get-togethers, and other
+obligations left me with just a few hours across the whole week to walk
+the floor.&lt;/p&gt;
+&lt;div class=&quot;separator&quot; style=&quot;clear: both; text-align: center;&quot;&gt;&lt;figure&gt;&lt;figcaption class=&quot;image-caption&quot;&gt;With so few open slots, I mostly saw the slice of SC26 I had picked in advance.&lt;/figcaption&gt;&lt;/figure&gt;&lt;/div&gt;
+&lt;p&gt;Because I had to carefully pick which sessions I attended, I wound up
+only seeing a slice of the conference that I had pre-selected; I didn&apos;t
+have nearly as much opportunity to wander and see what was top-of-mind
+across the community. The following notes are biased by what I went
+looking for this year as a result. And because I work at VAST Data, I
+tried to focus on understanding how far along the HPC and scientific
+computing communities are in finding productive ways to support and use
+AI.&lt;/p&gt;
+&lt;p&gt;The short answer is that the community is further along than I
+expected in some ways and further behind in others. Agents showed up on
+HPC systems before most centers were ready for them, and the scramble to
+deal with them is forcing centers to adopt practices that the cloud and
+AI industries settled on years ago. Meanwhile, many centers have jumped
+into serving AI to their users faster than I would have guessed, but
+much of the enthusiasm I saw lacked a clear direction, and a few of the
+choices I heard about worry me. I&apos;ve organized my notes roughly as
+follows.&lt;/p&gt;
+&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://blog.glennklockwood.com/feeds/posts/default/-/hpc?alt=rss#agents-are-everywhere&quot;&gt;Agents are everywhere&lt;/a&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://blog.glennklockwood.com/feeds/posts/default/-/hpc?alt=rss#thinking-tactically&quot;&gt;Thinking tactically&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://blog.glennklockwood.com/feeds/posts/default/-/hpc?alt=rss#thinking-strategically&quot;&gt;Thinking strategically&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://blog.glennklockwood.com/feeds/posts/default/-/hpc?alt=rss#are-agents-doing-science&quot;&gt;Are agents doing science?&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://blog.glennklockwood.com/feeds/posts/default/-/hpc?alt=rss#hpc-is-slowly-modernizing&quot;&gt;HPC is slowly modernizing&lt;/a&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://blog.glennklockwood.com/feeds/posts/default/-/hpc?alt=rss#security-and-identity&quot;&gt;Security and identity&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://blog.glennklockwood.com/feeds/posts/default/-/hpc?alt=rss#inference-as-a-service&quot;&gt;Inference as a service&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://blog.glennklockwood.com/feeds/posts/default/-/hpc?alt=rss#trouble-on-the-horizon&quot;&gt;Trouble on the horizon&lt;/a&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://blog.glennklockwood.com/feeds/posts/default/-/hpc?alt=rss#the-cost-of-free-inference&quot;&gt;The cost of free inference&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://blog.glennklockwood.com/feeds/posts/default/-/hpc?alt=rss#data-devaluation&quot;&gt;Data devaluation&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://blog.glennklockwood.com/feeds/posts/default/-/hpc?alt=rss#human-token-generators&quot;&gt;Human token generators&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://blog.glennklockwood.com/feeds/posts/default/-/hpc?alt=rss#technology-potpourri&quot;&gt;Technology potpourri&lt;/a&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://blog.glennklockwood.com/feeds/posts/default/-/hpc?alt=rss#top500-didnt-change&quot;&gt;Top500 didn&apos;t change&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://blog.glennklockwood.com/feeds/posts/default/-/hpc?alt=rss#vera-is-fine&quot;&gt;Vera is fine&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://blog.glennklockwood.com/feeds/posts/default/-/hpc?alt=rss#amd-was-right&quot;&gt;AMD was right&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://blog.glennklockwood.com/feeds/posts/default/-/hpc?alt=rss#the-exhibit-hall&quot;&gt;The exhibit hall&lt;/a&gt;&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://blog.glennklockwood.com/feeds/posts/default/-/hpc?alt=rss#whos-exhibiting&quot;&gt;Who&apos;s exhibiting&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://blog.glennklockwood.com/feeds/posts/default/-/hpc?alt=rss#notable-booths&quot;&gt;Notable booths&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://blog.glennklockwood.com/feeds/posts/default/-/hpc?alt=rss#personal-stuff&quot;&gt;Personal stuff&lt;/a&gt;&lt;/li&gt;&lt;li&gt;&lt;a href=&quot;https://blog.glennklockwood.com/feeds/posts/default/-/hpc?alt=rss#parting-thoughts&quot;&gt;Parting thoughts&lt;/a&gt;&lt;/li&gt;&lt;/ul&gt;
+&lt;h2 id=&quot;agents-are-everywhere&quot;&gt;Agents are everywhere&lt;/h2&gt;
+&lt;p&gt;More than any other topic, this year felt like the year of agents at
+SC. There were at least nine sessions in the main program specifically
+about agentic computing, and I know of at least one off-site event
+dedicated to the topic as well. Every agentic computing session I
+attended was quite full, and at least one session I tried to attend was
+at capacity and turning attendees away.&lt;/p&gt;
+&lt;p&gt;The level of discourse around agents went beyond the superficial
+discussions of years past as well. Rather than opine about vague topics
+like &quot;will agents be useful?,&quot; the strongest talks presented
+quantitative findings and spoke of concrete challenges. And audience
+members had specific questions about implementation. However, I was
+still surprised by how wide of a spread there was in general readiness
+for agents. Some of the most sophisticated HPC centers were the least
+prepared, while some midrange centers whose average user skews less
+experienced had the most experience dealing with agents in
+production.&lt;/p&gt;
+&lt;p&gt;Most of what I heard about how HPC centers are handling agents fell
+into one of two broad categories:&lt;/p&gt;
+&lt;ol type=&quot;1&quot;&gt;
+&lt;li&gt;&lt;strong&gt;Thinking tactically&lt;/strong&gt;: Users have begun running
+Claude Code and Codex on HPC systems on their own, which caught HPC
+centers off guard. Now those centers are having to catch up by deploying
+mitigating policies and technologies.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Thinking strategically&lt;/strong&gt;: Centers are thinking
+through the requirements to enable agent harnesses (like Claude Code)
+specifically for scientific computing and are proactively developing the
+tools that will be required to support them.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Those centers taking a tactical approach are struggling to keep up
+and being forced to modernize to support the tools their users are
+bringing, while those thinking strategically are speculating as to what
+users will want to use and planning infrastructure for that. And many
+centers are doing both: trying to deal with the unexpected challenges of
+agents everywhere today, while also trying to build a better future. Of
+everyone with whom I spoke though, nobody in the HPC community seemed as
+ready as industry has been.&lt;/p&gt;
+&lt;h3 id=&quot;thinking-tactically&quot;&gt;Thinking tactically&lt;/h3&gt;
+&lt;p&gt;One of my favorite technical talks of the week was &lt;a href=&quot;https://sc26.conference-program.com/presentation/?id=ws_aaihpc124&amp;amp;sess=sess120&quot;&gt;Towards
+Efficient HPC Systems for Agents: Challenges and Opportunities&lt;/a&gt;, a
+talk based on an &lt;a href=&quot;https://arxiv.org/html/2609.38723v1&quot;&gt;eponymous
+paper by Zheng et al. from Harvard&lt;/a&gt;. It was a standard workload
+analysis paper, but the authors focused on quantifying the differences
+between agents and humans on HPC systems by sampling login node process
+tables at a 5 Hz frequency. By inspecting the child processes from
+harnesses and tty shells, they found all sorts of interesting ways in
+which agents behave differently from people in HPC environments. For
+example, agents are far more abusive towards file systems and perform
+49× more invocations of file utilities:&lt;/p&gt;
+&lt;div class=&quot;separator&quot; style=&quot;clear: both; text-align: center;&quot;&gt;&lt;figure&gt;&lt;figcaption class=&quot;image-caption&quot;&gt;Agents invoked file utilities 49× more often than humans, treating shared login nodes and file systems like a laptop.&lt;/figcaption&gt;&lt;/figure&gt;&lt;/div&gt;
+&lt;p&gt;In addition, agents performed 7.9× more tree walks and 5.9× more
+recursive greps (&lt;code&gt;grep -r&lt;/code&gt;) than humans. This isn&apos;t a
+surprise when you realize the models behind these agent harnesses were
+fine-tuned on traces from human developers working on laptops and
+reinforced in VM sandboxes with no shared resources. They were never
+taught how to use shared resources like login nodes and parallel file
+systems in the way that HPC users have been trained, so their default
+behavior is to treat a supercomputer like a laptop or a VM.&lt;/p&gt;
+&lt;p&gt;This isn&apos;t just a property of Harvard&apos;s research users. AMD presented
+on &lt;a href=&quot;https://sc26.conference-program.com/presentation/?id=ws_hppss103&amp;amp;sess=sess124&quot;&gt;running
+AI for science on AMD supercomputers&lt;/a&gt; at the &lt;a href=&quot;https://hppss.github.io/SC26/&quot;&gt;High Performance Python for Science
+at Scale&lt;/a&gt; workshop, and its list of lessons learned on the &lt;a href=&quot;https://www.olcf.ornl.gov/olcf-resources/compute-systems/lux/&quot;&gt;Lux
+supercomputer at Oak Ridge&lt;/a&gt; boiled down to &quot;Lustre is incompatible
+with how AI workloads interact with storage:&quot;&lt;/p&gt;
+&lt;div class=&quot;separator&quot; style=&quot;clear: both; text-align: center;&quot;&gt;&lt;figure&gt;&lt;figcaption class=&quot;image-caption&quot;&gt;Harvard&apos;s findings aren&apos;t unique: AMD&apos;s lessons from running AI on ORNL&apos;s Lux mostly come down to keeping small files off Lustre.&lt;/figcaption&gt;&lt;/figure&gt;&lt;/div&gt;
+&lt;p&gt;I don&apos;t say all this to dunk on Lustre though. Lustre (and other
+traditional parallel file systems) was simply designed for
+bulk-synchronous workloads like simulation (and model training) rather
+than the highly interactive exploration that agents are doing. It may be
+possible to instruct agents and harnesses to treat parallel file systems
+gingerly, just as we have trained HPC users to. But whether it is better
+to teach agents to behave like human users or to outfit HPC systems with
+more agent-friendly data interfaces is a separate question.&lt;/p&gt;
+&lt;p&gt;The Harvard work showed other ways in which agents interact with
+supercomputers too. For example, 29% of their CPU hours and 43% of their
+GPU hours are consumed by jobs submitted by agents. Zheng also found
+that, at Harvard, agents cancel batch jobs 5× more than humans do as
+well. This finding was reinforced by Rafael Ferreira da Silva at &lt;a href=&quot;https://lnkd.in/p/gNFzf27w&quot;&gt;VAST&apos;s off-site breakfast panel&lt;/a&gt;,
+where he shared the observation that agents happily submit the same job
+to all available queues on a supercomputer to give the job the best
+chance of launching quickly. Once one copy starts, the rest get
+cancelled.&lt;/p&gt;
+&lt;p&gt;Anecdotes of similar behavior cropped up throughout the week, and
+they all point to a short-term issue where agent harnesses simply aren&apos;t
+aligned in the same way that human users are. Humans tend not to submit
+a single job to all queues concurrently, because doing so increases the
+cognitive burden of managing redundant effort and increases the
+likelihood of getting a nasty email from the HPC facility&apos;s user support
+folks. Agents, by comparison, are built to track multiple concurrent
+tasks and react to them as they complete. Agents also don&apos;t experience
+the penalties of their actions; like an ill-trained user, they don&apos;t
+realize that running &lt;code&gt;squeue&lt;/code&gt; five times a second will slow
+down the scheduler for everyone.&lt;/p&gt;
+&lt;p&gt;What are the solutions then?&lt;/p&gt;
+&lt;p&gt;This question came up in a few different contexts, and this is where
+readiness revealed itself as a spectrum.&lt;/p&gt;
+&lt;ol type=&quot;1&quot;&gt;
+&lt;li&gt;The least-prepared centers claimed that their users were not running
+agent harnesses at all. Given how pervasive this issue was across
+university and national HPC facilities, I believe these places lack the
+observability infrastructure to understand that they have a problem
+brewing.&lt;/li&gt;
+&lt;li&gt;The minimum bar seems to be supplying &lt;a href=&quot;https://docs.nersc.gov/development/coding-agents/claude-code/#claudemd&quot;&gt;site-managed
+instructions&lt;/a&gt; (like CLAUDE.md) and skill repositories. During the &lt;a href=&quot;https://sc26.conference-program.com/presentation/?id=miscp120&amp;amp;sess=sess124&quot;&gt;Benchmarking
+Agentic Science and the Future Role of Python&lt;/a&gt; panel at HPPSS, Rollin
+Thomas from NERSC said they are &quot;experimenting with educating users and
+providing them with skills files to teach agents how to be good citizens
+on the HPC system. And to a degree, that has worked. The cool thing is
+that they listen better than users do, and they actually read the
+documentation.&quot; This is ultimately still only advising, not enforcing,
+good behavior.&lt;/li&gt;
+&lt;li&gt;Some centers like NCSA and NERSC are using cgroups to limit the
+resources that agent harnesses can use on login nodes, and both are
+pursuing containerized login nodes to further isolate users and their
+agents from each other. However, there are no cgroups for I/O, and
+agents can still exhaust resources in weird ways. For example, one
+center found that Codex coordinates via SQLite, and when agent harnesses
+are load-balanced across multiple login nodes, they can fill up nodes&apos;
+entire process tables with agent tasks that are blocking on a single
+locked SQLite database. This also does nothing to stop misuse of other
+shared resources like &lt;a href=&quot;https://www.glennklockwood.com/garden/slurm&quot;&gt;Slurm&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;The most prepared centers with whom I spoke were in industry and
+don&apos;t expose their clusters using the old HPC-style shared login nodes
+at all. Instead, each user gets their own virtual machine (a dev box)
+from which they can submit workflows that ultimately get orchestrated
+through Kubernetes. By extension, if users use agent harnesses, they are
+limited to the resources (whether they be memory or process counts)
+available on the VM and cannot affect other users. This method works the
+best because it aligns with the way in which harnesses like Codex and
+Claude Code were designed to be used.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;Like I wrote earlier though, these are all the tactical
+considerations of dealing with the reality that users are going to bring
+their own agents regardless of whether HPC centers support them or not.
+The more interesting discussion wasn&apos;t how centers are going to cope
+with agents in the near term; rather, it was hearing how different
+centers were thinking about enabling agents specifically for scientific
+discovery in the long term.&lt;/p&gt;
+&lt;h3 id=&quot;thinking-strategically&quot;&gt;Thinking strategically&lt;/h3&gt;
+&lt;p&gt;Supporting today&apos;s agent harnesses is only the first of several hills
+between where the HPC community is today and where agents can really
+improve scientific productivity in the future. The tactical challenges
+arise because users are bringing their own tools with them, not because
+HPC centers are taking an opinionated position on the best way to
+support or provide agentic capabilities. HPC centers are on their back
+foot trying to catch up with these rapidly changing demands.&lt;/p&gt;
+&lt;p&gt;Fewer speakers talked about what lies ahead in supporting agents at
+scale, but two stuck out to me.&lt;/p&gt;
+&lt;p&gt;First, Avinash Maurya from Argonne presented &lt;a href=&quot;https://docs.google.com/presentation/d/1ZejCTE-Kq0fUeVGAmCfB35M2DCotVbIiKYNz9WegluM/edit?slide=id.h542b940ca0502cf3_2_7#slide=id.h542b940ca0502cf3_2_7&quot;&gt;a
+vision paper for agentic memory&lt;/a&gt; at the inaugural &lt;a href=&quot;https://ornl.github.io/events/agenticai4hpc2026/&quot;&gt;AgenticAI4HPC
+workshop&lt;/a&gt; (recording &lt;a href=&quot;https://sc26.conference-program.com/presentation/?id=ws_aaihpc130&amp;amp;sess=sess120&quot;&gt;here&lt;/a&gt;)
+that did a great job of showing how many different modalities of data
+access are required to support agentic workflows:&lt;/p&gt;
+&lt;div class=&quot;separator&quot; style=&quot;clear: both; text-align: center;&quot;&gt;&lt;figure&gt;&lt;figcaption class=&quot;image-caption&quot;&gt;Today&apos;s agents keep their state in four separate stores, an approach that won&apos;t scale to thousands of agents doing science.&lt;/figcaption&gt;&lt;/figure&gt;&lt;/div&gt;
+&lt;p&gt;In the harnesses that most people use (like Codex and Claude Code),
+these modalities are wrapped up in simple data formats like SQLite,
+Markdown, and JSON. These formats work at laptop scale, just like how
+&lt;code&gt;ls -R&lt;/code&gt; and &lt;code&gt;find /&lt;/code&gt; work at laptop scale. But
+what Maurya pointed out, and what is under-appreciated in production HPC
+centers today, is that today&apos;s simplistic solutions to managing agent
+memory and state will not scale to the degrees required to throw
+thousands of agents at complex scientific problems.&lt;/p&gt;
+&lt;p&gt;I agreed with just about everything in Maurya&apos;s presentation. &lt;a href=&quot;https://www.glennklockwood.com/garden/agentic-runtime&quot;&gt;Agentic
+runtimes&lt;/a&gt; will require data services that deliver multiple modalities
+(blocks, objects, files) with multiple lifetimes (ephemeral to
+immutable) and performance optima (latency- to bandwidth-optimized), and
+stitching together services to address these four types of agent state
+wastes resources in each of them. The one thing I&apos;d add is that parts of
+this aren&apos;t open research questions; some platforms (albeit proprietary)
+already realize most aspects of the unified agent state his presentation
+envisioned.&lt;/p&gt;
+&lt;p&gt;Another &lt;a href=&quot;https://sc26.conference-program.com/presentation/?id=misc199&amp;amp;sess=sess124&quot;&gt;talk
+by Rafael Ferreira da Silva&lt;/a&gt; at the &lt;a href=&quot;https://hppss.github.io/SC26/&quot;&gt;HPPSS workshop&lt;/a&gt; had similarly
+strong insights about the needs of agentic workflows at scale from the
+&lt;a href=&quot;https://www.glennklockwood.com/garden/genesis&quot;&gt;Genesis
+Mission&apos;s&lt;/a&gt; perspective. Among other things, his talk presented five
+points of strain between steps in the process of agentic discovery.
+Based on my experience, all of them felt valid, but this one struck me
+as a major blind spot across many of the conversations I&apos;ve had around
+agentic workflows:&lt;/p&gt;
+&lt;div class=&quot;separator&quot; style=&quot;clear: both; text-align: center;&quot;&gt;&lt;figure&gt;&lt;figcaption class=&quot;image-caption&quot;&gt;Recording everything agents do costs under 1% of runtime, but HPC centers still lack the identity infrastructure to govern them.&lt;/figcaption&gt;&lt;/figure&gt;&lt;/div&gt;
+&lt;p&gt;Most HPC centers understand the longer-term challenges that agents
+will bring, but they don&apos;t yet understand how those challenges will
+demand new capabilities of the infrastructure surrounding their
+next-generation supercomputers. In the above example, Ferreira da Silva
+pointed out that recording the audit logs of agent behavior is easy, but
+applying governance policies and acting upon that massive amount of data
+is not.&lt;/p&gt;
+&lt;p&gt;Though he didn&apos;t prescribe specific solutions, the implication is
+that agents will need more than a simple file system or object store for
+audit trails. They will need structured stores that support the routine
+querying of agent traces, real-time examination of agent actions to
+ensure governance, and the ability to react to these observations by
+altering runtime policy to kneecap agents at the infrastructure layer.
+After all, what good is having all agents generating detailed traces of
+everything they do if the only way to examine them is by grepping a flat
+file every five minutes?&lt;/p&gt;
+&lt;p&gt;Today, this problem isn&apos;t really the HPC center&apos;s to solve, because
+users are bringing their own agents to HPC systems. A user who wants to
+use Claude Code runs it on their laptop and lets it ssh into a login
+node on their behalf. That user owns both the account and the machine on
+which the harness runs, so observability and governance fall entirely on
+them. The HPC center providing the login nodes (and the supercomputer
+behind them) can only gain insight into agent behavior by doing what
+Harvard did: sampling process tables. And they have no real way to
+govern agent behavior.&lt;/p&gt;
+&lt;p&gt;Ferreira da Silva&apos;s talk was one of few that acknowledged that
+supporting agent-driven science will require HPC facilities to own more
+of the infrastructure that sits between agents and supercomputers. This
+means going beyond recognizing the principles that audit and policy
+capabilities must exist, and it means pairing traditional HPC
+infrastructure (like Slurm-scheduled GPU clusters and parallel file
+systems) with non-traditional infrastructure like immutable storage,
+analytical databases, and vector indices.&lt;/p&gt;
+&lt;p&gt;Some centers already own pieces of that in-between layer. Folks from
+(or formerly from...) both NERSC and CSCS presented their centers&apos; APIs
+for interacting with systems without relying on ssh (&lt;a href=&quot;https://docs.nersc.gov/services/sfapi/&quot;&gt;Superfacility API&lt;/a&gt; and
+&lt;a href=&quot;https://docs.cscs.ch/access/firecrest/&quot;&gt;FirecREST&lt;/a&gt;,
+respectively), and at the &lt;a href=&quot;https://sc26.conference-program.com/presentation/?id=bof201&amp;amp;sess=sess407&quot;&gt;BoF
+on inference services and agents&lt;/a&gt;, CSCS described how it is going
+further by developing MCP interfaces for its supercomputers.&lt;/p&gt;
+&lt;p&gt;However, there are still big gaps between this strategic thinking and
+its execution across the community. For example, the &lt;a href=&quot;https://hpc.llnl.gov/ats-6-draft-technical-requirements&quot;&gt;draft
+requirements for Lawrence Livermore&apos;s follow-on to El Capitan and the
+DOE&apos;s next flagship classified system, dubbed ATS-6&lt;/a&gt;, came out right
+before SC26 and described broad ambitions to support agentic science. To
+its credit, the draft has requirements to support persistent workflow
+services, which is a step toward the facility owning more of the layer
+between users and the machine. Yet, its actual data infrastructure
+requirements are limited to the traditional unstructured storage (file,
+object, block) that HPC and cloud have been using for decades, and they
+are disconnected from the agentic state requirements presented by
+Maurya.&lt;/p&gt;
+&lt;h3 id=&quot;are-agents-doing-science&quot;&gt;Are agents doing science?&lt;/h3&gt;
+&lt;p&gt;There was lots of talk about how centers have been thinking about and
+reacting to agents, but equally important is what agents are actually
+being used for. Are they enabling new science, or are they just speeding
+up things that scientists were already doing?&lt;/p&gt;
+&lt;p&gt;I found many of the talks presented at the &lt;a href=&quot;https://ornl.github.io/events/agenticai4hpc2026/&quot;&gt;AgenticAI4HPC
+workshop&lt;/a&gt; and similar sessions weren&apos;t really about agents doing
+science; they were more about how agent harnesses are being used to
+improve general productivity in tasks like code development. Practical
+work, but not fundamental to science.&lt;/p&gt;
+&lt;p&gt;It seemed like the state of the art for applying agents to solve
+scientific problems is using them to generate hypotheses very quickly.
+For example, &lt;a href=&quot;https://sc26.conference-program.com/presentation/?id=ws_aaihpc117&amp;amp;sess=sess120&quot;&gt;some
+work out of Livermore&lt;/a&gt; found that although proprietary &lt;a href=&quot;https://www.glennklockwood.com/garden/frontier-model&quot;&gt;frontier
+models&lt;/a&gt; can broadly reason about designing chemicals, they aren&apos;t
+good at applying specific constraints of reality to the new chemicals
+they may propose. The core finding of the talk was that augmenting
+general-purpose frontier LLMs with domain-specific tools got much better
+results in the domain of proposing new molecules. But success was
+measured by how the designs scored against property predictors and how
+accurately the system predicted synthesis outcomes; whether any of these
+molecules are actually worth making was never addressed.&lt;/p&gt;
+&lt;p&gt;A talk on Friday put a finer point on this question of utility by &lt;a href=&quot;https://sc26.conference-program.com/presentation/?id=ws_tpw130&amp;amp;sess=sess149&quot;&gt;comparing
+how a traditional team of scientists and a single scientist driving a
+multi-agent system&lt;/a&gt; each extracted novel findings from the massive &lt;a href=&quot;https://arxiv.org/abs/2510.03557v1&quot;&gt;Frontier-E cosmological
+simulation&lt;/a&gt;. This work found that humans and agents were good and bad
+at complementary aspects of discovery: the agentic system was heavily
+influenced by prior information (past papers, documented knowledge, new
+methods), while the human team was heavily influenced by intuition and
+found loose relationships that were more creative but not as
+quantitatively compelling. Both humans and agents did overlap in their
+findings in many cases, but I saw their approaches as complementary, not
+competing.&lt;/p&gt;
+&lt;p&gt;In the cases I saw at SC, the LLMs&apos; shortcomings came down to missing
+context. These agentic systems appear to be gluing together powerful but
+nonspecific reasoning backbones (the frontier LLMs) and all of the
+context that must be injected into the prompt to fully specify the
+scientific challenge, its exigencies, and how solutions can be
+validated. I didn&apos;t see anything agentic that was strongly
+science-specific; tools were simply either providing scientific context
+from external sources or running generated code to validate
+reasoning.&lt;/p&gt;
+&lt;p&gt;If this continues to hold, the science-specific part of agentic
+science lives in the context and validation at either end of inference,
+not within the model itself. This underscores the importance of the data
+infrastructure and services surrounding models and agents that Maurya
+outlined. Reasoning appears to be on track to being commoditized, and
+all of the domain-specific expertise lies in how efficiently context can
+be assembled into prompts on the input side and how quickly results can
+be validated on the output side.&lt;/p&gt;
+&lt;h2 id=&quot;hpc-is-slowly-modernizing&quot;&gt;HPC is slowly modernizing&lt;/h2&gt;
+&lt;p&gt;Stepping back from agents, I think the split I saw between tactical
+and strategic thinking is actually a symptom of a larger tension: the
+HPC community is having to modernize to meet standards that were
+developed largely without its input. Whereas the HPC community has
+largely been able to decide its own way of running systems for decades,
+the AI community&apos;s approach to infrastructure largely came up from the
+world of running scalable web services and a very different way of
+thinking. Demands from users are pushing centers to be more AI-like in
+their approach, and the tactical ways of addressing agents on login
+nodes are just one example of that.&lt;/p&gt;
+&lt;p&gt;The way this modernization presented itself at SC was distinct from
+&lt;a href=&quot;https://blog.glennklockwood.com/2026/07/isc26-recap.html#sovereignty-is-forcing-modernization&quot;&gt;how
+it was discussed at ISC&lt;/a&gt; six months ago. Whereas Europe seemed to
+embrace modernization proactively, the US seems to be accepting it more
+begrudgingly. The broad motives at SC were less clear, but it seemed
+less about modernizing because it is the right thing and more about
+modernizing because higher powers (whether they be funders or market
+forces) were requiring it.&lt;/p&gt;
+&lt;h3 id=&quot;security-and-identity&quot;&gt;Security and identity&lt;/h3&gt;
+&lt;p&gt;The topic of security and identity has long been handled only at the
+perimeter of the walled gardens that are supercomputers. The security
+posture at most centers that I&apos;ve accessed has assumed that if you had
+ssh access to a login node, you were generally trusted anywhere within
+the infrastructure. That seems to be changing quickly in large part due
+to different aspects of AI, and it showed up at SC in discussions about
+both identity and security.&lt;/p&gt;
+&lt;p&gt;Identity came up in several sessions, and about half of that
+discussion centered on the ideological questions around accountability
+when agents spawn agents and cause problems on systems, as I hinted at
+in the governance discussion above. The other half was around the need
+to federate resources, which was more interesting.&lt;/p&gt;
+&lt;p&gt;There is a trend in the US of aggregating HPC resources, with the DOE
+making a lot of noise about creating its own distributed &lt;a href=&quot;https://docs.amsc.energy.gov/&quot;&gt;American Science Cloud&lt;/a&gt; (or
+&lt;em&gt;AmSC&lt;/em&gt;), and the &lt;a href=&quot;https://www.glennklockwood.com/garden/tags/usa/nsf&quot;&gt;NSF&lt;/a&gt; moving
+to a model where it is funding &lt;a href=&quot;https://www.nsf.gov/news/new-nsf-state-regional-ai-infrastructure-hubs-will-power-ai&quot;&gt;State
+and Regional AI Infrastructure Hubs&lt;/a&gt; that require universities and
+states to work together. Though the NSF has had a long history of
+federated identity going back to at least the days of TeraGrid, it seems
+like &lt;a href=&quot;https://www.glennklockwood.com/garden/amsc&quot;&gt;AmSC&lt;/a&gt; is
+finally forcing some degree of unified identity across the DOE HPC
+facilities. That said, it seems like universities are actually ahead of
+where the big DOE labs are on this front, and everything that I saw
+still treats some LDAP or AD system as the system of record, with more
+modern IAM being bolted on top. This relationship complicates many of
+the essential capabilities of a modern system, such as service
+principals and delegated access, and these centers&apos; systems of record
+will have to change eventually.&lt;/p&gt;
+&lt;p&gt;As for security, I didn&apos;t get to attend any sessions specifically
+about it, but it still cropped up in hallway conversations this year,
+which hasn&apos;t been the norm for me. A couple of people at major HPC
+facilities told me their primary concern was protecting themselves
+against agent-driven attacks and agent-discovered CVEs, given how easily
+external threats can now pound on the outside of these walled gardens
+until something cracks.&lt;/p&gt;
+&lt;p&gt;Like with other dimensions of modernization, though, centers and
+speakers represented a broad range of security readiness, and this was
+most obvious at a &lt;a href=&quot;https://sc26.conference-program.com/presentation/?id=bof173&amp;amp;sess=sess380&quot;&gt;BoF
+on confidential computing&lt;/a&gt;, which I attended since it intersects with
+&lt;a href=&quot;https://www.vastdata.com/blog/introducing-vast-dataenclave-confidential-ai-for-sensitive-data-and-proprietary-models?utm_medium=Social&amp;amp;utm_source=Glenn&quot;&gt;something
+I&apos;ve been working on at VAST&lt;/a&gt;. The panelists&apos; perspectives ranged
+from &quot;we only do open science so we are not worried about privacy&quot; to
+&quot;we had to solve this so a frontier lab could run on GPUs operated by
+their competitor.&quot;&lt;/p&gt;
+&lt;p&gt;At the top end of readiness, I was glad to see NVIDIA acknowledge
+that scaling out confidential AI remains an open challenge it is still
+working on. For example, NVIDIA&apos;s CJ Newburn shared this slide which
+acknowledges the growing complexity of providing a secure domain that
+spans CPUs, GPUs, scale-up switches and scale-out switches:&lt;/p&gt;
+&lt;div class=&quot;separator&quot; style=&quot;clear: both; text-align: center;&quot;&gt;&lt;figure&gt;&lt;figcaption class=&quot;image-caption&quot;&gt;At the leading edge, NVIDIA acknowledges that confidential computing across scale-out networks remains an open problem.&lt;/figcaption&gt;&lt;/figure&gt;&lt;/div&gt;
+&lt;p&gt;But the discussion that followed largely fell back to generic
+discussion of security around AI infrastructure rather than the specific
+challenges of confidential computing. To me, this signaled that it will
+be years before the scientific computing world (or the open science
+world) gets to where the AI industry is today in terms of needing secure
+compute.&lt;/p&gt;
+&lt;h3 id=&quot;inference-as-a-service&quot;&gt;Inference as a service&lt;/h3&gt;
+&lt;p&gt;At the other extreme, I was surprised to find out how quickly many
+HPC centers have embraced being software-as-a-service providers for AI.
+In a &lt;a href=&quot;https://sc26.conference-program.com/presentation/?id=bof201&amp;amp;sess=sess407&quot;&gt;BoF
+on providing inference services&lt;/a&gt;, representatives from HPC centers
+around the world spoke about how they were retrofitting their old &lt;a href=&quot;https://www.glennklockwood.com/garden/processors/a100&quot;&gt;A100&lt;/a&gt;
+GPUs to serve frontier open models to their user communities, and how
+in-demand these services were. The software stacks and techniques they
+were using were right up there with what I&apos;d expect from commercial GPU
+cloud providers, and I came away with a few new insights.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;First, these services are largely being built on ancient
+GPUs&lt;/strong&gt; that have been written off by the commercial AI community.
+Many (most?) speakers started with clusters of old A100 GPUs and were
+applying multi-node inference and offloading to squeeze LLMs into quanta
+of 40 GB or 80 GB of HBM; for example, Jülich serves Kimi K3.1 Pro using
+64× A100 GPUs from the otherwise-defunct &lt;a href=&quot;https://apps.fz-juelich.de/jsc/hps/juwels/booster-overview.html&quot;&gt;JUWELS
+Booster&lt;/a&gt;. Alexandre Strube from Jülich made the compelling case that
+these GPUs are still useful for model serving at the hardware level, and
+getting today&apos;s leading open models to run on them is mostly a matter of
+software.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Second, many speakers appreciated the importance of &lt;a href=&quot;https://www.glennklockwood.com/garden/kv-cache&quot;&gt;KV
+cache&lt;/a&gt;&lt;/strong&gt; to a degree beyond what I expected from the
+scientific community. KV cache offloading is so specific to economically
+serving &lt;a href=&quot;https://www.glennklockwood.com/garden/transformer&quot;&gt;transformers&lt;/a&gt;
+that I had gone into SC assuming that few would care about it. What I
+didn&apos;t realize is how motivated research institutions are to find cheap
+tokens wherever they can. Anything that can generate tokens at a cost
+lower than public API pricing from Anthropic or OpenAI seemed to be
+extremely valuable to the people attending this BoF, and using KV cache
+offload to multiplex more concurrent users on the same pool of GPUs is
+one way tokens can be generated more cheaply.&lt;/p&gt;
+&lt;p&gt;That said, some of the details disclosed by the participants
+suggested that HPC centers are still in the early days; while they
+understand the importance of KV cache offload, they are still only
+offloading to node-local resources like host DRAM, even when serving
+models with context windows approaching a million tokens. Nobody said
+they were yet offloading to a global tier, which becomes advantageous
+for long-context work (like agentic coding) and extreme concurrency
+(like oversubscribed GPUs). But I had a surprising number of
+conversations outside of this BoF on the topic of improving KV cache
+infrastructure to lower the cost of serving inference using existing GPU
+clusters being refitted for AI after a life serving traditional
+simulation.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Third, centers are struggling to understand what they are
+doing as a business&lt;/strong&gt;. A surprising amount of time at the BoF was
+spent arguing about appropriate billing models for these inference
+services. Should they charge by node hours, when a single node might be
+shared by dozens of concurrent inference sessions? Should they charge by
+the token, when the cost to generate a token can vary wildly? There was
+no consensus, and because these inference services are running on &quot;free&quot;
+A100 GPUs, they are being delivered as a free service at present.&lt;/p&gt;
+&lt;p&gt;Having been a product manager for cloud services in the past, I was
+surprised by how unfamiliar the attendees and speakers seemed with the
+basics of cloud pricing despite effectively being cloud service
+providers through these inference services. At its core, getting in the
+right ballpark on how to price a service like this only needs a few
+basic inputs:&lt;/p&gt;
+&lt;ol type=&quot;1&quot;&gt;
+&lt;li&gt;Start with what it costs to own and run the system over its service
+life. If you have an A100 cluster and plan to run it for five years,
+that&apos;s the purchase price of the cluster plus five years of power to run
+it. If the hardware is already paid for, as with these &quot;free&quot; A100s, you
+might leave out the purchase price, but the power still isn&apos;t free.&lt;/li&gt;
+&lt;li&gt;If you want to get fancy, you can add in other costs as well: staff,
+fractions of supporting infrastructure (e.g., the networking required to
+get from the cluster to the Internet), and whatever else. Put as much or
+as little effort in as you want.&lt;/li&gt;
+&lt;li&gt;Add in opportunity cost if you&apos;d like. This is what else you could
+be doing with that money and power if you weren&apos;t running an inference
+service. For &quot;free&quot; GPUs at an HPC center, this may be the biggest term
+of all, since every GPU hour spent serving tokens is a GPU hour that
+isn&apos;t going toward someone&apos;s allocation.&lt;/li&gt;
+&lt;li&gt;Divide that total cost by the service life of the system. That&apos;s the
+rate you need to recover to break even.&lt;/li&gt;
+&lt;li&gt;Come up with some average metric of how many useful units of work
+can be served by that system per unit time. Maybe this is tokens, maybe
+this is node hours. Node hours are easier because they don&apos;t depend on
+the model specifics, but they are further removed from the thing that
+users actually consume. Be realistic here, too. Demand for inference
+rises and falls over the course of a day, and the throughput of a GPU
+depends on how many requests it can batch together, so you will only
+ever serve a fraction of the theoretical maximum. This is also a big
+reason why on-demand cloud instances cost more than reserved ones, since
+the provider has to keep idle capacity around to absorb spikes in
+demand.&lt;/li&gt;
+&lt;li&gt;Divide the break-even rate by the rate of delivery, and you have the
+price you need to charge per unit of work.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;In the commercial world, you&apos;d add &lt;a href=&quot;https://www.glennklockwood.com/garden/margin&quot;&gt;margin&lt;/a&gt; on top of
+this price to save for the next system, fund developer effort to improve
+the product, account for risk of SLA violations, and everything else
+you&apos;d want for growth. Any improvements to efficiency in serving (e.g.,
+getting more tokens/sec/GPU through software optimizations over time)
+would also turn into profit.&lt;/p&gt;
+&lt;p&gt;Many HPC centers don&apos;t charge for compute in dollars, but the same
+pricing process applies with a target of zero profit. You might come out
+a little high or a little low, but this process gives you a common
+currency by which you can bill both node hours and higher-level services
+like inference based on a common pool of hardware. None of this is new
+(e.g., you can take &lt;a href=&quot;https://www.hpcnotes.com/tutorials&quot;&gt;entire
+classes on this topic led by experts in the community&lt;/a&gt;), but AI is
+making this kind of thinking more important as it pushes HPC centers to
+become more like commercial service providers.&lt;/p&gt;
+&lt;h2 id=&quot;trouble-on-the-horizon&quot;&gt;Trouble on the horizon&lt;/h2&gt;
+&lt;p&gt;The tenor of SC this year was surprisingly positive towards AI
+overall, telling me that the scientific computing community has accepted
+that AI has a place within the traditional HPC community. But as my
+previous observations indicate, the community&apos;s positivity towards AI
+remains chaotic and unfocused. People and centers are just trying things
+out, sharing what they can when things work (or don&apos;t), and trying to
+keep up with the rapid pace of innovation coming from industry. There
+isn&apos;t a clear goal or direction beyond &quot;improve productivity of
+research,&quot; and some of the choices I heard about at SC point in a
+concerning direction.&lt;/p&gt;
+&lt;h3 id=&quot;the-cost-of-free-inference&quot;&gt;The cost of free inference&lt;/h3&gt;
+&lt;p&gt;Going back to the &lt;a href=&quot;https://sc26.conference-program.com/presentation/?id=bof201&amp;amp;sess=sess407&quot;&gt;BoF
+on providing inference services&lt;/a&gt; for a moment, centers&apos; new push to
+provide inference services made me realize that some HPC centers are now
+beginning to compete with industry, whether they mean to or not. In
+doing so though, they are not taking the disciplined approach that a
+business would. Instead, they are reducing their commitment to their
+unique product (HPC services) to support an undifferentiated product
+(inference services) at below-market rates to serve a completely new
+workload (general productivity) that is not specific to their mission
+(enabling research).&lt;/p&gt;
+&lt;p&gt;When I asked a few HPC facility folks what motivated them to stand up
+their own inference services instead of just consuming commercial ones
+from the likes of OpenAI or Anthropic, the answer was resoundingly
+&quot;cost.&quot; It&apos;s too expensive to pay for an entire university or national
+lab&apos;s demand for AI on a consumption basis, and since many of these
+sites have GPUs already paid for, they may as well put them to use to
+defray inference costs.&lt;/p&gt;
+&lt;p&gt;The problem is that every HPC center has a fixed budget of GPUs,
+power, and staff, and even GPUs that are already paid for aren&apos;t free to
+operate. Every GPU and engineer set aside to serve up Kimi or Qwen is
+one that is not supporting modeling and simulation and vice versa.
+However, GPUs for inference are much easier to come by than GPUs for
+simulation.&lt;/p&gt;
+&lt;p&gt;Users can consume inference services from a variety of places, and
+anyone can inference against Kimi or Qwen (for a fee) through dozens of
+commercial providers or a broker like OpenRouter. But a grad student who
+only knows how to ssh into Perlmutter and sbatch a LAMMPS job has no
+commercial equivalent; standing up their own &lt;a href=&quot;https://www.glennklockwood.com/garden/slurm&quot;&gt;Slurm&lt;/a&gt; cluster,
+file systems, and software stack in the cloud to get the same experience
+requires a level of infrastructure expertise that is distractingly
+costly to learn for someone whose day job is research.&lt;/p&gt;
+&lt;p&gt;The net result is that a GPU reallocated from simulation to inference
+is serving demand that can be met elsewhere, but it is reducing
+simulation capacity that cannot be found elsewhere. Free inference has
+no natural ceiling on demand, and a fixed pool of GPUs facing unbounded
+demand will always be under pressure to grow. And given the zero-sum
+nature of most HPC centers, growth in inference will come at the cost of
+simulation capacity that is not being replenished as quickly.&lt;/p&gt;
+&lt;p&gt;The strongest defense of this tradeoff is that inference makes the
+entire research workflow so much more efficient that less simulation is
+needed in the first place. If that were true, giving up some simulation
+capacity to serve inference would be a reasonable deal, so it&apos;s worth
+asking what all those tokens are actually doing. Debbie Bard of OpenAI
+presented this excellent slide that answers the question:&lt;/p&gt;
+&lt;div class=&quot;separator&quot; style=&quot;clear: both; text-align: center;&quot;&gt;&lt;figure&gt;&lt;figcaption class=&quot;image-caption&quot;&gt;Most scientists use AI for reading and writing, productivity work that never needed a supercomputer and doesn&apos;t reduce the need for one.&lt;/figcaption&gt;&lt;/figure&gt;&lt;/div&gt;
+&lt;p&gt;At present, scientists are &lt;em&gt;not&lt;/em&gt; using these tokens for
+surrogate models, agentic discovery, or other tasks that replace the
+work that used to take place on supercomputers. Instead, it looks like
+the vast majority of AI use goes toward work that never required a
+supercomputer in the first place; it&apos;s the same sort of
+productivity-enhancing work that is driving AI adoption across every
+field, not just science. And even the agentic discovery work I described
+earlier was analyzing the output of simulations like Frontier-E, so the
+agents doing science were consuming simulation output instead of
+replacing the need for it. The AI workloads landing at HPC centers today
+are an &quot;and,&quot; not an &quot;or.&quot;&lt;/p&gt;
+&lt;p&gt;In addition, at least some of the appetite for local inference is
+coming from agentic coding; &lt;a href=&quot;https://sc26.conference-program.com/presentation/?id=bof201&amp;amp;sess=sess407&quot;&gt;Michael
+Sullivan from NSCC Singapore&lt;/a&gt; disclosed that they are pointing Claude
+Code at their own locally hosted models. This new workload could also
+drive the tactical challenges of users running coding agents on login
+nodes, putting pressure on both the backend GPU capacity and the
+frontend login node experience. And because locally hosted endpoints
+don&apos;t come with the rate limits that commercial APIs impose, facilities
+have to find ways to restrict consumption of both of these
+resources.&lt;/p&gt;
+&lt;p&gt;This BoF made me deeply concerned that HPC centers are at risk of
+getting drunk off of this inference demand. HPC centers are directly
+competing with industry by offering model serving, yet they are not
+fairly competing because they are giving away this service at no cost.
+This will result in limitless demand for inference services, and
+undisciplined centers may be tempted to simply chase this limitless
+demand and lose their focus on the services that differentiate them from
+industry: purpose-built infrastructure for science. If this loss of
+focus happens, we risk seeing HPC centers evaporate into general IT
+departments, serving tokens right alongside email and web services.&lt;/p&gt;
+&lt;p&gt;Putting an internal price on inference, even one denominated in
+allocation hours instead of dollars, would force centers to make the
+tradeoff against simulation deliberately instead of simply chasing the
+biggest unmet demand (inference). But if the speakers at the &lt;a href=&quot;https://sc26.conference-program.com/presentation/?id=bof201&amp;amp;sess=sess407&quot;&gt;Inference
+Services and Agents on HPC BoF&lt;/a&gt; were representative, I am worried
+that HPC centers aren&apos;t yet equipped to quantify the long-term costs
+being incurred by pouring resources into subsidizing a commoditized
+service.&lt;/p&gt;
+&lt;p&gt;Watching HPC centers wade into inference services made it clear that
+many of the problems they&apos;re now facing are ones the tech industry has
+already worked through. Technically, moving from asynchronous batch
+computing to real-time, low-latency, interactive services is something
+industry has been doing at scale for years, and HPC centers making that
+switch have a lot they can borrow from how commercial inference
+providers operate. Organizationally, the core offering of an HPC center
+has barely changed in decades, so there has never been much need to ask
+what it costs to deliver a service or what to stop doing to make room
+for a new one.&lt;/p&gt;
+&lt;p&gt;AI workloads need more than a login node and a Slurm queue, though,
+and many of the non-technical challenges discussed at SC, like how to
+bill for inference or whether it&apos;s worth the simulation capacity it
+displaces, struck me as classic product management questions. Scientific
+computing has a habit of dismissing this kind of thinking as businessy,
+and it was telling that Debbie presented product management principles
+as a new way to think about running facilities. These are problems that
+product managers in industry have gotten very good at solving. Borrowing
+from that discipline instead of working it all out from first principles
+is how HPC centers can make these tradeoffs deliberately instead of
+drifting into them.&lt;/p&gt;
+&lt;h3 id=&quot;data-devaluation&quot;&gt;Data devaluation&lt;/h3&gt;
+&lt;p&gt;I spent a lot of my time at SC privately speaking with folks at
+national HPC centers who are thinking about how to provide the
+infrastructure required to support all the new AI initiatives popping up
+across the international HPC community. And many of these conversations
+take a predictable turn into the territory of &quot;infrastructure is too
+expensive,&quot; where buyers grumble and complain and sellers sing and dance
+to a song about value and return on investment.&lt;/p&gt;
+&lt;p&gt;But this year felt different. Instead of starting with a vision of
+where a center wants to be, this year&apos;s meetings often started with an
+explanation of how the vision is being scaled back. Budgets are thinning
+out (oftentimes to pay for the aforementioned inference service
+infrastructure), and the money that remains simply does not have the
+buying power to realize a supercomputer or storage system sized using
+last year&apos;s prices. This year&apos;s meetings were largely depressing for
+both buyers and sellers, because instead of ending on a &quot;maybe,&quot; many
+ended on a hard &quot;no.&quot;&lt;/p&gt;
+&lt;p&gt;This change was acutely concerning on the topic of storage, because
+data is the lifeblood of the entire HPC community. You either store data
+or you delete data; there&apos;s not much room to innovate your way out of
+not having enough capacity. Compute is less stark by comparison, because
+progress slows, not stops, when compute is limited. And lack of compute
+has historically driven innovation; the &lt;a href=&quot;https://dl.acm.org/doi/10.1145/3695053.3731412&quot;&gt;optimizations made
+by DeepSeek&lt;/a&gt; were a direct result of not having access to the latest
+GPUs, and Ozaki emulation is reclaiming utility from GPUs that lack the
+compute to support some DGEMM-heavy simulations.&lt;/p&gt;
+&lt;p&gt;Throughout the week, I heard HPC centers approaching this data cost
+problem by regressing from their existing all-flash strategies and
+returning to tiered flash and hard drive to reduce the urgency of making
+&quot;store or delete&quot; decisions. And I get it. Flash is &lt;em&gt;really&lt;/em&gt;
+expensive right now. But tiering to disk avoids deleting data by putting
+it where new compute and new methods can&apos;t productively access it. It is
+a band-aid over a fundamental change: the value of data has skyrocketed
+due to AI, but only for data that can be put to work quickly (whether
+through RAG, &lt;a href=&quot;https://www.glennklockwood.com/garden/kv-cache&quot;&gt;KV
+caching&lt;/a&gt;, or whatever else comes next), and flash is the best way to
+make that happen. This is why flash commands such a high price right
+now. Buying more cold storage is the right choice for low-value data
+that will never need to be available to new compute or new methods, but
+it undercuts the value of whatever new compute and methods emerge in the
+coming years.&lt;/p&gt;
+&lt;p&gt;Retreating to hybrid flash and disk is also a point solution that may
+prove to be unsustainable. Both &lt;a href=&quot;https://www.sec.gov/Archives/edgar/data/1137789/000113778926000300/stxq12027pressreleasefinan.htm#:~:text=enables%20us%20to%20address%20growing%20exabyte%20demand%20through%20areal%20density%20gains%20while%20maintaining%20supply%20discipline&quot;&gt;Seagate&lt;/a&gt;
+and &lt;a href=&quot;https://fortune.com/company/western-digital/earnings/q1-2027/#:~:text=remain%20committed%20to%20not%20investing%20in%20any%20incremental%20unit%20capacity&quot;&gt;Western
+Digital&lt;/a&gt; have confirmed that they will not build new factories,
+whereas &lt;a href=&quot;https://micron.gcs-web.com/node/50031&quot;&gt;every&lt;/a&gt; &lt;a href=&quot;https://news.skhynix.com/en/fab-facility-investment-2026/&quot;&gt;major&lt;/a&gt;
+&lt;a href=&quot;https://www.kioxia.com/en-jp/about/news/2026/20260827-2.html&quot;&gt;NAND&lt;/a&gt;
+&lt;a href=&quot;https://www.digitimes.com/news/a20260421PD213.html&quot;&gt;manufacturer&lt;/a&gt;
+is investing in new fabs. Flash will sort itself out in the long term as
+those fabs come online, but hard drive costs have no comparable relief
+in sight.&lt;/p&gt;
+&lt;p&gt;So in the best case, this band-aid approach will put the HPC
+community a few years behind the AI industry in terms of having the data
+infrastructure required to support pervasive AI. But in the worst case,
+this modernization opportunity passes entirely, and the HPC community
+standardizes on its own unusual tools that are tailored to the
+idiosyncrasies of data infrastructure that the AI industry passed
+over.&lt;/p&gt;
+&lt;p&gt;So what&apos;s to be done if nobody can afford the cost of storing
+high-value data? I don&apos;t know. The choices are to either buy less
+capacity and store less data, or invest in a lot of cold media and hope
+you can dig yourself out of that hole later. Neither is ideal, and
+frankly, I am surprised that nations haven&apos;t stepped in to secure
+affordable storage media for their own research missions, given how much
+attention they have paid to the supply chain of accelerators. As I wrote
+earlier, innovation doesn&apos;t stop if there aren&apos;t enough accelerators,
+but everything stops if data cannot be stored anymore. And all the hard
+&quot;no&quot;s that I heard at my SC meetings left me worried that many HPC
+centers are either headed straight into a wall or digging deep
+holes.&lt;/p&gt;
+&lt;h3 id=&quot;human-token-generators&quot;&gt;Human token generators&lt;/h3&gt;
+&lt;p&gt;This SC also felt like the year of AI-generated slides. It seemed
+like every other presenter was using slides with that distinct Claude
+style: too many words, fonts sized for Zoom screens instead of
+projectors, and card-grid layouts with big-number callouts and a colored
+bar down the left edge.&lt;/p&gt;
+&lt;p&gt;To a degree, I get it. Making PowerPoint slides is often like writing
+a paper&apos;s abstract or conclusion; it&apos;s the tedious last step of a long
+and grueling effort, and it feels like you&apos;re just restating things
+you&apos;ve already worked out. Other times, the talk itself is low-stakes,
+and only a handful of half-interested passers-by will ever see it. This
+is why you&apos;ll often see people (including me!) feverishly working on
+slides on the flight to SC, and if AI can do in five minutes what would
+otherwise take half the flight, why not?&lt;/p&gt;
+&lt;p&gt;The problem I saw brewing this year is that people have begun
+offloading the entire job of turning their ideas into a talk. That job
+involves a lot more than restating what&apos;s already been worked out; it&apos;s
+understanding who will be in the room, filtering down the details that
+are essential for the take-home message, and deciding what should be
+spoken versus displayed to connect the story. Unreadable AI-generated
+slides tell me that nobody has gone through that process, and they turn
+the visual element of the presentation into a distraction instead of a
+complement.&lt;/p&gt;
+&lt;p&gt;An extreme example of this stopped me in my tracks on the exhibit
+floor. I snapped this photo when I heard someone passionately speaking
+about &quot;the storage tax:&quot;&lt;/p&gt;
+&lt;div class=&quot;separator&quot; style=&quot;clear: both; text-align: center;&quot;&gt;&lt;figure&gt;&lt;figcaption class=&quot;image-caption&quot;&gt;Framing problems as a &quot;tax&quot; is a common pattern in AI-assisted marketing copy, and it&apos;s started showing up in conference talks.&lt;/figcaption&gt;&lt;/figure&gt;&lt;/div&gt;
+&lt;p&gt;&quot;The XYZ tax&quot; is a strong tell of AI-generated marketing content, and
+because part of my day job is reviewing technical marketing material,
+I&apos;ve taken a red pen to more &quot;taxes&quot; than I can count. But hearing it
+spoken by a human at a conference was surreal, because it was the first
+time I&apos;ve witnessed tokens coming out of a person rather than a
+computer. It gave me a glimpse of a dystopian future where conferences
+are full of &lt;a href=&quot;https://fs.blog/two-types-of-knowledge/&quot;&gt;chauffeurs&lt;/a&gt; who are
+good at passionately reciting AI-generated scripts to AI-generated
+slides.&lt;/p&gt;
+&lt;p&gt;My internal optimist believes that the large number of bad
+Claude-generated slides this year is just a reflection of presenters
+overzealously jumping on a powerful new tool. I hope people, whether
+they be marketing managers or thesis advisors, will figure out how to
+use generative AI to create slides and presentations that are better,
+not more distracting, than those created exclusively by hand. And I hope
+we will see fewer big-number callout cards and XYZ taxes at SC next
+year.&lt;/p&gt;
+&lt;h2 id=&quot;technology-potpourri&quot;&gt;Technology potpourri&lt;/h2&gt;
+&lt;p&gt;So far, everything I&apos;ve written about has really been about AI rather
+than meat-and-potatoes HPC topics like the latest supercomputer
+architectures or trends in computation. That wasn&apos;t by design; when I
+looked back over my notes from the week, the most interesting things I&apos;d
+written down turned out to be about AI, not traditional modeling and
+simulation. Some of that may be my own bias from working at an AI
+company, but it&apos;s also a reflection of reality, since there weren&apos;t many
+big announcements or hot new technologies aimed at the traditional HPC
+crowd at SC this year.&lt;/p&gt;
+&lt;p&gt;If you&apos;re looking for a rundown of the big technology announcements
+from the exhibit floor, &lt;a href=&quot;https://futurumgroup.com/insights/sc26-supercomputing-2026-shows-ai-for-science-will-run-on-right-sized-compute/&quot;&gt;Brendan
+Burke at The Futurum Group documented them nicely&lt;/a&gt;, so I won&apos;t
+attempt the same here. Instead, what follows is a grab bag of short
+takes on the dribs and drabs I noted throughout the week.&lt;/p&gt;
+&lt;h3 id=&quot;top500-didnt-change&quot;&gt;Top500 didn&apos;t change&lt;/h3&gt;
+&lt;p&gt;The 68th Top500 list was unveiled at SC, and it was quantitatively
+the most boring in two distinct ways:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;There were no changes in the Top 10.&lt;/li&gt;
+&lt;li&gt;Only 28 new systems were added, which was the lowest turnover in the
+history of the list.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The BoF itself also felt a bit like the organizers were trying to
+kill time.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Ten minutes were given to &lt;a href=&quot;https://blog.glennklockwood.com/2026/07/isc26-recap.html#lineshine&quot;&gt;the
+same LineShine talk we heard at ISC26&lt;/a&gt;. I realize not everyone
+attended ISC to hear the talk, but there was no new information
+here.&lt;/li&gt;
+&lt;li&gt;Five minutes were given to the &lt;a href=&quot;https://processordb.mit.edu/&quot;&gt;new MIT Processor Database&lt;/a&gt;,
+which covers economic trends in CPU and accelerator technologies. Handy,
+but ultimately a catalog of datasheets rather than anything new.&lt;/li&gt;
+&lt;li&gt;Fifteen minutes were given to the new Q100 list, which is a catalog
+of machine specifications for &lt;a href=&quot;https://www.glennklockwood.com/garden/quantum&quot;&gt;quantum
+computers&lt;/a&gt;. Like the MIT Processor Database, it&apos;s handy, but nothing
+new.&lt;/li&gt;
+&lt;li&gt;Five minutes were given to discuss the transitioning of Top500 to
+ACM. This was first announced &lt;a href=&quot;https://blog.glennklockwood.com/2025/12/sc25-recap.html#top500&quot;&gt;at
+SC25 last year&lt;/a&gt;, and the same slides were presented at ISC26 this
+year. Again, not new.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Erich Strohmaier had the difficult task of talking about this list&apos;s
+highlights, and seeing as how nothing changed, he did an admirable job.
+But at the end of the day, the money was in this slide:&lt;/p&gt;
+&lt;div class=&quot;separator&quot; style=&quot;clear: both; text-align: center;&quot;&gt;&lt;figure&gt;&lt;figcaption class=&quot;image-caption&quot;&gt;Only 28 new systems made this Top500 list, the fewest ever.&lt;/figcaption&gt;&lt;/figure&gt;&lt;/div&gt;
+&lt;p&gt;The list is stagnating, and it got markedly worse at SC this year.
+But his explanation for why was quite pragmatic:&lt;/p&gt;
+&lt;ol type=&quot;1&quot;&gt;
+&lt;li&gt;He pointed out that five US-based hyperscalers own 71% of the
+world&apos;s AI computing capacity, and they aren&apos;t showing great interest in
+participating in Top500. Anecdotally, this seems right; I spoke to one
+hyperscale colleague who used &lt;a href=&quot;https://www.glennklockwood.com/garden/hpl&quot;&gt;HPL&lt;/a&gt; to burn in a
+massive (multi-exaflop FP64) AI system, but running the benchmark to
+completion (and having a postable score) was too costly relative to
+meeting the criteria for putting the system into production.&lt;/li&gt;
+&lt;li&gt;He also reiterated that China has not been submitting new systems
+(with the exception of &lt;a href=&quot;https://www.glennklockwood.com/garden/systems/lineshine&quot;&gt;LineShine&lt;/a&gt;),
+and acknowledged that China&apos;s latest exascale system, &lt;a href=&quot;https://www.glennklockwood.com/garden/systems/sugon-8000&quot;&gt;Sugon
+8000&lt;/a&gt;, is not listed.&lt;/li&gt;
+&lt;li&gt;He rightly pointed out that AI has decimated the buying power of
+centers that have historically participated in Top500, saying there is
+&quot;a hesitance to spend money right now for a new system because you might
+actually end up with less than what you have on the floor already.&quot;
+Though he posed this as speculation, I can confirm that those of us on
+the supply side are seeing major HPC centers cancel or delay system
+purchases due to cost.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;So as much fun as it is to hate on HPL and Top500, its loss of
+intellectual relevance is probably not the biggest reason this newest
+list was so boring. Rather, it&apos;s just too expensive out there right
+now.&lt;/p&gt;
+&lt;h3 id=&quot;vera-is-fine&quot;&gt;Vera is fine&lt;/h3&gt;
+&lt;p&gt;Independent benchmarks of NVIDIA&apos;s latest CPU, &lt;a href=&quot;https://www.glennklockwood.com/garden/processors/vera&quot;&gt;Vera&lt;/a&gt;,
+have begun to appear, and the good folks at Bristol shared &lt;a href=&quot;https://sc26.conference-program.com/presentation/?id=ws_pmbsf156&amp;amp;sess=sess109&quot;&gt;early
+results at the PMBS workshop&lt;/a&gt;. Unfortunately, the only photo I
+snapped during the talk happened to be the slide that portrayed Vera in
+the worst light:&lt;/p&gt;
+&lt;div class=&quot;separator&quot; style=&quot;clear: both; text-align: center;&quot;&gt;&lt;figure&gt;&lt;figcaption class=&quot;image-caption&quot;&gt;Vera trails AMD&apos;s EPYC by nearly 2.5× on compute-bound codes, but those would likely run on Vera&apos;s attached GPU anyway.&lt;/figcaption&gt;&lt;/figure&gt;&lt;/div&gt;
+&lt;p&gt;For applications and kernels that are already accustomed to suffering
+low &lt;a href=&quot;https://www.glennklockwood.com/garden/memory-bandwidth&quot;&gt;memory
+bandwidth&lt;/a&gt;, Vera is not a compelling choice. This seems reasonable
+though; a compute-bound code is likely to run best on the GPU attached
+to a Vera CPU anyway, leaving Vera as the ideal complement to whatever
+kernels are more memory- than compute-intensive.&lt;/p&gt;
+&lt;p&gt;It sounded like Vera is really optimized for applications that need
+its memory bandwidth and very low core-to-core latency. Joseph Moore
+presented this great visualization of the difference, for example:&lt;/p&gt;
+&lt;div class=&quot;separator&quot; style=&quot;clear: both; text-align: center;&quot;&gt;&lt;figure&gt;&lt;figcaption class=&quot;image-caption&quot;&gt;Vera&apos;s latency map looks like Grace&apos;s, only greener. Vera looks like a better Grace.&lt;/figcaption&gt;&lt;/figure&gt;&lt;/div&gt;
+&lt;p&gt;Vera opted to have low latency across all cores, contrasted with &lt;a href=&quot;https://www.glennklockwood.com/garden/processors/turin&quot;&gt;Turin&lt;/a&gt;&apos;s
+choice to keep latency within CCDs extremely low but extremely high
+across CCDs due to the central IOD.&lt;/p&gt;
+&lt;p&gt;Of course, none of this is particularly unique to Vera or Turin (the
+9R45). Grace versus Genoa would&apos;ve qualitatively looked the same, and
+Vera versus Venice will probably also be similar. This is all to say,
+Vera seems to be Grace, but better. That&apos;s not a bad thing, but it&apos;s
+also not very exciting.&lt;/p&gt;
+&lt;h3 id=&quot;amd-was-right&quot;&gt;AMD was right&lt;/h3&gt;
+&lt;p&gt;One genuinely new announcement during the week was NVIDIA&apos;s new
+HPC-optimized GPU part, dubbed &quot;Rubin HPC.&quot; This is different from the
+&lt;a href=&quot;https://www.glennklockwood.com/garden/processors/rubin-cpx&quot;&gt;Rubin
+CPX&lt;/a&gt; that was announced (and then mothballed?) last year and will
+hopefully meet a better fate.&lt;/p&gt;
+&lt;p&gt;NVIDIA didn&apos;t disclose a lot of details, but a couple of factoids
+point to a general shape of this chip:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;It will have &quot;&lt;a href=&quot;https://blogs.nvidia.com/blog/rubin-hpc/&quot;&gt;a
+record number of CUDA cores — more than 50,000 on a single GPU&lt;/a&gt;.&quot;
+This suggests that real estate dedicated to low-precision tensor cores
+is likely being traded to support more vector-capable CUDA cores, which
+is useful for scientific applications that do not reduce to GEMMs.&lt;/li&gt;
+&lt;li&gt;It will use NVLink7 and is planned for availability in 2028.
+Combined with the glamor shot of the package shared by Ian Buck, this
+indicates it is a variant of Rubin Ultra rather than Rubin.&lt;/li&gt;
+&lt;li&gt;It &quot;&lt;a href=&quot;https://www.theregister.com/hpc/2026/11/17/gpu-giants-throw-hpc-users-some-tasty-crumbs/5310611&quot;&gt;should
+offer native FP64 matrix performance and customers won&apos;t have to rely
+entirely on emulation&lt;/a&gt;.&quot;&lt;/li&gt;
+&lt;li&gt;Not specific to Rubin HPC, but I assume it will also support the &lt;a href=&quot;https://developer.nvidia.com/blog/faster-scientific-simulations-with-new-fp64-algorithms-in-nvidia-cublas#nvidia_rubin&quot;&gt;goofy
+new TI16 numeric format for hardware-accelerated Ozaki&lt;/a&gt;
+(hardware-accelerated emulation...go figure).&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;Based on these details, Rubin HPC may provide:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;lots of native vector FP64 support&lt;/li&gt;
+&lt;li&gt;Ozaki-emulated matrix FP64 for GEMMs that are amenable to Ozaki
+emulation&lt;/li&gt;
+&lt;li&gt;some native matrix FP64 for the rest&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;I&apos;d further wager that these hardware FP64 matrix instructions share
+the vector FP64 datapath. This would provide the hardware backstop for
+DGEMMs that cannot be Ozaki-emulated while still maximizing vector FP64
+performance, and it would allow Ozaki-friendly DGEMMs to use the
+hardware integer matrix datapath to get crazy high throughput.&lt;/p&gt;
+&lt;p&gt;This is all speculation in the absence of any technical details, but
+it appears to be a quiet acknowledgment that &lt;a href=&quot;https://arxiv.org/abs/2611.13332&quot;&gt;AMD might&apos;ve been right&lt;/a&gt;, and
+Ozaki emulation isn&apos;t the end-all, be-all for the future of scientific
+computing. What&apos;s more, AMD will have the first crack at proving this,
+with its HPC-optimized &lt;a href=&quot;https://www.glennklockwood.com/garden/processors/mi430x&quot;&gt;MI430X&lt;/a&gt;
+GPU coming to market a year before this Rubin HPC part.&lt;/p&gt;
+&lt;h2 id=&quot;the-exhibit-hall&quot;&gt;The exhibit hall&lt;/h2&gt;
+&lt;p&gt;One of my favorite parts of SC (and every tech conference, really) is
+the exhibit hall, because the people staffing booths are involuntarily
+participating in AMAs about whatever technologies their companies offer.
+I&apos;ve learned all sorts of weird things about the dark corners of HPC
+(like power distribution, optics, and device firmware) by just rolling
+up on a booth and asking questions until I wind up talking to someone
+who wants to tell me all about their baby.&lt;/p&gt;
+&lt;p&gt;Since I moved to industry, my job at SC has been to meet with
+prospective customers all week, so I&apos;ve had vanishingly little time to
+walk the exhibit hall and get a feel for what&apos;s being showcased.
+Fortunately, the exhibit hall was also rather boring this year, and most
+of the shiny hardware on display was also showcased at ISC last summer.
+In the 2.5 hours I had to walk the floor this year, I had a couple of
+&quot;huh, that&apos;s interesting&quot; moments, but no single booth or conversation
+really rocked my world. But there were a few macro trends I found
+interesting.&lt;/p&gt;
+&lt;h3 id=&quot;whos-exhibiting&quot;&gt;Who&apos;s exhibiting&lt;/h3&gt;
+&lt;p&gt;Foremost, the share of power, cooling, and facility providers appears
+to have saturated. It was hard to tell from walking the floor whether
+there were more or fewer booths with plumbing and transformers because
+of the exhibit hall&apos;s strange layout, but analyzing the final floorplan
+is revealing:&lt;/p&gt;
+&lt;div class=&quot;separator&quot; style=&quot;clear: both; text-align: center;&quot;&gt;&lt;figure&gt;&lt;figcaption class=&quot;image-caption&quot;&gt;Power, cooling, and facility companies&apos; share of large booths held at about 17%, suggesting their presence at SC has peaked.&lt;/figcaption&gt;&lt;/figure&gt;&lt;/div&gt;
+&lt;p&gt;How I classified power/cooling/facility providers is subjective to a
+degree, and I didn&apos;t include any companies whose booths were never large
+(&amp;gt; 400 sqft) to limit how many companies I had to go classify by
+hand.&lt;/p&gt;
+&lt;p&gt;If we compare all the large (&amp;gt; 400 sqft) booths at SC26 to SC25,
+we can also see that the power/cooling/facility companies are churning
+the most:&lt;/p&gt;
+&lt;div class=&quot;separator&quot; style=&quot;clear: both; text-align: center;&quot;&gt;&lt;figure&gt;&lt;figcaption class=&quot;image-caption&quot;&gt;About 13,500 sqft of power, cooling, and facility booths left or shrank after SC25, but newcomers more than made up for it.&lt;/figcaption&gt;&lt;/figure&gt;&lt;/div&gt;
+&lt;p&gt;This doesn&apos;t surprise me, seeing as how a company that sells
+proprietary liquid coolant would not get much clear return on investment
+from exhibiting at a conference full of researchers and students. But it
+seems like as soon as one company realizes it&apos;s not worth exhibiting at
+SC, another one shows up to test the waters.&lt;/p&gt;
+&lt;p&gt;SC doesn&apos;t seem completely pointless to this crowd, though. I
+happened upon an evening party being hosted by one of these liquid
+cooling companies during the week, and it looked well attended for the
+size of the venue despite competing against parties being held by all
+the usual companies (my own included). I didn&apos;t recognize anyone there
+from my quick glance in, so anecdotally, I guess there must be a
+contingent of SC attendees who are just there for the cooling.&lt;/p&gt;
+&lt;p&gt;The other case of prominent interlopers is the AI clouds, which
+appear to have peaked at SC24 and have been churning since:&lt;/p&gt;
+&lt;table style=&quot;border-collapse: collapse; width: 100%;&quot;&gt;
+&lt;thead&gt;
+&lt;tr style=&quot;border-bottom: 2px solid;&quot;&gt;
+&lt;th scope=&quot;col&quot; style=&quot;padding: 4px 8px 4px 0px; text-align: left;&quot;&gt;
+Company
+&lt;/th&gt;
+&lt;th scope=&quot;col&quot; style=&quot;padding: 4px 8px; text-align: center; width: 17%;&quot;&gt;
+SC23
+&lt;/th&gt;
+&lt;th scope=&quot;col&quot; style=&quot;padding: 4px 8px; text-align: center; width: 17%;&quot;&gt;
+SC24
+&lt;/th&gt;
+&lt;th scope=&quot;col&quot; style=&quot;padding: 4px 8px; text-align: center; width: 17%;&quot;&gt;
+SC25
+&lt;/th&gt;
+&lt;th scope=&quot;col&quot; style=&quot;padding: 4px 8px; text-align: center; width: 17%;&quot;&gt;
+SC26
+&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody style=&quot;border-bottom: 1px solid;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;padding: 4px 8px 4px 0px;&quot;&gt;
+Crusoe
+&lt;/td&gt;
+&lt;td style=&quot;padding: 4px 8px; text-align: center;&quot;&gt;
+200
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&quot;padding: 4px 8px 4px 0px;&quot;&gt;
+DigitalOcean
+&lt;/td&gt;
+&lt;td style=&quot;padding: 4px 8px; text-align: center;&quot;&gt;
+400
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&quot;padding: 4px 8px 4px 0px;&quot;&gt;
+IREN
+&lt;/td&gt;
+&lt;td style=&quot;padding: 4px 8px; text-align: center;&quot;&gt;
+100
+&lt;/td&gt;
+&lt;td style=&quot;color: white; padding: 4px 8px; text-align: center;&quot;&gt;
+1,000
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&quot;padding: 4px 8px 4px 0px;&quot;&gt;
+Lambda
+&lt;/td&gt;
+&lt;td style=&quot;color: white; padding: 4px 8px; text-align: center;&quot;&gt;
+800
+&lt;/td&gt;
+&lt;td style=&quot;padding: 4px 8px; text-align: center;&quot;&gt;
+400
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&quot;padding: 4px 8px 4px 0px;&quot;&gt;
+Applied Digital
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;td style=&quot;padding: 4px 8px; text-align: center;&quot;&gt;
+200
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&quot;padding: 4px 8px 4px 0px;&quot;&gt;
+Denvr Dataworks
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;td style=&quot;padding: 4px 8px; text-align: center;&quot;&gt;
+100
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&quot;padding: 4px 8px 4px 0px;&quot;&gt;
+GMI Cloud
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;td style=&quot;padding: 4px 8px; text-align: center;&quot;&gt;
+100
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&quot;padding: 4px 8px 4px 0px;&quot;&gt;
+CoreWeave
+&lt;/td&gt;
+&lt;td style=&quot;color: white; padding: 4px 8px; text-align: center;&quot;&gt;
+900
+&lt;/td&gt;
+&lt;td style=&quot;padding: 4px 8px; text-align: center;&quot;&gt;
+400
+&lt;/td&gt;
+&lt;td style=&quot;padding: 4px 8px; text-align: center;&quot;&gt;
+400
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&quot;padding: 4px 8px 4px 0px;&quot;&gt;
+Together AI
+&lt;/td&gt;
+&lt;td style=&quot;padding: 4px 8px; text-align: center;&quot;&gt;
+100
+&lt;/td&gt;
+&lt;td style=&quot;padding: 4px 8px; text-align: center;&quot;&gt;
+100
+&lt;/td&gt;
+&lt;td style=&quot;padding: 4px 8px; text-align: center;&quot;&gt;
+200
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&quot;padding: 4px 8px 4px 0px;&quot;&gt;
+Nebius
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;td style=&quot;padding: 4px 8px; text-align: center;&quot;&gt;
+600
+&lt;/td&gt;
+&lt;td style=&quot;padding: 4px 8px; text-align: center;&quot;&gt;
+400
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&quot;padding: 4px 8px 4px 0px;&quot;&gt;
+Vultr
+&lt;/td&gt;
+&lt;td style=&quot;padding: 4px 8px; text-align: center;&quot;&gt;
+400
+&lt;/td&gt;
+&lt;td style=&quot;padding: 4px 8px; text-align: center;&quot;&gt;
+400
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;td style=&quot;padding: 4px 8px; text-align: center;&quot;&gt;
+100
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&quot;padding: 4px 8px 4px 0px;&quot;&gt;
+Nscale
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;td style=&quot;padding: 4px 8px; text-align: center;&quot;&gt;
+200
+&lt;/td&gt;
+&lt;td style=&quot;padding: 4px 8px; text-align: center;&quot;&gt;
+200
+&lt;/td&gt;
+&lt;td style=&quot;padding: 4px 8px; text-align: center;&quot;&gt;
+400
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&quot;padding: 4px 8px 4px 0px;&quot;&gt;
+Cirrascale
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;td style=&quot;padding: 4px 8px; text-align: center;&quot;&gt;
+400
+&lt;/td&gt;
+&lt;td style=&quot;padding: 4px 8px; text-align: center;&quot;&gt;
+600
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style=&quot;padding: 4px 8px 4px 0px;&quot;&gt;
+5C
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;td style=&quot;color: #999999; padding: 4px 8px; text-align: center;&quot;&gt;
+–
+&lt;/td&gt;
+&lt;td style=&quot;padding: 4px 8px; text-align: center;&quot;&gt;
+400
+&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;NVIDIA maintains a list of &quot;&lt;a href=&quot;https://www.nvidia.com/en-us/data-center/ai-cloud-performance/&quot;&gt;exemplar
+cloud providers&lt;/a&gt;,&quot; and of the sixteen pure-play AI clouds on that
+list this year, only two (Vultr and Nscale) exhibited at SC. Six more
+(CoreWeave, Crusoe, GMI, IREN, Lambda, and Nebius) used to exhibit at
+SC, but withdrew. And I can imagine why; despite some of these AI clouds
+having Top 10-class GPU clusters, many of the SC attendees with whom I
+spoke didn&apos;t even recognize the names of these companies. There&apos;s a big
+rift opening between the SC exhibit hall and the AI industry, and I
+wouldn&apos;t be surprised if we see the power/cooling/facility companies
+follow the AI clouds over the next few years and start pulling out as
+well.&lt;/p&gt;
+&lt;p&gt;The last standout from this year&apos;s analysis was the rapid rise in &lt;a href=&quot;https://www.glennklockwood.com/garden/quantum&quot;&gt;quantum
+computing&lt;/a&gt; companies. ISC has historically had a huge quantum
+presence unmatched by SC, but this year saw a lot of quantum computing
+companies move into the large-booth territory, with Quantinuum leading
+the way by upgrading from its 20×20 booth last year to a jumbo 50×50.
+That said, I could count only five quantum companies with large booths
+this year.&lt;/p&gt;
+&lt;h3 id=&quot;notable-booths&quot;&gt;Notable booths&lt;/h3&gt;
+&lt;p&gt;Beyond those macro shifts, a few individual booths stood out to
+me.&lt;/p&gt;
+&lt;p&gt;DDN abandoned their usual bright red booth and went for a subdued
+blue booth that I almost missed. They also chose to build it out of
+shipping containers and were the only booth I saw this year to go with
+this industrial storage vibe.&lt;/p&gt;
+&lt;div class=&quot;separator&quot; style=&quot;clear: both; text-align: center;&quot;&gt;&lt;figure&gt;&lt;figcaption class=&quot;image-caption&quot;&gt;DDN&apos;s navy shipping-container booth was a sharp departure from its usual bright red, and easier to miss.&lt;/figcaption&gt;&lt;/figure&gt;&lt;/div&gt;
+&lt;p&gt;Being from the East Bay area though, I got &lt;a href=&quot;https://www.berkeleyside.org/2024/01/05/peoples-park-berkeley-wall-shipping-containers-history&quot;&gt;a
+different vibe&lt;/a&gt; from this design.&lt;/p&gt;
+&lt;p&gt;Another surprise in branding was the DOE booth, which was prominently
+co-branded as the Genesis Mission booth.&lt;/p&gt;
+&lt;div class=&quot;separator&quot; style=&quot;clear: both; text-align: center;&quot;&gt;&lt;figure&gt;&lt;figcaption class=&quot;image-caption&quot;&gt;The &lt;s&gt;DOE&lt;/s&gt; Genesis Mission booth still celebrated decades of HPC achievements like Gordon Bell Prizes.&lt;/figcaption&gt;&lt;/figure&gt;&lt;/div&gt;
+&lt;p&gt;On the one hand, I get it; just about all the DOE-affiliated speakers
+I saw during the week wove something about the Genesis Mission into
+whatever they were talking about. At the same time though, there was
+never an &quot;Exascale Computing Project&quot; branding of the DOE booth during
+the heyday of ECP. And despite the Genesis branding, the booth was still
+heavy on traditional HPC content, owing to the fact that DOE HPC&apos;s
+prestige comes from its decades in scientific computing, not AI.&lt;/p&gt;
+&lt;p&gt;Finally, a theme that seems to be on the rise across some exhibitors,
+particularly those targeting AI, is treating customers as if they&apos;re
+idiots. For example, one software company chose this tagline for their
+booth:&lt;/p&gt;
+&lt;div class=&quot;separator&quot; style=&quot;clear: both; text-align: center;&quot;&gt;&lt;figure&gt;&lt;figcaption class=&quot;image-caption&quot;&gt;A slogan like this only works on attendees who are wasting GPUs, don&apos;t realize it (or don&apos;t care), and want a vendor to point it out.&lt;/figcaption&gt;&lt;/figure&gt;&lt;/div&gt;
+&lt;p&gt;I don&apos;t mean to pick on this one company, because this is just one of
+several booths that had similarly accusatory slogans about waste as
+their headline. I can&apos;t wrap my head around who would respond well to
+this; it&apos;d have to be someone who is (a) sitting on underutilized GPUs
+and (b) doesn&apos;t know or care, but (c) is curious enough to walk into
+the booth of a company calling them out to find out what they&apos;ve been
+doing wrong. Maybe it&apos;s a marketing tactic that is effective in the AI
+world, or maybe it&apos;s a marketing tactic invented by AI. Whatever the
+case may be, I hope these types of slogans don&apos;t stick around.&lt;/p&gt;
+&lt;h2 id=&quot;personal-stuff&quot;&gt;Personal stuff&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;The SC Exhibitor Forum&lt;/strong&gt;: Since joining VAST, I&apos;ve
+started participating in the SC Exhibitor Forum. Getting accepted is a
+much lower intellectual bar than submitting a paper, making it a great
+opportunity for industry folks like me to share new ideas despite not
+being full-time researchers. But this year&apos;s Exhibitor Forum track was
+heavily oversubscribed, and much to my dismay, the &lt;a href=&quot;https://sc26.conference-program.com/presentation/?id=exforum149&amp;amp;sess=sess560&quot;&gt;talk
+I had prepared on how VAST designed a 900 PB file system&lt;/a&gt; was grouped
+into a session with two liquid cooling talks (immediately following
+lunch, no less).&lt;/p&gt;
+&lt;p&gt;I &lt;em&gt;thought&lt;/em&gt; it was an interesting talk, because I learned a
+lot about what really matters when protecting data as I did the work
+that underpinned the talk. But this was the first time in my entire
+career that I&apos;ve had zero questions at the end of a presentation. I&apos;m
+still not sure if it was a result of my talk being hard to follow or if
+everyone in the room was just there to hear about coolant chemistry, but
+it was definitely a personal low point of the conference.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;AI Supercomputers panel&lt;/strong&gt;: On the flip side, a high
+point was getting to participate in &lt;a href=&quot;https://sc26.conference-program.com/presentation/?id=pan116&amp;amp;sess=sess506&quot;&gt;AI
+Supercomputers: Evolution or Revolution&lt;/a&gt;, a panel expertly organized
+and moderated by Joe Greenseid. &lt;a href=&quot;https://www.hpcwire.com/2026/11/20/sc26-panel-debates-ai-supercomputing-evolution-or-revolution/&quot;&gt;Ali
+Azhar at HPCwire covered the discussion&lt;/a&gt;, and because a significant
+part of the panel was devoted to audience Q&amp;amp;A, the conversation went
+in a bunch of different directions. And surprisingly to me, the audience
+questions were all very thoughtful. There were no silly questions about
+P(doom), extreme anti-AI diatribes, or vague questions about
+hallucinations that have derailed similar panels in the past.&lt;/p&gt;
+&lt;p&gt;Instead, the panel discussed serious questions about tradeoffs across
+education, technology, and economics. Coming off the stage, I had a
+newfound appreciation for what makes for a good panel, and Joe did a
+really good job of picking the questions, picking diverse panelists, and
+keeping both the panelists and audience on track.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Booth messaging&lt;/strong&gt;: I wound up choosing much of the
+language on our booth&apos;s walls, though I was only in our booth for about
+30 minutes the entire week. The process of figuring out what the typical
+SC attendee might want to see led me down a rabbit hole of analyzing
+exactly who shows up and gets their badge scanned at events like this.
+As it turns out, SC has a &lt;em&gt;lot&lt;/em&gt; of attendees from national labs
+and university HPC centers: 5× more than a typical AI industry event
+like GTC.&lt;/p&gt;
+&lt;p&gt;I don&apos;t think many other exhibitors went down this same rabbit hole,
+so I can extend them some grace for leading with aggressive messages
+like &quot;stop wasting GPUs,&quot; which may very well work on the
+enterprise-minded crowds at other AI conferences. And for SC attendees,
+this might offer some perspective on why some of the booths, and the
+conversations inside them, go in weird directions. SC itself is an
+unusual conference for many exhibitors coming from the AI world.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Event logistics&lt;/strong&gt;: This year&apos;s SC was the closest I
+have ever been to the actual logistics of being a vendor at the
+conference, and it gave me a new appreciation for how much work
+companies&apos; events teams put in. My packed schedule for this week was
+only doable because VAST has an amazing team that handled everything
+around it, and quick meals, drinks, and impromptu meeting spaces were
+always available with zero notice. Without the backing of VAST&apos;s events
+team, I would&apos;ve needed bigger gaps in each of my days, and I would have
+seen fewer things, met fewer people, and gotten a lot less out of the
+week.&lt;/p&gt;
+&lt;h2 id=&quot;parting-thoughts&quot;&gt;Parting thoughts&lt;/h2&gt;
+&lt;p&gt;SC26 left me with a mix of optimism and anxiety.&lt;/p&gt;
+&lt;p&gt;On the one hand, the scientific computing community seems to have
+finally made its peace with AI; the agentic computing sessions were
+packed, the discussions had moved past whether agents would be useful
+and on to the concrete problems they create, and HPC centers around the
+world are standing up inference services on hardware the &lt;a href=&quot;https://www.ebay.com/itm/880041409723&quot;&gt;AI industry is actively
+mothballing&lt;/a&gt;.&lt;/p&gt;
+&lt;p&gt;On the other, much of this enthusiasm is still reactive. Centers are
+scrambling to catch up with users who brought their own agents, adopting
+approaches that are new to HPC but otherwise well established, and
+making quick choices around free inference and cold storage that may
+cost them later. And between a Top500 list that didn&apos;t change and an
+exhibit hall that the AI clouds have largely abandoned, it&apos;s hard not to
+notice the growing distance between the SC community and the AI industry
+that is reshaping the infrastructure it depends on. None of this is
+cause for despair, but it does feel like the HPC community has a
+narrowing window to decide what role it wants to play in an AI-driven
+world. And if it doesn&apos;t choose a role, it risks drifting into one
+instead.&lt;/p&gt;
+&lt;p&gt;More than any previous year, I experienced this SC almost entirely
+outside of the technical program, so I know I missed a lot. But the
+conversations I had, whether with centers trying to figure out how to
+afford their next system, with folks trying to keep agents from
+overwhelming their login nodes, or with old colleagues now scattered
+across national labs, universities, and industry, gave me a clearer
+picture of where this community stands than any single session could
+have.&lt;/p&gt;
+&lt;p&gt;Despite any cynicism that may come through these notes, SC is still
+the highlight of my year, and I&apos;m grateful to everyone who carved out
+some time to share their challenges, opinions, and gossip with me.&lt;/p&gt;
+</content>
+ </entry>
  
  <entry>
    <title>Building my own RasQberry Two</title>
