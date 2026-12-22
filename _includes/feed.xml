@@ -1,4 +1,217 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-US"><generator uri="https://jekyllrb.com/" version="3.10.0">Jekyll</generator><link href="https://hpc.social/personal-blog/feed.xml" rel="self" type="application/atom+xml" /><link href="https://hpc.social/personal-blog/" rel="alternate" type="text/html" hreflang="en-US" /><updated>2026-12-21T02:21:16-07:00</updated><id>https://hpc.social/personal-blog/feed.xml</id><title type="html">hpc.social - Aggregated Personal Blog</title><subtitle>Shared personal experiences and stories</subtitle><author><name>hpc.social</name><email>info@hpc.social</email></author><entry><title type="html">Comparing Intel and AMD CPUs in HPC- How to Benchmark, Analyse and Understand Performance</title><link href="https://hpc.social/personal-blog/2026/comparing-intel-and-amd-cpus-in-hpc-how-to-benchmark-analyse-and-understand-performance/" rel="alternate" type="text/html" title="Comparing Intel and AMD CPUs in HPC- How to Benchmark, Analyse and Understand Performance" /><published>2026-12-17T16:42:52-07:00</published><updated>2026-12-17T16:42:52-07:00</updated><id>https://hpc.social/personal-blog/2026/comparing-intel-and-amd-cpus-in-hpc-how-to-benchmark-analyse-and-understand-performance</id><content type="html" xml:base="https://hpc.social/personal-blog/2026/comparing-intel-and-amd-cpus-in-hpc-how-to-benchmark-analyse-and-understand-performance/"><![CDATA[<div class="captioned-image-container"><figure><a class="image-link image2 is-viewable-img" href="https://substackcdn.com/image/fetch/$s_!p_mo!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc3076446-054d-4cea-abde-a2f43aafd5dc_1920x1282.jpeg" target="_blank"><div class="image2-inset"><source type="image/webp" /><img alt="" class="sizing-normal" height="972" src="https://substackcdn.com/image/fetch/$s_!p_mo!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc3076446-054d-4cea-abde-a2f43aafd5dc_1920x1282.jpeg" width="1456" /><div class="image-link-expand"><div class="pencraft pc-display-flex pc-gap-8 pc-reset"><button class="pencraft pc-reset pencraft icon-container restack-image buttonBase-nxj3kw" tabindex="0" type="button"><svg class="icon-noB79L" fill="none" height="20" stroke="var(--color-fg-primary)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><g><path d="M2.53001 7.81595C3.49179 4.73911 6.43281 2.5 9.91173 2.5C13.1684 2.5 15.9537 4.46214 17.0852 7.23684L17.6179 8.67647M17.6179 8.67647L18.5002 4.26471M17.6179 8.67647L13.6473 6.91176M17.4995 12.1841C16.5378 15.2609 13.5967 17.5 10.1178 17.5C6.86118 17.5 4.07589 15.5379 2.94432 12.7632L2.41165 11.3235M2.41165 11.3235L1.5293 15.7353M2.41165 11.3235L6.38224 13.0882"></path></g></svg></button><button class="pencraft pc-reset pencraft icon-container view-image buttonBase-nxj3kw" tabindex="0" type="button"><svg class="lucide lucide-maximize2 lucide-maximize-2 icon-noB79L" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" x2="14" y1="3" y2="10"></line><line x1="3" x2="10" y1="21" y2="14"></line></svg></button></div>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-US"><generator uri="https://jekyllrb.com/" version="3.10.0">Jekyll</generator><link href="https://hpc.social/personal-blog/feed.xml" rel="self" type="application/atom+xml" /><link href="https://hpc.social/personal-blog/" rel="alternate" type="text/html" hreflang="en-US" /><updated>2026-12-22T02:19:23-07:00</updated><id>https://hpc.social/personal-blog/feed.xml</id><title type="html">hpc.social - Aggregated Personal Blog</title><subtitle>Shared personal experiences and stories</subtitle><author><name>hpc.social</name><email>info@hpc.social</email></author><entry><title type="html">NUMA Optimization Strategies for Memory Intensive HPC Workloads</title><link href="https://hpc.social/personal-blog/2026/numa-optimization-strategies-for-memory-intensive-hpc-workloads/" rel="alternate" type="text/html" title="NUMA Optimization Strategies for Memory Intensive HPC Workloads" /><published>2026-12-20T15:32:55-07:00</published><updated>2026-12-20T15:32:55-07:00</updated><id>https://hpc.social/personal-blog/2026/numa-optimization-strategies-for-memory-intensive-hpc-workloads</id><content type="html" xml:base="https://hpc.social/personal-blog/2026/numa-optimization-strategies-for-memory-intensive-hpc-workloads/"><![CDATA[<div class="captioned-image-container"><figure><a class="image-link image2 is-viewable-img" href="https://substackcdn.com/image/fetch/$s_!Ku19!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fbb0dc761-bc4c-43d7-aa13-7220c39440bb_2000x1324.jpeg" target="_blank"><div class="image2-inset"><source type="image/webp" /><img alt="" class="sizing-normal" height="964" src="https://substackcdn.com/image/fetch/$s_!Ku19!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fbb0dc761-bc4c-43d7-aa13-7220c39440bb_2000x1324.jpeg" width="1456" /><div class="image-link-expand"><div class="pencraft pc-display-flex pc-gap-8 pc-reset"><button class="pencraft pc-reset pencraft icon-container restack-image buttonBase-nxj3kw" tabindex="0" type="button"><svg class="icon-noB79L" fill="none" height="20" stroke="var(--color-fg-primary)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><g><path d="M2.53001 7.81595C3.49179 4.73911 6.43281 2.5 9.91173 2.5C13.1684 2.5 15.9537 4.46214 17.0852 7.23684L17.6179 8.67647M17.6179 8.67647L18.5002 4.26471M17.6179 8.67647L13.6473 6.91176M17.4995 12.1841C16.5378 15.2609 13.5967 17.5 10.1178 17.5C6.86118 17.5 4.07589 15.5379 2.94432 12.7632L2.41165 11.3235M2.41165 11.3235L1.5293 15.7353M2.41165 11.3235L6.38224 13.0882"></path></g></svg></button><button class="pencraft pc-reset pencraft icon-container view-image buttonBase-nxj3kw" tabindex="0" type="button"><svg class="lucide lucide-maximize2 lucide-maximize-2 icon-noB79L" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" x2="14" y1="3" y2="10"></line><line x1="3" x2="10" y1="21" y2="14"></line></svg></button></div>
+</div>
+</div>
+</a></figure></div>
+<p>Modern HPC servers are designed to deliver enormous computational performance. They contain multiple CPU sockets, hundreds of processing cores, large memory capacities and increasingly sophisticated memory architectures.</p>
+<p>But having more CPU cores and more memory does not automatically mean an application will use those resources efficiently.</p>
+<p>One of the factors that can significantly influence performance in multi socket systems is something that is often overlooked: <strong>memory locality</strong>.</p>
+<p>An application might have access to hundreds of CPU cores and several terabytes of RAM, yet still experience performance degradation because its processes are accessing memory located far from the CPUs executing them.</p>
+<p>This is where Non Uniform Memory Access, commonly known as NUMA, becomes important.</p>
+<p>Understanding NUMA is not just useful for Linux system administrators. It is an essential part of HPC infrastructure engineering, particularly when managing memory intensive applications, MPI workloads and large scale scientific computing environments.</p>
+<p>Let&#8217;s explore how NUMA works, why it matters and how HPC engineers can investigate and optimise memory placement on Linux systems.</p>
+<h2>1. Understanding NUMA Architecture</h2>
+<p>To understand NUMA, it helps to look at how modern multi socket servers are designed.</p>
+<p>Older computer architectures generally presented processors with a relatively uniform view of system memory. As server processors evolved, manufacturers introduced systems containing multiple CPU sockets, each with its own integrated memory controllers and locally attached memory.</p>
+<p>In a NUMA architecture, memory access time depends partly on where the memory is physically located relative to the CPU requesting it.</p>
+<p>Each CPU socket typically has access to its own local memory. It can also access memory connected to another CPU socket through the processor interconnect.</p>
+<p>This creates two important concepts:</p>
+<p><strong>Local memory access:</strong> A CPU accesses memory attached to its own NUMA node.</p>
+<p><strong>Remote memory access:</strong> A CPU accesses memory attached to another NUMA node.</p>
+<p>Local memory access generally offers lower latency and avoids some of the additional inter socket communication involved in remote access.</p>
+<p>Remote memory is not necessarily slow or unusable. Modern processors are designed to support it efficiently. However, excessive remote memory access can introduce additional latency and interconnect traffic, potentially affecting application performance.</p>
+<p>Think of a server with two CPU sockets.</p>
+<p>Each processor has its own nearby memory. When a process running on CPU socket 0 accesses memory attached to socket 0, the request can be handled locally.</p>
+<p>When that same process accesses memory attached to socket 1, the request must travel across the processor interconnect.</p>
+<p>The application still receives its data, but the access path is different.</p>
+<p>This is the fundamental idea behind NUMA.</p>
+<h2>2. What Is a NUMA Node?</h2>
+<p>A NUMA node represents a group of processors and memory resources that have relatively similar memory access characteristics.</p>
+<p>In a typical two socket server, the operating system may expose two NUMA nodes, although the actual topology depends on the processor architecture and BIOS configuration.</p>
+<p>Larger systems can expose multiple NUMA nodes per socket.</p>
+<p>For example, consider a hypothetical HPC server with two CPU sockets. Each socket provides 32 physical CPU cores and has 256 GB of locally attached RAM.</p>
+<p>The operating system might expose the following topology:</p>
+<ul><li><p>NUMA Node 0: CPU cores 0&#8211;31 and 256 GB memory.</p>
+</li><li><p>NUMA Node 1: CPU cores 32&#8211;63 and 256 GB memory.</p>
+</li></ul>
+<p>The total system resources are 64 CPU cores and 512 GB of RAM.</p>
+<p>However, these resources are not all equally close to every CPU.</p>
+<p>This distinction becomes important when applications are launched across multiple CPU sockets.</p>
+<p>A process executing on NUMA Node 0 might allocate memory on Node 1, depending on memory policies, available resources and application behaviour.</p>
+<p>If this happens frequently, the application may generate substantial remote memory traffic.</p>
+<p>It is important to remember that this is a simplified example. Real server topologies can contain multiple NUMA domains per socket, shared caches and different interconnect arrangements.</p>
+<h2>3. Why NUMA Matters in HPC Workloads</h2>
+<p>NUMA becomes particularly important in HPC because many scientific applications are sensitive to memory bandwidth, latency and data movement.</p>
+<p>Consider applications involving computational fluid dynamics, weather modelling, molecular dynamics or large scale numerical simulations.</p>
+<p>These applications frequently process large datasets and perform repeated memory operations.</p>
+<p>Even when CPU utilisation appears healthy, an application may not be achieving the expected performance.</p>
+<p>One possible reason is inefficient memory placement.</p>
+<p>There are several ways this can happen.</p>
+<p><strong>Remote memory access</strong></p>
+<p>A process running on one NUMA node accesses memory allocated on another node. Repeated remote accesses can increase memory latency and consume interconnect bandwidth.</p>
+<p><strong>Poor CPU placement</strong></p>
+<p>An application launches multiple threads or processes without appropriate CPU affinity. Threads may move between CPU cores, potentially disrupting cache locality and memory locality.</p>
+<p><strong>Unbalanced memory allocation</strong></p>
+<p>One NUMA node may experience substantial memory pressure while another still has available memory. This can lead to less efficient placement and resource utilisation.</p>
+<p><strong>Inefficient MPI process placement</strong></p>
+<p>Distributed applications often use multiple MPI ranks across CPU sockets. If process placement and memory allocation are not aligned, ranks may access remote memory more frequently than necessary.</p>
+<p>These problems do not always indicate a hardware fault or a misconfigured server. Sometimes the underlying issue is simply how the application is placed on the available hardware.</p>
+<h2>4. Understanding CPU Affinity and Memory Binding</h2>
+<p>Two important concepts in NUMA optimisation are CPU affinity and memory binding.</p>
+<p>They are related, but they solve different problems.</p>
+<p>CPU affinity controls where a process or thread is allowed to execute.</p>
+<p>Memory binding controls which NUMA nodes are allowed to supply memory for a process.</p>
+<p>For example, imagine an application running on CPU cores belonging to NUMA Node 0.</p>
+<p>If its memory is allocated primarily on Node 1, the application may generate unnecessary remote memory traffic.</p>
+<p>A better placement strategy is to align CPU execution and memory allocation where the workload benefits from it.</p>
+<p>This is particularly relevant when running multi threaded scientific applications or MPI workloads across multiple sockets.</p>
+<p>However, restricting a process to one NUMA node is not automatically the best solution. Large applications may benefit from distributing both CPU execution and memory allocation across several nodes.</p>
+<p>The objective is to make placement consistent with the application&#8217;s memory access patterns and resource requirements.</p>
+<h2>5. Investigating NUMA Topology on Linux</h2>
+<p>Before making any optimisation changes, an HPC administrator should understand the actual NUMA topology of the server.</p>
+<p>Linux provides several useful tools for this.</p>
+<p><strong>First, inspect the CPU topology:</strong></p>
+<pre><code><code>lscpu</code></code></pre>
+<p>Look for information such as:</p>
+<ul><li><p>CPU(s)</p>
+</li><li><p>Socket(s)</p>
+</li><li><p>Core(s) per socket</p>
+</li><li><p>Thread(s) per core</p>
+</li><li><p>NUMA node(s)</p>
+</li><li><p>NUMA node CPU assignments</p>
+</li></ul>
+<p>For more detailed information:</p>
+<pre><code><code>lscpu -e</code></code></pre>
+<p>This displays CPU topology in a more granular format, helping administrators understand which logical CPUs belong to each socket and NUMA node.</p>
+<p><strong>Next, inspect the NUMA memory layout:</strong></p>
+<pre><code><code>numactl --hardware</code></code></pre>
+<p>This command displays the available NUMA nodes, their CPU assignments, memory capacity and distance information.</p>
+<p>An illustrative output might look like this:</p>
+<pre><code><code>available: 2 nodes (0-1)
+
+node 0 cpus: 0-31
+node 0 size: 262144 MB
+node 0 free: 180000 MB
+
+node 1 cpus: 32-63
+node 1 size: 262144 MB
+node 1 free: 175000 MB
+
+node distances:
+node   0   1
+  0:  10  20
+  1:  20  10</code></code></pre>
+<p>These are illustrative values rather than measurements from a particular server.</p>
+<p>The distance matrix represents relative memory access costs. It is not a direct measurement of latency in nanoseconds.</p>
+<p>The important observation is that each node has a lower distance to its own local memory than to the other node.</p>
+<p>This provides a useful starting point for understanding the hardware topology.</p>
+<h2>6. Monitoring NUMA Memory Distribution</h2>
+<p>Understanding the topology is only the first step.</p>
+<p>An administrator also needs to investigate how applications are actually using memory across the NUMA nodes.</p>
+<p>One particularly useful command is:</p>
+<pre><code><code>numastat</code></code></pre>
+<p>It provides information about memory allocation and distribution across NUMA nodes.</p>
+<p>For example:</p>
+<pre><code><code>numastat</code></code></pre>
+<p>You can also inspect NUMA statistics for a specific process:</p>
+<pre><code><code>numastat -p PID</code></code></pre>
+<p>Replace <code>PID</code> with the process ID you want to investigate.</p>
+<p>This can help identify whether memory allocation is concentrated on particular NUMA nodes.</p>
+<p>Another useful source of information is:</p>
+<pre><code><code>cat /proc/PID/numa_maps</code></code></pre>
+<p>This provides detailed information about the memory mappings of a process and their distribution across NUMA nodes.</p>
+<p>For ongoing investigation, administrators can compare these outputs before and during workload execution.</p>
+<p>The aim is not simply to achieve equal memory usage across every node. The aim is to understand whether the memory distribution makes sense for the application&#8217;s CPU placement and access patterns.</p>
+<h2>7. Practical NUMA Optimisation Using numactl</h2>
+<p>Linux provides the <code>numactl</code> utility for controlling NUMA related process placement and memory policies.</p>
+<p>Let&#8217;s look at a few practical examples.</p>
+<p><strong>Example 1: Run a process on a specific NUMA node</strong></p>
+<pre><code><code>numactl --cpunodebind=0 --membind=0 ./application</code></code></pre>
+<p>This instructs the process to:</p>
+<ul><li><p>Use CPUs associated with NUMA Node 0.</p>
+</li><li><p>Allocate memory from NUMA Node 0.</p>
+</li></ul>
+<p>This is useful when testing workloads that are expected to operate primarily within one NUMA domain.</p>
+<p><strong>Example 2: Bind execution to a particular NUMA node while allowing memory allocation across nodes</strong></p>
+<pre><code><code>numactl --cpunodebind=0 --interleave=all ./application</code></code></pre>
+<p>This binds CPU execution to Node 0 while distributing memory allocation across the available NUMA nodes.</p>
+<p>This can be useful for specific memory intensive workloads, but it does not automatically improve performance. Interleaving can increase remote memory access for applications that would otherwise benefit from local allocation.</p>
+<p><strong>Example 3: Allow memory allocation across selected nodes</strong></p>
+<pre><code><code>numactl --membind=0,1 ./application</code></code></pre>
+<p>This permits memory allocation from the selected NUMA nodes, subject to the specified memory policy and available resources.</p>
+<p>These examples demonstrate how administrators can influence placement without modifying the application itself.</p>
+<p>However, NUMA policies should always be tested against the actual workload. A policy that benefits one application may reduce performance for another.</p>
+<h2>8. NUMA Optimisation in Slurm Clusters</h2>
+<p>NUMA optimisation becomes even more interesting in a production HPC environment managed by Slurm.</p>
+<p>In a cluster, applications are not usually launched manually on compute nodes. Slurm allocates resources and starts workloads according to configured scheduling policies.</p>
+<p>This means NUMA aware placement needs to be considered alongside Slurm&#8217;s CPU allocation and task affinity mechanisms.</p>
+<p>Slurm provides several configuration options for CPU binding and resource management.</p>
+<p>For example, an administrator might investigate:</p>
+<pre><code><code>SelectType=select/cons_tres
+SelectTypeParameters=CR_Core
+TaskPlugin=task/cgroup,task/affinity</code></code></pre>
+<p>These are example configuration settings, not a complete recommended configuration for every cluster.</p>
+<p>The relevant behaviour depends on the Slurm version, node topology, consumable resource configuration and site policies.</p>
+<p>A job submission can also request CPU binding:</p>
+<pre><code><code>srun --cpu-bind=cores ./application</code></code></pre>
+<p>For a more explicit NUMA aware experiment, an administrator can use:</p>
+<pre><code><code>srun --cpu-bind=verbose,numa ./application</code></code></pre>
+<p>The exact supported binding options should be checked against the installed Slurm version.</p>
+<p>For MPI applications, process distribution, CPU binding and memory placement should be considered together.</p>
+<p>A well designed Slurm configuration helps ensure that applications receive the resources requested by users while maintaining sensible placement across the compute node.</p>
+<p>One important point: Slurm CPU binding does not, by itself, guarantee that every memory allocation is local. Memory policy and application behaviour still matter.</p>
+<h2>9. Common NUMA Optimisation Mistakes</h2>
+<p>NUMA tuning is not simply about forcing every application to use local memory.</p>
+<p>There are several mistakes worth avoiding.</p>
+<p><strong>Assuming local memory is always the only solution</strong></p>
+<p>Some applications benefit from spreading memory allocations across multiple NUMA nodes, particularly when their memory bandwidth requirements exceed the capacity of one node.</p>
+<p><strong>Ignoring application behaviour</strong></p>
+<p>A workload with many independent MPI ranks may require a different placement strategy from a single multi threaded application.</p>
+<p><strong>Over restricting CPU resources</strong></p>
+<p>Binding a workload to too few CPU cores or one NUMA node can create CPU and memory bandwidth bottlenecks.</p>
+<p><strong>Changing BIOS settings without measurements</strong></p>
+<p>Modern server platforms expose several memory and NUMA related configuration options. Changing these without understanding the workload can introduce unexpected behaviour.</p>
+<p><strong>Optimising based only on CPU utilisation</strong></p>
+<p>A server can show high CPU utilisation while an application still suffers from poor memory locality, bandwidth limitations or remote memory access.</p>
+<p>Good NUMA optimisation requires measurement, controlled testing and comparison.</p>
+<h2>10. A Practical NUMA Performance Investigation</h2>
+<p>Imagine a scientific application running on a dual socket HPC compute node.</p>
+<p>The application uses multiple CPU cores, but its execution time is higher than expected.</p>
+<p>CPU utilisation looks reasonable, and there are no obvious hardware errors.</p>
+<p>Rather than immediately increasing the number of allocated CPU cores, an administrator could investigate the following:</p>
+<p>First, inspect the system topology using <code>lscpu</code> and <code>numactl --hardware</code>.</p>
+<p>Next, examine the application&#8217;s memory distribution using <code>numastat -p PID</code> and <code>/proc/PID/numa_maps</code>.</p>
+<p>Then investigate CPU placement and process affinity.</p>
+<p>If the application is running across multiple NUMA nodes, determine whether memory placement is consistent with the execution pattern.</p>
+<p>Finally, run controlled benchmarks using different CPU and memory binding policies.</p>
+<p>Compare:</p>
+<ul><li><p>Total application execution time.</p>
+</li><li><p>Memory bandwidth.</p>
+</li><li><p>CPU utilisation.</p>
+</li><li><p>NUMA memory distribution.</p>
+</li><li><p>Remote memory access behaviour, where suitable hardware counters are available.</p>
+</li></ul>
+<p>For a more complete investigation, tools such as <code>perf</code> and processor specific performance monitoring utilities can provide additional insight into memory access behaviour.</p>
+<p>The key is to change one variable at a time and compare the results under consistent conditions.</p>
+<p>This turns NUMA optimisation from guesswork into a measurable engineering process.</p>
+<h2>11. What HPC Administrators Should Remember</h2>
+<p>NUMA is an important part of modern server architecture, particularly in multi socket systems where applications compete for CPU, memory and interconnect resources.</p>
+<p>For HPC engineers, understanding NUMA means looking beyond the number of available CPU cores and the total amount of installed RAM.</p>
+<p>It means understanding where memory resides, how processes are placed and how applications interact with the underlying hardware.</p>
+<p>Tools such as <code>lscpu</code>, <code>numactl</code> and <code>numastat</code> provide a practical starting point for investigating these behaviours.</p>
+<p>In production clusters, NUMA optimisation should be approached carefully. Hardware topology, application characteristics, MPI placement and workload scheduling all influence the final result.</p>
+<p>The objective is not to apply the same binding policy everywhere. It is to understand the workload and choose a placement strategy that makes efficient use of the hardware.</p>
+<p>Ultimately, a high performance computing system is not just about having powerful processors. It is about ensuring that processors, memory and communication resources work together efficiently.</p>
+<p><strong>Final thoughts</strong></p>
+<p>A server can have hundreds of CPU cores and terabytes of memory, but if an application cannot access those resources efficiently, its theoretical hardware capabilities may never translate into real application performance.</p>
+<p>That is why NUMA awareness is an important skill for anyone working with modern HPC infrastructure.</p>
+<p>Understanding memory locality is one more step towards becoming a better HPC engineer.</p>
+<div><hr /></div>
+<p><strong>Part of the Linux Internals for HPC Engineers series</strong></p>
+<p>This article is Episode 01 of a practical engineering series by HPC Pulse, exploring the Linux internals and system level technologies that influence performance, scalability and reliability in high performance computing environments.</p>
+<p><strong>Coming next:</strong></p>
+<p><em>Understanding Linux CPU Scheduling and Process Affinity in HPC Environments.</em></p>
+<p>We will explore how Linux schedules processes across CPU cores, how affinity influences execution and why correct process placement matters for scientific workloads.</p>
+<p>Follow <strong>HPC Pulse</strong> for more practical insights into Linux engineering, HPC architecture, performance optimisation and modern AI infrastructure.</p>]]></content><author><name>Muhammad Zubair Bin Akbar</name></author><category term="muhammad-zubair-bin-akbar" /><summary type="html"><![CDATA[Modern HPC servers are designed to deliver enormous computational performance. They contain multiple CPU sockets, hundreds of processing cores, large memory capacities and increasingly sophisticated memory architectures. But having more CPU cores and more memory does not automatically mean an application will use those resources efficiently. One of the factors that can significantly influence performance in multi socket systems is something that is often overlooked: memory locality. An application might have access to hundreds of CPU cores and several terabytes of RAM, yet still experience performance degradation because its processes are accessing memory located far from the CPUs executing them. This is where Non Uniform Memory Access, commonly known as NUMA, becomes important. Understanding NUMA is not just useful for Linux system administrators. It is an essential part of HPC infrastructure engineering, particularly when managing memory intensive applications, MPI workloads and large scale scientific computing environments. Let&#8217;s explore how NUMA works, why it matters and how HPC engineers can investigate and optimise memory placement on Linux systems. 1. Understanding NUMA Architecture To understand NUMA, it helps to look at how modern multi socket servers are designed. Older computer architectures generally presented processors with a relatively uniform view of system memory. As server processors evolved, manufacturers introduced systems containing multiple CPU sockets, each with its own integrated memory controllers and locally attached memory. In a NUMA architecture, memory access time depends partly on where the memory is physically located relative to the CPU requesting it. Each CPU socket typically has access to its own local memory. It can also access memory connected to another CPU socket through the processor interconnect. This creates two important concepts: Local memory access: A CPU accesses memory attached to its own NUMA node. Remote memory access: A CPU accesses memory attached to another NUMA node. Local memory access generally offers lower latency and avoids some of the additional inter socket communication involved in remote access. Remote memory is not necessarily slow or unusable. Modern processors are designed to support it efficiently. However, excessive remote memory access can introduce additional latency and interconnect traffic, potentially affecting application performance. Think of a server with two CPU sockets. Each processor has its own nearby memory. When a process running on CPU socket 0 accesses memory attached to socket 0, the request can be handled locally. When that same process accesses memory attached to socket 1, the request must travel across the processor interconnect. The application still receives its data, but the access path is different. This is the fundamental idea behind NUMA. 2. What Is a NUMA Node? A NUMA node represents a group of processors and memory resources that have relatively similar memory access characteristics. In a typical two socket server, the operating system may expose two NUMA nodes, although the actual topology depends on the processor architecture and BIOS configuration. Larger systems can expose multiple NUMA nodes per socket. For example, consider a hypothetical HPC server with two CPU sockets. Each socket provides 32 physical CPU cores and has 256 GB of locally attached RAM. The operating system might expose the following topology: NUMA Node 0: CPU cores 0&#8211;31 and 256 GB memory. NUMA Node 1: CPU cores 32&#8211;63 and 256 GB memory. The total system resources are 64 CPU cores and 512 GB of RAM. However, these resources are not all equally close to every CPU. This distinction becomes important when applications are launched across multiple CPU sockets. A process executing on NUMA Node 0 might allocate memory on Node 1, depending on memory policies, available resources and application behaviour. If this happens frequently, the application may generate substantial remote memory traffic. It is important to remember that this is a simplified example. Real server topologies can contain multiple NUMA domains per socket, shared caches and different interconnect arrangements. 3. Why NUMA Matters in HPC Workloads NUMA becomes particularly important in HPC because many scientific applications are sensitive to memory bandwidth, latency and data movement. Consider applications involving computational fluid dynamics, weather modelling, molecular dynamics or large scale numerical simulations. These applications frequently process large datasets and perform repeated memory operations. Even when CPU utilisation appears healthy, an application may not be achieving the expected performance. One possible reason is inefficient memory placement. There are several ways this can happen. Remote memory access A process running on one NUMA node accesses memory allocated on another node. Repeated remote accesses can increase memory latency and consume interconnect bandwidth. Poor CPU placement An application launches multiple threads or processes without appropriate CPU affinity. Threads may move between CPU cores, potentially disrupting cache locality and memory locality. Unbalanced memory allocation One NUMA node may experience substantial memory pressure while another still has available memory. This can lead to less efficient placement and resource utilisation. Inefficient MPI process placement Distributed applications often use multiple MPI ranks across CPU sockets. If process placement and memory allocation are not aligned, ranks may access remote memory more frequently than necessary. These problems do not always indicate a hardware fault or a misconfigured server. Sometimes the underlying issue is simply how the application is placed on the available hardware. 4. Understanding CPU Affinity and Memory Binding Two important concepts in NUMA optimisation are CPU affinity and memory binding. They are related, but they solve different problems. CPU affinity controls where a process or thread is allowed to execute. Memory binding controls which NUMA nodes are allowed to supply memory for a process. For example, imagine an application running on CPU cores belonging to NUMA Node 0. If its memory is allocated primarily on Node 1, the application may generate unnecessary remote memory traffic. A better placement strategy is to align CPU execution and memory allocation where the workload benefits from it. This is particularly relevant when running multi threaded scientific applications or MPI workloads across multiple sockets. However, restricting a process to one NUMA node is not automatically the best solution. Large applications may benefit from distributing both CPU execution and memory allocation across several nodes. The objective is to make placement consistent with the application&#8217;s memory access patterns and resource requirements. 5. Investigating NUMA Topology on Linux Before making any optimisation changes, an HPC administrator should understand the actual NUMA topology of the server. Linux provides several useful tools for this. First, inspect the CPU topology: lscpu Look for information such as: CPU(s) Socket(s) Core(s) per socket Thread(s) per core NUMA node(s) NUMA node CPU assignments For more detailed information: lscpu -e This displays CPU topology in a more granular format, helping administrators understand which logical CPUs belong to each socket and NUMA node. Next, inspect the NUMA memory layout: numactl --hardware This command displays the available NUMA nodes, their CPU assignments, memory capacity and distance information. An illustrative output might look like this: available: 2 nodes (0-1)]]></summary></entry><entry><title type="html">Comparing Intel and AMD CPUs in HPC- How to Benchmark, Analyse and Understand Performance</title><link href="https://hpc.social/personal-blog/2026/comparing-intel-and-amd-cpus-in-hpc-how-to-benchmark-analyse-and-understand-performance/" rel="alternate" type="text/html" title="Comparing Intel and AMD CPUs in HPC- How to Benchmark, Analyse and Understand Performance" /><published>2026-12-17T16:42:52-07:00</published><updated>2026-12-17T16:42:52-07:00</updated><id>https://hpc.social/personal-blog/2026/comparing-intel-and-amd-cpus-in-hpc-how-to-benchmark-analyse-and-understand-performance</id><content type="html" xml:base="https://hpc.social/personal-blog/2026/comparing-intel-and-amd-cpus-in-hpc-how-to-benchmark-analyse-and-understand-performance/"><![CDATA[<div class="captioned-image-container"><figure><a class="image-link image2 is-viewable-img" href="https://substackcdn.com/image/fetch/$s_!p_mo!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc3076446-054d-4cea-abde-a2f43aafd5dc_1920x1282.jpeg" target="_blank"><div class="image2-inset"><source type="image/webp" /><img alt="" class="sizing-normal" height="972" src="https://substackcdn.com/image/fetch/$s_!p_mo!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc3076446-054d-4cea-abde-a2f43aafd5dc_1920x1282.jpeg" width="1456" /><div class="image-link-expand"><div class="pencraft pc-display-flex pc-gap-8 pc-reset"><button class="pencraft pc-reset pencraft icon-container restack-image buttonBase-nxj3kw" tabindex="0" type="button"><svg class="icon-noB79L" fill="none" height="20" stroke="var(--color-fg-primary)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><g><path d="M2.53001 7.81595C3.49179 4.73911 6.43281 2.5 9.91173 2.5C13.1684 2.5 15.9537 4.46214 17.0852 7.23684L17.6179 8.67647M17.6179 8.67647L18.5002 4.26471M17.6179 8.67647L13.6473 6.91176M17.4995 12.1841C16.5378 15.2609 13.5967 17.5 10.1178 17.5C6.86118 17.5 4.07589 15.5379 2.94432 12.7632L2.41165 11.3235M2.41165 11.3235L1.5293 15.7353M2.41165 11.3235L6.38224 13.0882"></path></g></svg></button><button class="pencraft pc-reset pencraft icon-container view-image buttonBase-nxj3kw" tabindex="0" type="button"><svg class="lucide lucide-maximize2 lucide-maximize-2 icon-noB79L" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" x2="14" y1="3" y2="10"></line><line x1="3" x2="10" y1="21" y2="14"></line></svg></button></div>
 </div>
 </div>
 </a></figure></div>
@@ -2577,188 +2790,4 @@ After 10 minutes: 450</code></code></pre>
 </li><li><p><a href="https://networking-docs.nvidia.com/winofdocumentation/55054000/infiniband-fabric-diagnostic-utilities">NVIDIA InfiniBand Fabric Diagnostic Utilities</a></p>
 </li><li><p><a href="https://docs.kernel.org/admin-guide/abi-stable.html">Linux InfiniBand counter definitions</a></p>
 </li><li><p><a href="https://networking-docs.nvidia.com/ufmsdnappswum/4146/appendix-supported-port-counters-and-events">NVIDIA InfiniBand Port Counters</a></p>
-</li></ul>]]></content><author><name>Muhammad Zubair Bin Akbar</name></author><category term="muhammad-zubair-bin-akbar" /><summary type="html"><![CDATA[Introduction Imagine submitting an MPI job to an HPC cluster. It starts normally, but something does not feel right. A job that usually finishes in 20 minutes is now taking 45 minutes. Some MPI ranks appear to be waiting for others. Another job occasionally fails with communication errors. You check CPU and memory utilisation, but nothing looks unusual. Could the problem be the InfiniBand network? InfiniBand is designed to provide high bandwidth and low latency communication between compute nodes. It is widely used in HPC environments because applications such as MPI depend on fast communication between nodes. However, even a high performance network can experience problems. A damaged cable, a faulty transceiver, a problematic switch port or other physical and network issues can affect communication. The difficult part is that these problems are not always obvious. A node might remain online, network interfaces might show an active link, and jobs might still run. Yet performance can be significantly affected. This is where InfiniBand diagnostic tools become useful. In this article, we will look at one particularly useful tool called ibqueryerrors. We will understand what it does, what different errors mean, what symptoms users might experience and how an HPC administrator can investigate potential network problems. First, what is InfiniBand? Before looking at the troubleshooting commands, let&#8217;s understand what we are troubleshooting. In a typical HPC cluster, multiple compute nodes work together to complete a computational task. For example, imagine an application running across four compute nodes: Node 1Node 2Node 3Node 4 Each node performs part of the calculation. However, they also need to exchange information with one another. An MPI application might frequently send and receive data between nodes. If communication becomes slow, the entire application can become slower, even when the processors have plenty of available resources. InfiniBand provides a high speed network for this communication. A simplified InfiniBand setup includes: Host Channel Adapter (HCA): The network adapter installed in a compute server. It connects the server to the InfiniBand fabric. InfiniBand cable or transceiver: The physical connection between the server and the switch. InfiniBand switch: Connects multiple compute nodes and forwards network traffic between them. Subnet Manager: Manages the InfiniBand fabric, including discovering devices and configuring routes. Think of an InfiniBand fabric as a road network connecting different buildings. The compute nodes are the buildings, the cables are the roads, and the switches are the junctions. If a road develops a problem, traffic might slow down or become disrupted. Similarly, a problem with an InfiniBand link can affect communication between compute nodes. What happens when an InfiniBand link develops errors? InfiniBand links continuously exchange data. During transmission, the hardware monitors the integrity of the communication. If something goes wrong, the hardware can detect errors and update its counters. These counters help administrators understand what is happening on the network. For example, a cable or transceiver problem might cause physical transmission errors. The link may attempt to recover automatically. If recovery fails, the link could go down. The important point is that not every error immediately causes a network outage. Some errors can occur while the link remains operational. This is why an administrator might see a node online even though its network connection is experiencing problems. What would an HPC user actually experience? This is one of the most important parts of troubleshooting. Users do not normally see InfiniBand counters. They experience the impact on their applications. Here are some possible symptoms. 1. MPI jobs taking longer than usual Imagine running an MPI application across eight compute nodes. Previously, the application completed in 30 minutes. Now it takes 50 minutes, even though the CPU utilisation and memory consumption appear similar. One possible explanation is that communication between nodes has become slower. MPI applications frequently exchange data between ranks. If communication is delayed, some ranks may spend more time waiting for messages instead of performing calculations. This can reduce overall application performance. However, slow MPI jobs can also result from application behaviour, CPU imbalance, storage delays or other network issues. InfiniBand errors are one possibility to investigate, not an automatic explanation. 2. MPI jobs hanging or waiting for communication Another possible symptom is an MPI job that appears to stop making progress. For example, several MPI ranks might be waiting for data from another rank. If communication between two nodes is disrupted, the application might experience delays or fail to complete a communication operation. From the user&#8217;s perspective, the job may appear stuck. The actual cause could be an application deadlock, an MPI problem or a network issue. Network counters and application logs help narrow down the possibilities. 3. Inconsistent application performance Sometimes the problem is not permanent. A job might run normally today but become significantly slower tomorrow. Another job using the same compute nodes might perform differently. This can happen when a network link experiences intermittent errors or recovery events. For example, a physical connection might work most of the time but occasionally experience errors that require the link to recover. The network remains available, but communication performance becomes inconsistent. 4. MPI communication errors or job failures In more serious situations, network problems can cause communication failures. Users might see MPI errors, connection failures, communication timeouts or jobs terminating unexpectedly. The exact error message depends on the MPI implementation, communication library and nature of the failure. For example, an application using Open MPI and UCX may report communication or transport errors if the underlying connection becomes unavailable. It is important not to assume that every UCX error is caused by InfiniBand. Configuration mismatches, software problems and other issues can produce similar symptoms. 5. A compute node becoming unavailable If an InfiniBand link goes down completely, communication through that connection may no longer be possible. Depending on the cluster configuration and application, this can result in failed jobs, unreachable nodes or communication failures. The compute node itself might still be accessible through its Ethernet management network. This is another reason why an administrator should not assume that an accessible server has a healthy InfiniBand connection. Introducing ibqueryerrors Now that we understand the symptoms, let&#8217;s look at the tool. ibqueryerrors is an InfiniBand diagnostic utility that queries and reports port error counters across an InfiniBand fabric. It is part of the infiniband-diags utilities. Rather than checking only one network interface, it can examine ports across the fabric and report counters that exceed their configured thresholds. By default, the threshold is zero. This means counters with nonzero values can appear in the output. This makes it useful when investigating a suspected network problem because it can help identify which ports are reporting errors. It can also report additional port and link information, helping an administrator identify the devices involved. One important thing to understand: ibqueryerrors identifies counters that deserve investigation. It does not automatically tell you the root cause. A reported error might be related to a physical connection, a switch port, a network adapter or another condition. Further investigation is needed. Installing and checking ibqueryerrors On a RHEL based system, the utility is generally provided by the infiniband-diags package. You can check whether it is installed: rpm -q infiniband-diags If it is not installed, install it using your configured package repositories: sudo dnf install infiniband-diags Then check whether the command is available: which ibqueryerrors You should also confirm that the InfiniBand devices are visible: ibstat The output provides basic information about the local InfiniBand adapter, including its port state and physical link state. For example, you might see: CA 'mlx5_0' CA type: MT4123 Number of ports: 1 Port 1: State: Active Physical state: LinkUp Rate: 200 This is an illustrative example. Actual output depends on the hardware and software version. An active link is a good starting point, but it does not guarantee that the connection is completely free of errors. Running ibqueryerrors The basic command is straightforward: ibqueryerrors The tool queries the fabric and reports port error counters that exceed their thresholds. You might see output similar to the following: # Port info: Lid 12 port 1 SymbolErrorCounter: 15 LinkErrorRecoveryCounter: 3 LinkDownedCounter: 1]]></summary></entry><entry><title type="html">Slurm CPU and Memory Allocation Explained- Understanding Tasks, Cores and Nodes</title><link href="https://hpc.social/personal-blog/2026/slurm-cpu-and-memory-allocation-explained-understanding-tasks-cores-and-nodes/" rel="alternate" type="text/html" title="Slurm CPU and Memory Allocation Explained- Understanding Tasks, Cores and Nodes" /><published>2026-11-18T16:23:00-07:00</published><updated>2026-11-18T16:23:00-07:00</updated><id>https://hpc.social/personal-blog/2026/slurm-cpu-and-memory-allocation-explained-understanding-tasks-cores-and-nodes</id><content type="html" xml:base="https://hpc.social/personal-blog/2026/slurm-cpu-and-memory-allocation-explained-understanding-tasks-cores-and-nodes/"><![CDATA[<div class="captioned-image-container"><figure><a class="image-link image2 is-viewable-img" href="https://substackcdn.com/image/fetch/$s_!9_Zy!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F294d82d1-53e9-4c83-928a-98aa1c09ff89_8478x5652.jpeg" target="_blank"><div class="image2-inset"><source type="image/webp" /><img alt="" class="sizing-normal" height="971" src="https://substackcdn.com/image/fetch/$s_!9_Zy!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F294d82d1-53e9-4c83-928a-98aa1c09ff89_8478x5652.jpeg" width="1456" /><div class="image-link-expand"><div class="pencraft pc-display-flex pc-gap-8 pc-reset"><button class="pencraft pc-reset pencraft icon-container restack-image buttonBase-nxj3kw" tabindex="0" type="button"><svg class="icon-noB79L" fill="none" height="20" stroke="var(--color-fg-primary)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><g><path d="M2.53001 7.81595C3.49179 4.73911 6.43281 2.5 9.91173 2.5C13.1684 2.5 15.9537 4.46214 17.0852 7.23684L17.6179 8.67647M17.6179 8.67647L18.5002 4.26471M17.6179 8.67647L13.6473 6.91176M17.4995 12.1841C16.5378 15.2609 13.5967 17.5 10.1178 17.5C6.86118 17.5 4.07589 15.5379 2.94432 12.7632L2.41165 11.3235M2.41165 11.3235L1.5293 15.7353M2.41165 11.3235L6.38224 13.0882"></path></g></svg></button><button class="pencraft pc-reset pencraft icon-container view-image buttonBase-nxj3kw" tabindex="0" type="button"><svg class="lucide lucide-maximize2 lucide-maximize-2 icon-noB79L" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" x2="14" y1="3" y2="10"></line><line x1="3" x2="10" y1="21" y2="14"></line></svg></button></div>
-</div>
-</div>
-</a></figure></div>
-<p></p>
-<p>When submitting a job to an HPC cluster using Slurm, you will often come across options such as <code>--ntasks</code>, <code>--cpus-per-task</code>, <code>--ntasks-per-node</code>, <code>--mem</code> and <code>--mem-per-cpu</code>.</p>
-<p>At first glance, these options might look similar. They all describe resources required by a job, but each controls something different.</p>
-<p>Understanding these options is important because requesting the wrong resources can lead to inefficient resource allocation, poor application performance or jobs waiting unnecessarily in the queue.</p>
-<p>Let&#8217;s understand the concepts behind these options, starting with the basics.</p>
-<h2>1. First, understand the difference between a node, CPU and task</h2>
-<p>Before exploring the Slurm options, we need to understand three basic concepts.</p>
-<p><strong>Node:</strong> A node is simply a computer within an HPC cluster. It has its own CPU cores, memory and other hardware resources.</p>
-<p><strong>CPU core:</strong> Think of a CPU core as a worker that can execute instructions. If a compute node has 32 CPU cores, it has 32 physical processing cores available.</p>
-<p><strong>Task:</strong> A task is an individual unit of work launched by Slurm. In MPI applications, a task commonly represents an MPI process.</p>
-<p>For example, if you run an MPI application with 8 processes, you have 8 tasks. Each process works on its own portion of the calculation and communicates with other processes when necessary.</p>
-<p>A task is not necessarily the same as a CPU core. One task can use one CPU core or multiple CPU cores.</p>
-<p>This distinction is the foundation for understanding Slurm resource requests.</p>
-<h2>2. Understanding CPU allocation options</h2>
-<h3><code>--ntasks</code>: How many tasks do you need?</h3>
-<p>The <code>--ntasks</code> option tells Slurm how many tasks your application needs in total.</p>
-<p>For example:</p>
-<pre><code><code>#SBATCH --ntasks=8</code></code></pre>
-<p>This requests 8 tasks.</p>
-<p>If you are running an MPI application, this generally means 8 MPI processes.</p>
-<p>Slurm can distribute these tasks across one or multiple compute nodes, depending on the available resources and other job requirements.</p>
-<p>For example:</p>
-<ul><li><p>Node 1: 4 tasks</p>
-</li><li><p>Node 2: 4 tasks</p>
-</li></ul>
-<p>The total is still 8 tasks.</p>
-<p><strong>Remember:</strong> <code>--ntasks</code> defines the total number of tasks, not the number of CPU cores.</p>
-<h3><code>--cpus-per-task</code>: How many CPU cores does each task need?</h3>
-<p>Now imagine that one task needs more than one CPU core to perform its work.</p>
-<p>This is common with applications using OpenMP or other multithreaded programming models.</p>
-<p>The <code>--cpus-per-task</code> option tells Slurm how many CPUs to allocate to each task.</p>
-<p>For example:</p>
-<pre><code><code>#SBATCH --ntasks=1
-#SBATCH --cpus-per-task=8</code></code></pre>
-<p>This requests:</p>
-<ul><li><p>1 task</p>
-</li><li><p>8 CPUs for that task</p>
-</li></ul>
-<p>In an OpenMP application, one process can create multiple threads to perform calculations in parallel.</p>
-<p>You can configure the number of OpenMP threads using:</p>
-<pre><code><code>export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK</code></code></pre>
-<p><strong>Remember:</strong> <code>--cpus-per-task</code> controls the CPU allocation for each task, not the total number of tasks.</p>
-<h3><code>--ntasks-per-node</code>: How should tasks be distributed?</h3>
-<p>What if you want to control how many tasks run on each compute node?</p>
-<p>This is where <code>--ntasks-per-node</code> becomes useful.</p>
-<p>For example:</p>
-<pre><code><code>#SBATCH --ntasks=16
-#SBATCH --ntasks-per-node=8</code></code></pre>
-<p>You are requesting:</p>
-<ul><li><p>16 tasks in total</p>
-</li><li><p>Maximum 8 tasks per node</p>
-</li></ul>
-<p>A possible distribution is:</p>
-<ul><li><p>Node 1: 8 tasks</p>
-</li><li><p>Node 2: 8 tasks</p>
-</li></ul>
-<p>Another example:</p>
-<pre><code><code>#SBATCH --ntasks=12
-#SBATCH --ntasks-per-node=4</code></code></pre>
-<p>Slurm can distribute the tasks across three nodes, with 4 tasks on each.</p>
-<p><strong>Remember:</strong> <code>--ntasks</code> defines the total number of tasks, while <code>--ntasks-per-node</code> controls the maximum number of tasks placed on each node.</p>
-<h2>3. Understanding memory allocation options</h2>
-<p>CPU resources are only one part of an HPC job. Applications also need memory to store data, intermediate calculations and other information while running.</p>
-<p>Slurm provides two commonly used options for requesting memory.</p>
-<h3><code>--mem</code>: How much memory does each node need?</h3>
-<p>The <code>--mem</code> option specifies the amount of memory required per node.</p>
-<p>For example:</p>
-<pre><code><code>#SBATCH --nodes=2
-#SBATCH --mem=32G</code></code></pre>
-<p>This requests 32 GB of memory per node.</p>
-<p>Since the job requests two nodes, the total requested memory across the allocation is 64 GB.</p>
-<p>Why per node?</p>
-<p>Because each compute node has its own physical RAM. Memory on one node is not automatically available to applications running on another node.</p>
-<p><strong>Remember:</strong> <code>--mem</code> specifies memory per node, not total memory across the job.</p>
-<h3><code>--mem-per-cpu</code>: How much memory does each allocated CPU need?</h3>
-<p>Instead of requesting a fixed amount of memory per node, you can request memory based on the number of allocated CPUs.</p>
-<p>This is what <code>--mem-per-cpu</code> does.</p>
-<p>For example:</p>
-<pre><code><code>#SBATCH --ntasks=8
-#SBATCH --cpus-per-task=2
-#SBATCH --mem-per-cpu=4G</code></code></pre>
-<p>Let&#8217;s calculate the request.</p>
-<p>Total allocated CPUs:</p>
-<p>8 tasks &#215; 2 CPUs = 16 CPUs.</p>
-<p>Memory request:</p>
-<p>16 CPUs &#215; 4 GB = 64 GB.</p>
-<p>If the tasks are distributed evenly across two nodes, each node receives 8 CPUs and 32 GB of requested memory.</p>
-<p>This approach can be useful when memory requirements generally increase with the number of CPU resources allocated.</p>
-<p><strong>Remember:</strong> <code>--mem-per-cpu</code> specifies memory per allocated CPU, whereas <code>--mem</code> specifies memory per node.</p>
-<p>An important detail: <code>--mem</code>, <code>--mem-per-cpu</code> and <code>--mem-per-gpu</code> are alternative memory request methods. You should not combine them in the same job.</p>
-<p>Also, Slurm has a configurable maximum memory-per-CPU value. If a request exceeds that limit, Slurm may adjust the effective memory-per-CPU and CPU allocation. Therefore, the actual request can depend on cluster configuration.</p>
-<h2>4. How do these options work together?</h2>
-<p>Let&#8217;s imagine an HPC cluster where each compute node has:</p>
-<ul><li><p>32 CPU cores</p>
-</li><li><p>128 GB RAM</p>
-</li></ul>
-<p>You are running an MPI application that requires 16 processes, with 2 CPU cores per process.</p>
-<p>Your job script could look like this:</p>
-<pre><code><code>#!/bin/bash
-
-#SBATCH --job-name=hpc-calculation
-#SBATCH --nodes=2
-#SBATCH --ntasks=16
-#SBATCH --ntasks-per-node=8
-#SBATCH --cpus-per-task=2
-#SBATCH --mem-per-cpu=4G
-#SBATCH --time=02:00:00
-
-srun ./my_mpi_application</code></code></pre>
-<p>Let&#8217;s break down the allocation.</p>
-<p><strong>Number of nodes:</strong> 2</p>
-<p><strong>Total tasks:</strong> 16</p>
-<p><strong>Tasks per node:</strong> 8</p>
-<p><strong>CPUs per task:</strong> 2</p>
-<p><strong>Total CPU allocation:</strong> 16 &#215; 2 = 32 CPUs</p>
-<p><strong>Memory per CPU:</strong> 4 GB</p>
-<p><strong>Total memory request:</strong> 32 &#215; 4 = 128 GB</p>
-<p>Each node receives:</p>
-<ul><li><p>8 tasks</p>
-</li><li><p>16 CPUs</p>
-</li><li><p>64 GB memory</p>
-</li></ul>
-<p>This is how different Slurm options work together to describe the resources required by an application.</p>
-<h2>5. What does the Slurm administrator need to configure?</h2>
-<p>Here is something that users often overlook.</p>
-<p>Slurm resource requests do not work independently of the cluster configuration. The administrator determines how resources are tracked, scheduled and enforced.</p>
-<p>Let&#8217;s look at some important configuration parameters in <code>slurm.conf</code> and <code>cgroup.conf</code>.</p>
-<h3>CPU and memory scheduling</h3>
-<p>Consider the following configuration:</p>
-<pre><code><code>SelectType=select/cons_tres
-SelectTypeParameters=CR_Core_Memory</code></code></pre>
-<p><code>SelectType=select/cons_tres</code> enables consumable resource scheduling.</p>
-<p><code>SelectTypeParameters=CR_Core_Memory</code> tells Slurm to track consumable CPU cores and memory.</p>
-<p>Other configurations include <code>CR_Core</code>, <code>CR_CPU</code> and <code>CR_CPU_Memory</code>, depending on how the administrator wants Slurm to track resources.</p>
-<p>For memory aware scheduling, a <code>*_Memory</code> configuration is particularly important.</p>
-<h3>CPU and memory enforcement</h3>
-<p>Scheduling resources and enforcing resource limits are two different things.</p>
-<p>For example, Slurm might reserve memory for a job, but that does not automatically mean the application is prevented from exceeding its allocation.</p>
-<p>Administrators can configure:</p>
-<p>In <code>slurm.conf</code>:</p>
-<pre><code><code>TaskPlugin=task/cgroup,task/affinity</code></code></pre>
-<p>In <code>cgroup.conf</code>:</p>
-<pre><code><code>ConstrainCores=yes
-ConstrainRAMSpace=yes</code></code></pre>
-<p>These settings enable cgroup based CPU and memory constraints.</p>
-<p>In simple terms:</p>
-<ul><li><p><code>ConstrainCores=yes</code> restricts jobs to their allocated CPU cores.</p>
-</li><li><p><code>ConstrainRAMSpace=yes</code> enables memory enforcement through cgroups.</p>
-</li></ul>
-<p>This helps prevent jobs from interfering with other workloads running on the same compute node.</p>
-<h3>Default memory allocation</h3>
-<p>Does a user always need to specify <code>--mem</code> or <code>--mem-per-cpu</code>?</p>
-<p>No. Administrators can define default memory allocations.</p>
-<p>For example:</p>
-<pre><code><code>DefMemPerCPU=4000</code></code></pre>
-<p>This defines a default memory allocation of 4000 MiB per usable allocated CPU.</p>
-<p>Alternatively:</p>
-<pre><code><code>DefMemPerNode=64000</code></code></pre>
-<p>This defines a default memory allocation of 64000 MiB per node.</p>
-<p>These are alternative configuration settings.</p>
-<p>Administrators can also define maximum memory limits using <code>MaxMemPerCPU</code> or <code>MaxMemPerNode</code>.</p>
-<p>The important point is that the availability and behaviour of memory requests depend partly on how the administrator has configured Slurm.</p>
-<h2>6. How can you check the configuration?</h2>
-<p>If you are an HPC administrator or simply want to understand how your cluster is configured, you can inspect some of these settings.</p>
-<p>To check the main Slurm configuration:</p>
-<pre><code><code>scontrol show config</code></code></pre>
-<p>To check the resources available on a compute node:</p>
-<pre><code><code>scontrol show node compute01</code></code></pre>
-<p>To inspect cgroup configuration:</p>
-<pre><code><code>cat /etc/slurm/cgroup.conf</code></code></pre>
-<p>The configuration file location may differ depending on the installation.</p>
-<h2>7. Final thoughts</h2>
-<p>Understanding Slurm resource options is not just about memorising command line parameters. It is about understanding how your application uses the underlying HPC infrastructure.</p>
-<p>An MPI application might need multiple tasks distributed across several nodes. An OpenMP application might need one task with multiple CPU cores. Some applications need a fixed amount of memory per node, while others have memory requirements that scale with CPU allocation.</p>
-<p>There are also two sides to resource management: what the user requests and what the cluster administrator configures to schedule and enforce those requests.</p>
-<p>Before submitting your next HPC job, think about three questions:</p>
-<ol><li><p>How many tasks or processes does my application need?</p>
-</li><li><p>How many CPU cores does each task require?</p>
-</li><li><p>How much memory does the application need per node or per allocated CPU?</p>
-</li></ol>
-<p>Once you understand these concepts, Slurm resource requests become much easier to understand and use effectively.</p>]]></content><author><name>Muhammad Zubair Bin Akbar</name></author><category term="muhammad-zubair-bin-akbar" /><summary type="html"><![CDATA[When submitting a job to an HPC cluster using Slurm, you will often come across options such as --ntasks, --cpus-per-task, --ntasks-per-node, --mem and --mem-per-cpu. At first glance, these options might look similar. They all describe resources required by a job, but each controls something different. Understanding these options is important because requesting the wrong resources can lead to inefficient resource allocation, poor application performance or jobs waiting unnecessarily in the queue. Let&#8217;s understand the concepts behind these options, starting with the basics. 1. First, understand the difference between a node, CPU and task Before exploring the Slurm options, we need to understand three basic concepts. Node: A node is simply a computer within an HPC cluster. It has its own CPU cores, memory and other hardware resources. CPU core: Think of a CPU core as a worker that can execute instructions. If a compute node has 32 CPU cores, it has 32 physical processing cores available. Task: A task is an individual unit of work launched by Slurm. In MPI applications, a task commonly represents an MPI process. For example, if you run an MPI application with 8 processes, you have 8 tasks. Each process works on its own portion of the calculation and communicates with other processes when necessary. A task is not necessarily the same as a CPU core. One task can use one CPU core or multiple CPU cores. This distinction is the foundation for understanding Slurm resource requests. 2. Understanding CPU allocation options --ntasks: How many tasks do you need? The --ntasks option tells Slurm how many tasks your application needs in total. For example: #SBATCH --ntasks=8 This requests 8 tasks. If you are running an MPI application, this generally means 8 MPI processes. Slurm can distribute these tasks across one or multiple compute nodes, depending on the available resources and other job requirements. For example: Node 1: 4 tasks Node 2: 4 tasks The total is still 8 tasks. Remember: --ntasks defines the total number of tasks, not the number of CPU cores. --cpus-per-task: How many CPU cores does each task need? Now imagine that one task needs more than one CPU core to perform its work. This is common with applications using OpenMP or other multithreaded programming models. The --cpus-per-task option tells Slurm how many CPUs to allocate to each task. For example: #SBATCH --ntasks=1 #SBATCH --cpus-per-task=8 This requests: 1 task 8 CPUs for that task In an OpenMP application, one process can create multiple threads to perform calculations in parallel. You can configure the number of OpenMP threads using: export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK Remember: --cpus-per-task controls the CPU allocation for each task, not the total number of tasks. --ntasks-per-node: How should tasks be distributed? What if you want to control how many tasks run on each compute node? This is where --ntasks-per-node becomes useful. For example: #SBATCH --ntasks=16 #SBATCH --ntasks-per-node=8 You are requesting: 16 tasks in total Maximum 8 tasks per node A possible distribution is: Node 1: 8 tasks Node 2: 8 tasks Another example: #SBATCH --ntasks=12 #SBATCH --ntasks-per-node=4 Slurm can distribute the tasks across three nodes, with 4 tasks on each. Remember: --ntasks defines the total number of tasks, while --ntasks-per-node controls the maximum number of tasks placed on each node. 3. Understanding memory allocation options CPU resources are only one part of an HPC job. Applications also need memory to store data, intermediate calculations and other information while running. Slurm provides two commonly used options for requesting memory. --mem: How much memory does each node need? The --mem option specifies the amount of memory required per node. For example: #SBATCH --nodes=2 #SBATCH --mem=32G This requests 32 GB of memory per node. Since the job requests two nodes, the total requested memory across the allocation is 64 GB. Why per node? Because each compute node has its own physical RAM. Memory on one node is not automatically available to applications running on another node. Remember: --mem specifies memory per node, not total memory across the job. --mem-per-cpu: How much memory does each allocated CPU need? Instead of requesting a fixed amount of memory per node, you can request memory based on the number of allocated CPUs. This is what --mem-per-cpu does. For example: #SBATCH --ntasks=8 #SBATCH --cpus-per-task=2 #SBATCH --mem-per-cpu=4G Let&#8217;s calculate the request. Total allocated CPUs: 8 tasks &#215; 2 CPUs = 16 CPUs. Memory request: 16 CPUs &#215; 4 GB = 64 GB. If the tasks are distributed evenly across two nodes, each node receives 8 CPUs and 32 GB of requested memory. This approach can be useful when memory requirements generally increase with the number of CPU resources allocated. Remember: --mem-per-cpu specifies memory per allocated CPU, whereas --mem specifies memory per node. An important detail: --mem, --mem-per-cpu and --mem-per-gpu are alternative memory request methods. You should not combine them in the same job. Also, Slurm has a configurable maximum memory-per-CPU value. If a request exceeds that limit, Slurm may adjust the effective memory-per-CPU and CPU allocation. Therefore, the actual request can depend on cluster configuration. 4. How do these options work together? Let&#8217;s imagine an HPC cluster where each compute node has: 32 CPU cores 128 GB RAM You are running an MPI application that requires 16 processes, with 2 CPU cores per process. Your job script could look like this: #!/bin/bash]]></summary></entry></feed>
+</li></ul>]]></content><author><name>Muhammad Zubair Bin Akbar</name></author><category term="muhammad-zubair-bin-akbar" /><summary type="html"><![CDATA[Introduction Imagine submitting an MPI job to an HPC cluster. It starts normally, but something does not feel right. A job that usually finishes in 20 minutes is now taking 45 minutes. Some MPI ranks appear to be waiting for others. Another job occasionally fails with communication errors. You check CPU and memory utilisation, but nothing looks unusual. Could the problem be the InfiniBand network? InfiniBand is designed to provide high bandwidth and low latency communication between compute nodes. It is widely used in HPC environments because applications such as MPI depend on fast communication between nodes. However, even a high performance network can experience problems. A damaged cable, a faulty transceiver, a problematic switch port or other physical and network issues can affect communication. The difficult part is that these problems are not always obvious. A node might remain online, network interfaces might show an active link, and jobs might still run. Yet performance can be significantly affected. This is where InfiniBand diagnostic tools become useful. In this article, we will look at one particularly useful tool called ibqueryerrors. We will understand what it does, what different errors mean, what symptoms users might experience and how an HPC administrator can investigate potential network problems. First, what is InfiniBand? Before looking at the troubleshooting commands, let&#8217;s understand what we are troubleshooting. In a typical HPC cluster, multiple compute nodes work together to complete a computational task. For example, imagine an application running across four compute nodes: Node 1Node 2Node 3Node 4 Each node performs part of the calculation. However, they also need to exchange information with one another. An MPI application might frequently send and receive data between nodes. If communication becomes slow, the entire application can become slower, even when the processors have plenty of available resources. InfiniBand provides a high speed network for this communication. A simplified InfiniBand setup includes: Host Channel Adapter (HCA): The network adapter installed in a compute server. It connects the server to the InfiniBand fabric. InfiniBand cable or transceiver: The physical connection between the server and the switch. InfiniBand switch: Connects multiple compute nodes and forwards network traffic between them. Subnet Manager: Manages the InfiniBand fabric, including discovering devices and configuring routes. Think of an InfiniBand fabric as a road network connecting different buildings. The compute nodes are the buildings, the cables are the roads, and the switches are the junctions. If a road develops a problem, traffic might slow down or become disrupted. Similarly, a problem with an InfiniBand link can affect communication between compute nodes. What happens when an InfiniBand link develops errors? InfiniBand links continuously exchange data. During transmission, the hardware monitors the integrity of the communication. If something goes wrong, the hardware can detect errors and update its counters. These counters help administrators understand what is happening on the network. For example, a cable or transceiver problem might cause physical transmission errors. The link may attempt to recover automatically. If recovery fails, the link could go down. The important point is that not every error immediately causes a network outage. Some errors can occur while the link remains operational. This is why an administrator might see a node online even though its network connection is experiencing problems. What would an HPC user actually experience? This is one of the most important parts of troubleshooting. Users do not normally see InfiniBand counters. They experience the impact on their applications. Here are some possible symptoms. 1. MPI jobs taking longer than usual Imagine running an MPI application across eight compute nodes. Previously, the application completed in 30 minutes. Now it takes 50 minutes, even though the CPU utilisation and memory consumption appear similar. One possible explanation is that communication between nodes has become slower. MPI applications frequently exchange data between ranks. If communication is delayed, some ranks may spend more time waiting for messages instead of performing calculations. This can reduce overall application performance. However, slow MPI jobs can also result from application behaviour, CPU imbalance, storage delays or other network issues. InfiniBand errors are one possibility to investigate, not an automatic explanation. 2. MPI jobs hanging or waiting for communication Another possible symptom is an MPI job that appears to stop making progress. For example, several MPI ranks might be waiting for data from another rank. If communication between two nodes is disrupted, the application might experience delays or fail to complete a communication operation. From the user&#8217;s perspective, the job may appear stuck. The actual cause could be an application deadlock, an MPI problem or a network issue. Network counters and application logs help narrow down the possibilities. 3. Inconsistent application performance Sometimes the problem is not permanent. A job might run normally today but become significantly slower tomorrow. Another job using the same compute nodes might perform differently. This can happen when a network link experiences intermittent errors or recovery events. For example, a physical connection might work most of the time but occasionally experience errors that require the link to recover. The network remains available, but communication performance becomes inconsistent. 4. MPI communication errors or job failures In more serious situations, network problems can cause communication failures. Users might see MPI errors, connection failures, communication timeouts or jobs terminating unexpectedly. The exact error message depends on the MPI implementation, communication library and nature of the failure. For example, an application using Open MPI and UCX may report communication or transport errors if the underlying connection becomes unavailable. It is important not to assume that every UCX error is caused by InfiniBand. Configuration mismatches, software problems and other issues can produce similar symptoms. 5. A compute node becoming unavailable If an InfiniBand link goes down completely, communication through that connection may no longer be possible. Depending on the cluster configuration and application, this can result in failed jobs, unreachable nodes or communication failures. The compute node itself might still be accessible through its Ethernet management network. This is another reason why an administrator should not assume that an accessible server has a healthy InfiniBand connection. Introducing ibqueryerrors Now that we understand the symptoms, let&#8217;s look at the tool. ibqueryerrors is an InfiniBand diagnostic utility that queries and reports port error counters across an InfiniBand fabric. It is part of the infiniband-diags utilities. Rather than checking only one network interface, it can examine ports across the fabric and report counters that exceed their configured thresholds. By default, the threshold is zero. This means counters with nonzero values can appear in the output. This makes it useful when investigating a suspected network problem because it can help identify which ports are reporting errors. It can also report additional port and link information, helping an administrator identify the devices involved. One important thing to understand: ibqueryerrors identifies counters that deserve investigation. It does not automatically tell you the root cause. A reported error might be related to a physical connection, a switch port, a network adapter or another condition. Further investigation is needed. Installing and checking ibqueryerrors On a RHEL based system, the utility is generally provided by the infiniband-diags package. You can check whether it is installed: rpm -q infiniband-diags If it is not installed, install it using your configured package repositories: sudo dnf install infiniband-diags Then check whether the command is available: which ibqueryerrors You should also confirm that the InfiniBand devices are visible: ibstat The output provides basic information about the local InfiniBand adapter, including its port state and physical link state. For example, you might see: CA 'mlx5_0' CA type: MT4123 Number of ports: 1 Port 1: State: Active Physical state: LinkUp Rate: 200 This is an illustrative example. Actual output depends on the hardware and software version. An active link is a good starting point, but it does not guarantee that the connection is completely free of errors. Running ibqueryerrors The basic command is straightforward: ibqueryerrors The tool queries the fabric and reports port error counters that exceed their thresholds. You might see output similar to the following: # Port info: Lid 12 port 1 SymbolErrorCounter: 15 LinkErrorRecoveryCounter: 3 LinkDownedCounter: 1]]></summary></entry></feed>
