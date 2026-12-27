@@ -4,13 +4,138 @@
  <title>hpc.social - Aggregated Personal Blog</title>
  <link href="https://hpc.social/atom.xml" rel="self"/>
  <link href="https://hpc.social/"/>
- <updated>2026-12-26T01:53:03-07:00</updated>
+ <updated>2026-12-27T02:08:48-07:00</updated>
  <id>https://hpc.social</id>
  <author>
    <name>hpc.social</name>
    <email>info@hpc.social</email>
  </author>
 
+ 
+ <entry>
+   <title>Advanced Linux Kernel Tuning Techniques for High Performance Computing Workloads</title>
+   <link href="https://hpc.social/2026/advanced-linux-kernel-tuning-techniques-for-high-performance-computing-workloads/"/>
+   <updated>2026-12-24T13:18:16-07:00</updated>
+   <id>https://hpc.social/2026/advanced-linux-kernel-tuning-techniques-for-high-performance-computing-workloads</id>
+   <content type="html">&lt;div class=&quot;captioned-image-container&quot;&gt;&lt;figure&gt;&lt;a class=&quot;image-link image2 is-viewable-img&quot; href=&quot;https://substackcdn.com/image/fetch/$s_!zL1E!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb211be2b-cc9a-4c79-aa70-ecce2824bbf4_2000x1121.jpeg&quot; target=&quot;_blank&quot;&gt;&lt;div class=&quot;image2-inset&quot;&gt;&lt;source type=&quot;image/webp&quot; /&gt;&lt;img alt=&quot;&quot; class=&quot;sizing-normal&quot; height=&quot;816&quot; src=&quot;https://substackcdn.com/image/fetch/$s_!zL1E!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb211be2b-cc9a-4c79-aa70-ecce2824bbf4_2000x1121.jpeg&quot; width=&quot;1456&quot; /&gt;&lt;div class=&quot;image-link-expand&quot;&gt;&lt;div class=&quot;pencraft pc-display-flex pc-gap-8 pc-reset&quot;&gt;&lt;button class=&quot;pencraft pc-reset pencraft icon-container restack-image buttonBase-nxj3kw&quot; tabindex=&quot;0&quot; type=&quot;button&quot;&gt;&lt;svg class=&quot;icon-noB79L&quot; fill=&quot;none&quot; height=&quot;20&quot; stroke=&quot;var(--color-fg-primary)&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 20 20&quot; width=&quot;20&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;g&gt;&lt;path d=&quot;M2.53001 7.81595C3.49179 4.73911 6.43281 2.5 9.91173 2.5C13.1684 2.5 15.9537 4.46214 17.0852 7.23684L17.6179 8.67647M17.6179 8.67647L18.5002 4.26471M17.6179 8.67647L13.6473 6.91176M17.4995 12.1841C16.5378 15.2609 13.5967 17.5 10.1178 17.5C6.86118 17.5 4.07589 15.5379 2.94432 12.7632L2.41165 11.3235M2.41165 11.3235L1.5293 15.7353M2.41165 11.3235L6.38224 13.0882&quot;&gt;&lt;/path&gt;&lt;/g&gt;&lt;/svg&gt;&lt;/button&gt;&lt;button class=&quot;pencraft pc-reset pencraft icon-container view-image buttonBase-nxj3kw&quot; tabindex=&quot;0&quot; type=&quot;button&quot;&gt;&lt;svg class=&quot;lucide lucide-maximize2 lucide-maximize-2 icon-noB79L&quot; fill=&quot;none&quot; height=&quot;20&quot; stroke=&quot;currentColor&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; viewBox=&quot;0 0 24 24&quot; width=&quot;20&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;polyline points=&quot;15 3 21 3 21 9&quot;&gt;&lt;/polyline&gt;&lt;polyline points=&quot;9 21 3 21 3 15&quot;&gt;&lt;/polyline&gt;&lt;line x1=&quot;21&quot; x2=&quot;14&quot; y1=&quot;3&quot; y2=&quot;10&quot;&gt;&lt;/line&gt;&lt;line x1=&quot;3&quot; x2=&quot;10&quot; y1=&quot;21&quot; y2=&quot;14&quot;&gt;&lt;/line&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/a&gt;&lt;/figure&gt;&lt;/div&gt;
+&lt;p&gt;A high performance computing cluster can have powerful processors, large memory capacity and a fast InfiniBand network, yet still fail to deliver the performance expected from its hardware.&lt;/p&gt;
+&lt;p&gt;Sometimes the limitation is not the application, the compiler or the network. It is the way the operating system manages the underlying resources.&lt;/p&gt;
+&lt;p&gt;The Linux kernel sits between hardware and applications. It manages CPU time, memory, processes, storage I/O, interrupts and communication between different parts of the system. In an HPC environment, these responsibilities become particularly important because workloads often run for hours or days, consume substantial resources and operate across many compute nodes.&lt;/p&gt;
+&lt;p&gt;Kernel tuning is therefore an important part of HPC engineering. The objective is not simply to make Linux run faster. It is to configure the operating system so that its resource management behaviour supports the workloads running on the cluster.&lt;/p&gt;
+&lt;h2&gt;Why kernel tuning matters in HPC&lt;/h2&gt;
+&lt;p&gt;Consider a compute node running a large scientific simulation. The application may use hundreds of CPU cores, allocate a significant amount of memory and continuously read and write data.&lt;/p&gt;
+&lt;p&gt;Even when the application is well optimised, operating system behaviour can influence its performance.&lt;/p&gt;
+&lt;p&gt;For example, unnecessary memory reclaim activity can interrupt workloads. Poorly configured I/O behaviour can introduce delays during data intensive operations. CPU frequency management can affect computational throughput, while inappropriate kernel settings can create unexpected resource contention.&lt;/p&gt;
+&lt;p&gt;These effects may not be obvious on a lightly loaded server. They become more noticeable when multiple users submit demanding jobs to a shared HPC cluster.&lt;/p&gt;
+&lt;p&gt;Kernel tuning helps administrators understand and control some of these behaviours.&lt;/p&gt;
+&lt;p&gt;However, one important principle should guide every tuning decision: &lt;strong&gt;there is no universal kernel configuration that improves every HPC workload.&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;A configuration that benefits a memory intensive application may have little impact on an MPI workload or could even reduce performance elsewhere.&lt;/p&gt;
+&lt;h2&gt;Understanding the kernel parameters that matter&lt;/h2&gt;
+&lt;p&gt;Linux exposes many kernel settings through the &lt;code&gt;/proc/sys&lt;/code&gt; interface. Administrators can inspect and modify these settings using &lt;code&gt;sysctl&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;For example:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;sysctl -a&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To inspect an individual parameter:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;sysctl vm.swappiness&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;To change a parameter temporarily:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;sudo sysctl -w vm.swappiness=10&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;For persistent configuration, settings can be placed in a file under &lt;code&gt;/etc/sysctl.d/&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;For example:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;sudo vi /etc/sysctl.d/99-hpc-tuning.conf&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The important point is that changing a kernel parameter should always have a clear purpose. Administrators should understand what the parameter controls, which workload behaviour they are trying to improve and how they will measure the result.&lt;/p&gt;
+&lt;p&gt;Let&amp;#8217;s look at some areas worth understanding.&lt;/p&gt;
+&lt;h2&gt;Memory management and reclaim behaviour&lt;/h2&gt;
+&lt;p&gt;Memory management is one of the most important areas of kernel tuning for HPC systems.&lt;/p&gt;
+&lt;p&gt;Scientific applications can allocate large amounts of memory and multiple jobs may compete for available memory on the same compute node.&lt;/p&gt;
+&lt;p&gt;When memory pressure increases, Linux may reclaim memory by freeing cached pages, writing data to swap or taking other actions to make memory available.&lt;/p&gt;
+&lt;p&gt;One commonly discussed parameter is &lt;code&gt;vm.swappiness&lt;/code&gt;.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;sysctl vm.swappiness&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This controls the kernel&amp;#8217;s tendency to swap out anonymous memory relative to reclaiming other memory. It does not directly represent a percentage of RAM that Linux will use for swap.&lt;/p&gt;
+&lt;p&gt;On dedicated HPC compute nodes, administrators may choose a lower value to discourage swapping under normal conditions. However, setting it too low is not automatically beneficial. It does not prevent memory exhaustion, and it does not replace proper memory capacity planning or workload limits.&lt;/p&gt;
+&lt;p&gt;Another parameter worth understanding is &lt;code&gt;vm.dirty_ratio&lt;/code&gt;.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;sysctl vm.dirty_ratio&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Linux uses page cache to buffer write operations. Dirty pages contain modified data that has not yet been written to storage.&lt;/p&gt;
+&lt;p&gt;The dirty memory thresholds influence when processes may be required to participate in writeback activity. This can affect applications performing substantial I/O.&lt;/p&gt;
+&lt;p&gt;For storage intensive workloads, administrators should examine dirty page behaviour alongside storage throughput and latency before changing these values.&lt;/p&gt;
+&lt;p&gt;A useful starting point is to observe memory and swap activity:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;free -h
+vmstat 1&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The objective is to identify actual memory pressure rather than changing parameters simply because a particular value is commonly recommended.&lt;/p&gt;
+&lt;h2&gt;CPU frequency and power management&lt;/h2&gt;
+&lt;p&gt;HPC performance is closely connected to processor frequency and power management.&lt;/p&gt;
+&lt;p&gt;Modern processors dynamically adjust their operating frequency depending on workload demand, temperature, power limits and platform configuration.&lt;/p&gt;
+&lt;p&gt;Linux CPU frequency management can influence how processors respond to computational workloads.&lt;/p&gt;
+&lt;p&gt;Administrators can inspect the available CPU frequency information through:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;cpupower frequency-info&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;On supported systems, the CPU frequency governor can also be inspected and configured using &lt;code&gt;cpupower&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;For example:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;cpupower frequency-info&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Some HPC environments prioritise predictable performance and may configure processor power policies to favour performance rather than energy savings.&lt;/p&gt;
+&lt;p&gt;However, forcing maximum frequency is not always the best approach. It can increase power consumption and heat output, potentially triggering thermal or power limits.&lt;/p&gt;
+&lt;p&gt;The right configuration depends on the processor architecture, BIOS settings, cooling capability, workload characteristics and the site&amp;#8217;s energy policy.&lt;/p&gt;
+&lt;p&gt;For this reason, CPU frequency behaviour should be measured using representative workloads rather than assumed from a configuration setting alone.&lt;/p&gt;
+&lt;h2&gt;Kernel I/O behaviour and storage performance&lt;/h2&gt;
+&lt;p&gt;Storage performance is another important consideration.&lt;/p&gt;
+&lt;p&gt;HPC compute nodes may access local NVMe devices, shared NFS storage or parallel filesystems such as BeeGFS and Lustre. These storage systems have different performance characteristics and workloads.&lt;/p&gt;
+&lt;p&gt;Linux provides several I/O schedulers, and the available options depend on the block device and kernel configuration.&lt;/p&gt;
+&lt;p&gt;To inspect the scheduler available for a device:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;cat /sys/block/nvme0n1/queue/scheduler&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The output may show options such as &lt;code&gt;none&lt;/code&gt;, &lt;code&gt;mq-deadline&lt;/code&gt; or &lt;code&gt;bfq&lt;/code&gt;, depending on the device and kernel.&lt;/p&gt;
+&lt;p&gt;For example, NVMe devices commonly use the &lt;code&gt;none&lt;/code&gt; scheduler, which avoids additional scheduling at the Linux block layer.&lt;/p&gt;
+&lt;p&gt;That does not mean &lt;code&gt;none&lt;/code&gt; is always the best choice for every device or workload. The storage architecture and device behaviour matter.&lt;/p&gt;
+&lt;p&gt;For a parallel filesystem, changing the local block scheduler on a compute node may not address the actual bottleneck. Performance could instead be limited by metadata operations, network communication or the storage servers themselves.&lt;/p&gt;
+&lt;p&gt;The important lesson is to identify where I/O delays occur before changing scheduler settings.&lt;/p&gt;
+&lt;h2&gt;Interrupt handling and CPU availability&lt;/h2&gt;
+&lt;p&gt;Compute nodes also handle hardware interrupts generated by network adapters, storage devices and other components.&lt;/p&gt;
+&lt;p&gt;Interrupt handling can influence CPU availability and application performance, particularly on systems with high speed network interfaces.&lt;/p&gt;
+&lt;p&gt;Tools such as &lt;code&gt;irqbalance&lt;/code&gt; help distribute hardware interrupts across available processors.&lt;/p&gt;
+&lt;p&gt;Administrators can inspect interrupt distribution using:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;cat /proc/interrupts&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;On a system with high speed InfiniBand networking, it is worth understanding how network related interrupts are distributed and whether they compete with application processes.&lt;/p&gt;
+&lt;p&gt;However, interrupt affinity should not be changed blindly. Some applications and networking configurations depend on carefully coordinated CPU placement.&lt;/p&gt;
+&lt;p&gt;This area also connects closely with process affinity and CPU scheduling, which we will explore in the next episode.&lt;/p&gt;
+&lt;h2&gt;Kernel boot parameters and system configuration&lt;/h2&gt;
+&lt;p&gt;Some kernel behaviours are controlled through boot parameters rather than runtime sysctl settings.&lt;/p&gt;
+&lt;p&gt;These parameters are passed to the kernel during system startup and can influence areas such as memory management, processor behaviour and hardware configuration.&lt;/p&gt;
+&lt;p&gt;Administrators can inspect the active kernel command line using:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;cat /proc/cmdline&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;On RHEL based systems, persistent kernel arguments can be managed using &lt;code&gt;grubby&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;For example, to inspect the configured kernel arguments:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;grubby --info=ALL&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Kernel boot parameters should be treated with particular care. An incorrect setting can affect system startup, hardware detection or resource availability.&lt;/p&gt;
+&lt;p&gt;Changes should be tested on a non-production compute node before being introduced across a cluster.&lt;/p&gt;
+&lt;h2&gt;A practical approach to HPC kernel tuning&lt;/h2&gt;
+&lt;p&gt;Kernel tuning should be treated as an engineering exercise, not a collection of recommended values copied from the internet.&lt;/p&gt;
+&lt;p&gt;A sensible approach begins with understanding the workload.&lt;/p&gt;
+&lt;p&gt;Is the application CPU intensive, memory intensive, I/O heavy or communication heavy? Does it run as a single node job or across multiple nodes? Does performance degrade only when several jobs share a compute node?&lt;/p&gt;
+&lt;p&gt;These questions help identify which areas of the operating system deserve investigation.&lt;/p&gt;
+&lt;p&gt;Next, establish a performance baseline. Record CPU utilisation, memory pressure, swap activity, I/O throughput, latency and application execution time.&lt;/p&gt;
+&lt;p&gt;Useful tools include:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;uptime
+vmstat 1
+iostat -xz 1
+mpstat -P ALL 1&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Once a potential bottleneck has been identified, change one setting at a time.&lt;/p&gt;
+&lt;p&gt;Run the same workload again under comparable conditions and measure the difference. If the change does not produce a meaningful improvement, reconsider it.&lt;/p&gt;
+&lt;p&gt;This process is particularly important in a Slurm managed cluster. A change that improves one compute node may not produce the same result across different hardware generations or workload types.&lt;/p&gt;
+&lt;p&gt;Configuration consistency also matters. Administrators should document approved kernel settings and apply them through controlled configuration management rather than making undocumented changes on individual nodes.&lt;/p&gt;
+&lt;h2&gt;Why one-size-fits-all tuning does not work&lt;/h2&gt;
+&lt;p&gt;An HPC cluster is rarely made up of identical workloads.&lt;/p&gt;
+&lt;p&gt;A simulation using large memory allocations may behave differently from a tightly coupled MPI application. A GPU accelerated workload may spend much of its time moving data between CPUs, GPUs and network devices. A data intensive application may be more sensitive to storage latency than processor frequency.&lt;/p&gt;
+&lt;p&gt;Even two applications using the same number of CPU cores can respond differently to kernel configuration changes.&lt;/p&gt;
+&lt;p&gt;This is why kernel tuning should be driven by workload characteristics and measurable results.&lt;/p&gt;
+&lt;p&gt;The goal is not to create the most aggressively tuned Linux system. It is to create a stable and predictable environment where applications can use the available hardware efficiently.&lt;/p&gt;
+&lt;h2&gt;Final thoughts&lt;/h2&gt;
+&lt;p&gt;The Linux kernel plays a fundamental role in HPC performance. Its decisions about memory, CPU scheduling, I/O and hardware resource management can influence how effectively applications use compute infrastructure.&lt;/p&gt;
+&lt;p&gt;For HPC engineers, understanding kernel tuning is about more than knowing individual parameters. It means understanding how the operating system behaves under real workloads, recognising potential bottlenecks and making controlled changes based on evidence.&lt;/p&gt;
+&lt;p&gt;A well designed compute node is not simply a server with powerful hardware. It is a carefully configured system in which hardware, firmware, the Linux kernel and scientific applications work together.&lt;/p&gt;
+&lt;p&gt;And sometimes, improving HPC performance begins not with adding more processors or memory, but with understanding how the operating system manages the resources already available.&lt;/p&gt;
+&lt;div&gt;&lt;hr /&gt;&lt;/div&gt;
+&lt;p&gt;&lt;em&gt;HPC Pulse | Making complex computing simple.&lt;/em&gt;&lt;/p&gt;
+</content>
+ </entry>
  
  <entry>
    <title>NUMA Optimization Strategies for Memory Intensive HPC Workloads</title>
