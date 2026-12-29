@@ -1,4 +1,313 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-US"><generator uri="https://jekyllrb.com/" version="3.10.0">Jekyll</generator><link href="https://hpc.social/personal-blog/feed.xml" rel="self" type="application/atom+xml" /><link href="https://hpc.social/personal-blog/" rel="alternate" type="text/html" hreflang="en-US" /><updated>2026-12-28T03:04:45-07:00</updated><id>https://hpc.social/personal-blog/feed.xml</id><title type="html">hpc.social - Aggregated Personal Blog</title><subtitle>Shared personal experiences and stories</subtitle><author><name>hpc.social</name><email>info@hpc.social</email></author><entry><title type="html">Advanced Linux Kernel Tuning Techniques for High Performance Computing Workloads</title><link href="https://hpc.social/personal-blog/2026/advanced-linux-kernel-tuning-techniques-for-high-performance-computing-workloads/" rel="alternate" type="text/html" title="Advanced Linux Kernel Tuning Techniques for High Performance Computing Workloads" /><published>2026-12-24T13:18:16-07:00</published><updated>2026-12-24T13:18:16-07:00</updated><id>https://hpc.social/personal-blog/2026/advanced-linux-kernel-tuning-techniques-for-high-performance-computing-workloads</id><content type="html" xml:base="https://hpc.social/personal-blog/2026/advanced-linux-kernel-tuning-techniques-for-high-performance-computing-workloads/"><![CDATA[<div class="captioned-image-container"><figure><a class="image-link image2 is-viewable-img" href="https://substackcdn.com/image/fetch/$s_!zL1E!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb211be2b-cc9a-4c79-aa70-ecce2824bbf4_2000x1121.jpeg" target="_blank"><div class="image2-inset"><source type="image/webp" /><img alt="" class="sizing-normal" height="816" src="https://substackcdn.com/image/fetch/$s_!zL1E!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb211be2b-cc9a-4c79-aa70-ecce2824bbf4_2000x1121.jpeg" width="1456" /><div class="image-link-expand"><div class="pencraft pc-display-flex pc-gap-8 pc-reset"><button class="pencraft pc-reset pencraft icon-container restack-image buttonBase-nxj3kw" tabindex="0" type="button"><svg class="icon-noB79L" fill="none" height="20" stroke="var(--color-fg-primary)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><g><path d="M2.53001 7.81595C3.49179 4.73911 6.43281 2.5 9.91173 2.5C13.1684 2.5 15.9537 4.46214 17.0852 7.23684L17.6179 8.67647M17.6179 8.67647L18.5002 4.26471M17.6179 8.67647L13.6473 6.91176M17.4995 12.1841C16.5378 15.2609 13.5967 17.5 10.1178 17.5C6.86118 17.5 4.07589 15.5379 2.94432 12.7632L2.41165 11.3235M2.41165 11.3235L1.5293 15.7353M2.41165 11.3235L6.38224 13.0882"></path></g></svg></button><button class="pencraft pc-reset pencraft icon-container view-image buttonBase-nxj3kw" tabindex="0" type="button"><svg class="lucide lucide-maximize2 lucide-maximize-2 icon-noB79L" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" x2="14" y1="3" y2="10"></line><line x1="3" x2="10" y1="21" y2="14"></line></svg></button></div>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-US"><generator uri="https://jekyllrb.com/" version="3.10.0">Jekyll</generator><link href="https://hpc.social/personal-blog/feed.xml" rel="self" type="application/atom+xml" /><link href="https://hpc.social/personal-blog/" rel="alternate" type="text/html" hreflang="en-US" /><updated>2026-12-29T02:49:44-07:00</updated><id>https://hpc.social/personal-blog/feed.xml</id><title type="html">hpc.social - Aggregated Personal Blog</title><subtitle>Shared personal experiences and stories</subtitle><author><name>hpc.social</name><email>info@hpc.social</email></author><entry><title type="html">The Never-Endian Story- Reviving my Efika 5200B</title><link href="https://hpc.social/personal-blog/2026/the-never-endian-story-reviving-my-efika-5200b/" rel="alternate" type="text/html" title="The Never-Endian Story- Reviving my Efika 5200B" /><published>2026-12-28T22:38:10-07:00</published><updated>2026-12-28T22:38:10-07:00</updated><id>https://hpc.social/personal-blog/2026/the-never-endian-story-reviving-my-efika-5200b</id><content type="html" xml:base="https://hpc.social/personal-blog/2026/the-never-endian-story-reviving-my-efika-5200b/"><![CDATA[<p>What&rsquo;s an Efika? One possible answer is that it&rsquo;s an Esperanto word meaning &ldquo;effective&rdquo;. But in this case, it&rsquo;s referring to a small, PowerPC based board from the mid-2000s with a 396 MHz processor and 128 MB of memory from Genesi, known as the <a href="https://genesi.company/products/efika/5200b">EfikaPPC or Efika 5200B</a>.</p>
+
+<p>Around the holiday season, I invariably found a bit of downtime and decided to power on my old Efika system, which had been sitting on a shelf collecting dust for almost a decade. I had long given up on ever running a modern Linux on it. Of course, I&rsquo;d be remiss to not mention <a href="https://www.morphos-team.net/">MorphOS</a>, which it runs well. But that is a topic for another blog. The good folks at Genesi back in the day did provide a Linux image for the Efika, but that is based on a now old version of the Linux kernel.</p>
+
+<p>I&rsquo;m happy to say that my Efika is now running kernel 6.18 with a graphical desktop, sound and a graphics card. I&rsquo;ve even managed to get Doom running at a reasonable framerate. Crysis though remains out of reach :)</p>
+
+<p>I do want to say up front here that this work was done with some help from AI. Claude helped to put together a lot of the code including the Yocto recipes, the patches and the scripts. It was an iterative process with runs on the real board, some trial and error and working through the steps with Claude. It wasn&rsquo;t magic by any means, and in some cases I ended up with kernels that would hang or panic. But this got me much further than my attempts in vain from a decade ago. And it was a real learning experience overall.</p>
+
+<p>And to add an interesting twist, the whole system for Efika was built using <a href="https://www.yoctoproject.org/">Yocto</a>, which in simple terms makes a complete Linux from source, with only those specific bits that I need. This helped to squeeze things down for the modest memory that the Efika has. Of course, I didn&rsquo;t build it on the Efika - as that would have taken forever. So I called up my dual-socket IBM POWER9 system. It was cool to use a POWER9 system to build Linux for one of its small, distant relatives :)</p>
+
+<h2 id="specifications">Specifications</h2>
+<p>Check out these specifications! At the heart of the Efika is the Freescale (now NXP) <a href="https://www.nxp.com/products/MPC5200B">MPC5200B</a>, a 32-bit PowerPC chip based on the 603e core, made for embedded and industrial use. It packs the processor, network, USB, sound and memory &amp; storage controllers into a system on a chip (SoC). And this all fits into the surface area of a small paperback book.</p>
+
+<table>
+  <thead>
+      <tr>
+          <th>Component</th>
+          <th>Details</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>Board</strong></td>
+          <td>bplan/Genesi Efika 5200B</td>
+      </tr>
+      <tr>
+          <td><strong>Processor</strong></td>
+          <td>Freescale MPC5200B, a PowerPC G2_LE core (603e family) at 396 MHz</td>
+      </tr>
+      <tr>
+          <td><strong>Byte order</strong></td>
+          <td>Big-endian, 32-bit</td>
+      </tr>
+      <tr>
+          <td><strong>Memory</strong></td>
+          <td>128 MB</td>
+      </tr>
+      <tr>
+          <td><strong>Graphics</strong></td>
+          <td>ATI Radeon 7000, 64 MB</td>
+      </tr>
+      <tr>
+          <td><strong>Network</strong></td>
+          <td>100 Mbit/s Ethernet</td>
+      </tr>
+      <tr>
+          <td><strong>USB</strong></td>
+          <td>1.1</td>
+      </tr>
+      <tr>
+          <td><strong>Storage</strong></td>
+          <td>80 GB Fujitsu laptop drive (MorphOS) and a USB stick (Linux)</td>
+      </tr>
+      <tr>
+          <td><strong>Firmware</strong></td>
+          <td>SmartFirmware 1.3, a version of Open Firmware</td>
+      </tr>
+      <tr>
+          <td><strong>Linux</strong></td>
+          <td>Kernel 6.18.59, built with Yocto</td>
+      </tr>
+      <tr>
+          <td><strong>Desktop</strong></td>
+          <td><a href="https://i3wm.org/">i3</a></td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="small-board-big-endian">Small board, big endian</h2>
+<p>A few words about endianness. Most common computing platforms today based on x86 and Arm are little-endian. The small Efika runs in big-endian mode. And as it turns out, this posed a snag during this effort. The package manager rejected perfectly good packages because it got the checksums wrong on Efika, in big-endian mode.</p>
+
+<h2 id="speeds-and-feeds">Speeds and feeds</h2>
+<p>For those who are looking for a bit more detail, you can find the output of <em>cat /proc/cpu</em>, <em>lscpu</em> and <em>free -m</em>:</p>
+
+<pre tabindex="0"><code>root@efika5k2:/# cat /proc/cpuinfo
+processor	: 0
+cpu		: G2_LE
+clock		: 396.000000MHz
+revision	: 1.4 (pvr 8082 2014)
+bogomips	: 66.00
+
+timebase	: 33000000
+platform	: Efika
+model		: EFIKA5K2
+machine		: Efika 5200B PowerPC System
+revision	: 2B3
+vendor		: bplan
+Memory		: 128 MB
+root@efika5k2:/# lscpu
+Architecture:          ppc
+  CPU op-mode(s):      32-bit
+  Byte Order:          Big Endian
+CPU(s):                1
+  On-line CPU(s) list: 0
+Model name:            G2_LE
+  Model:               1.4 (pvr 8082 2014)
+  Thread(s) per core:  0
+  Core(s) per socket:  0
+  Socket(s):           0
+  BogoMIPS:            66.00
+Model name:            -
+  Model:               2B3
+  Thread(s) per core:  1
+  Core(s) per socket:  1
+  Socket(s):           1
+Caches (sum of all):   
+  L1d:                 16 KiB (1 instance)
+  L1i:                 16 KiB (1 instance)
+root@efika5k2:/# free -m
+               total        used        free      shared  buff/cache   available
+Mem:             114          50          21           1          48          63
+Swap:             57          14          42
+</code></pre>
+<p>Of course, I wasn&rsquo;t going to let it off easy. In the interest of stability testing, here are a few speeds and feeds from some testing I&rsquo;ve performed.</p>
+
+<table>
+  <thead>
+      <tr>
+          <th>Test</th>
+          <th>Tool</th>
+          <th>Result</th>
+          <th>What it means</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td><strong>Processor</strong></td>
+          <td><a href="https://github.com/eembc/coremark">coremark</a></td>
+          <td>524</td>
+          <td>1.32 per MHz, on one core at 396 MHz</td>
+      </tr>
+      <tr>
+          <td><strong>Network, one way</strong></td>
+          <td><a href="https://github.com/esnet/iperf">iperf3</a></td>
+          <td>88 Mbit/s</td>
+          <td>About 94% of what its 100 Mbit port can carry</td>
+      </tr>
+      <tr>
+          <td><strong>Network, both ways, 3¼ hours</strong></td>
+          <td>iperf3 (bidir mode)</td>
+          <td>127 GB moved</td>
+          <td>About 92 Mbit/s in total, with no slowdown</td>
+      </tr>
+      <tr>
+          <td><strong>Stress test</strong></td>
+          <td><a href="https://github.com/ColinIanKing/stress-ng">stress-ng</a></td>
+          <td>Almost 4 hours, 0 errors</td>
+          <td>Old, but solid</td>
+      </tr>
+      <tr>
+          <td><strong>ChaCha20-Poly1305</strong></td>
+          <td><a href="https://github.com/openssl/openssl">openssl speed</a></td>
+          <td>130 Mbit/s</td>
+          <td>Modern encryption, faster than its network port</td>
+      </tr>
+      <tr>
+          <td><strong>AES-128-GCM</strong></td>
+          <td>openssl speed</td>
+          <td>31 Mbit/s</td>
+          <td>Four times slower, with no AES hardware to help</td>
+      </tr>
+      <tr>
+          <td><strong>Doom, 640×480</strong></td>
+          <td>doom -timedemo</td>
+          <td>70 fps</td>
+          <td>Twice the original&rsquo;s 35 fps limit</td>
+      </tr>
+      <tr>
+          <td><strong>Doom, 1920×1200</strong></td>
+          <td>doom -keepres -timedemo</td>
+          <td>35 fps</td>
+          <td>The graphics card is the limit here</td>
+      </tr>
+      <tr>
+          <td><strong>Crysis</strong></td>
+          <td>Say what?</td>
+          <td>LOL</td>
+          <td>LOL x2</td>
+      </tr>
+  </tbody>
+</table>
+<p><em>CoreMark 1.0 : 523.809524 / GCC15.3.0 -O2 -lrt / Heap</em></p>
+
+<figure><img alt="Efika and Dillo" src="https://www.gaborsamu.com/images/efika_image1.png" /><figcaption>
+      <p>Efika running Dillo and a nifty ATI RV100 top utility</p>
+
+    </figcaption>
+</figure>
+
+<figure><img alt="Efika and Doom" src="https://www.gaborsamu.com/images/efika_image6.png" /><figcaption>
+      <p>Efika running Doom</p>
+
+    </figcaption>
+</figure>
+
+<h2 id="conclusion">Conclusion</h2>
+<p>So, a long neglected board is now happily running a recent Linux kernel and has found a new life. And at the same time this taught me more than any new device could have. Not bad for something that was gathering dust! Up next is installing the latest MorphOS — once I sort out my license key, and also moving to a CF to IDE adapter to have a completely silent running system.</p>
+
+<p>What&rsquo;s sitting on your shelf?</p>]]></content><author><name>Ramblings of a supercomputing enthusiast.</name></author><category term="gaborsamu" /><summary type="html"><![CDATA[What&rsquo;s an Efika? One possible answer is that it&rsquo;s an Esperanto word meaning &ldquo;effective&rdquo;. But in this case, it&rsquo;s referring to a small, PowerPC based board from the mid-2000s with a 396 MHz processor and 128 MB of memory from Genesi, known as the EfikaPPC or Efika 5200B.]]></summary></entry><entry><title type="html">Understanding Linux CPU Scheduling and Process Affinity in HPC Environments</title><link href="https://hpc.social/personal-blog/2026/understanding-linux-cpu-scheduling-and-process-affinity-in-hpc-environments/" rel="alternate" type="text/html" title="Understanding Linux CPU Scheduling and Process Affinity in HPC Environments" /><published>2026-12-27T11:54:54-07:00</published><updated>2026-12-27T11:54:54-07:00</updated><id>https://hpc.social/personal-blog/2026/understanding-linux-cpu-scheduling-and-process-affinity-in-hpc-environments</id><content type="html" xml:base="https://hpc.social/personal-blog/2026/understanding-linux-cpu-scheduling-and-process-affinity-in-hpc-environments/"><![CDATA[<div class="captioned-image-container"><figure><a class="image-link image2 is-viewable-img" href="https://substackcdn.com/image/fetch/$s_!P0T8!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb6ccd2a0-a29f-423a-b8fc-d4938e0ae4f7_7008x4672.jpeg" target="_blank"><div class="image2-inset"><source type="image/webp" /><img alt="" class="sizing-normal" height="971" src="https://substackcdn.com/image/fetch/$s_!P0T8!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb6ccd2a0-a29f-423a-b8fc-d4938e0ae4f7_7008x4672.jpeg" width="1456" /><div class="image-link-expand"><div class="pencraft pc-display-flex pc-gap-8 pc-reset"><button class="pencraft pc-reset pencraft icon-container restack-image buttonBase-nxj3kw" tabindex="0" type="button"><svg class="icon-noB79L" fill="none" height="20" stroke="var(--color-fg-primary)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><g><path d="M2.53001 7.81595C3.49179 4.73911 6.43281 2.5 9.91173 2.5C13.1684 2.5 15.9537 4.46214 17.0852 7.23684L17.6179 8.67647M17.6179 8.67647L18.5002 4.26471M17.6179 8.67647L13.6473 6.91176M17.4995 12.1841C16.5378 15.2609 13.5967 17.5 10.1178 17.5C6.86118 17.5 4.07589 15.5379 2.94432 12.7632L2.41165 11.3235M2.41165 11.3235L1.5293 15.7353M2.41165 11.3235L6.38224 13.0882"></path></g></svg></button><button class="pencraft pc-reset pencraft icon-container view-image buttonBase-nxj3kw" tabindex="0" type="button"><svg class="lucide lucide-maximize2 lucide-maximize-2 icon-noB79L" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" x2="14" y1="3" y2="10"></line><line x1="3" x2="10" y1="21" y2="14"></line></svg></button></div>
+</div>
+</div>
+</a></figure></div>
+<p>Modern High Performance Computing environments are built around powerful processors with dozens or even hundreds of CPU cores. These systems are designed to execute demanding scientific simulations, engineering applications, AI workloads and large scale parallel computations.</p>
+<p>However, having access to a large number of CPU cores does not automatically mean that an application will use them efficiently.</p>
+<p>Imagine a compute node with two processor sockets and 128 CPU cores. Several users submit computational jobs, each requesting a certain number of cores. The Linux operating system must decide which processes run on which CPU cores, when they run and how available processing resources are shared.</p>
+<p>These decisions are part of Linux CPU scheduling.</p>
+<p>In HPC environments, another important concept comes into play: process affinity. It determines which CPU cores a process or thread is allowed to use.</p>
+<p>Understanding these two concepts helps explain why some HPC applications perform better than others, even when they run on similar hardware.</p>
+<h2>What Is CPU Scheduling?</h2>
+<p>CPU scheduling is the mechanism Linux uses to decide which process or thread gets access to a CPU core and when.</p>
+<p>A Linux system can run hundreds or thousands of processes, but the number of available CPU cores is limited. The operating system therefore needs a way to manage access to those resources.</p>
+<p>Think of a busy research laboratory with several scientists sharing a limited number of workstations. Each scientist needs access to a workstation to complete their work. Someone must coordinate who gets access and for how long.</p>
+<p>Linux CPU scheduling performs a similar job.</p>
+<p>When a process is ready to execute, it becomes eligible for CPU time. The Linux scheduler selects runnable tasks and assigns them to available CPU cores.</p>
+<p>If multiple tasks are competing for the same resources, the scheduler manages their execution according to scheduling policies, priorities and system conditions.</p>
+<p>The objective is to keep the system responsive while making effective use of available processing resources.</p>
+<h2>How Does the Linux Scheduler Work?</h2>
+<p>Linux uses a scheduling subsystem to manage runnable tasks across available CPU cores.</p>
+<p>One important component is the Completely Fair Scheduler, traditionally known as CFS.</p>
+<p>CFS has historically managed normal scheduling tasks by distributing CPU time fairly among competing processes. Modern Linux kernels have also introduced the EEVDF scheduling algorithm, which has progressively replaced CFS as the mechanism for selecting eligible tasks in the fair scheduling class.</p>
+<p>The important conceptual point is that Linux tries to manage CPU access fairly while considering factors such as task priority and scheduling eligibility.</p>
+<p>For example, imagine three computational processes competing for CPU resources on a system.</p>
+<p>Linux must decide which process should execute, how much CPU time it receives and when another process should get an opportunity.</p>
+<p>This scheduling happens continuously and is largely invisible to the application.</p>
+<p>In an HPC environment, however, these decisions can influence application performance, particularly when workloads involve many threads or frequent communication between processes.</p>
+<h2>Understanding CPU Affinity</h2>
+<p>CPU affinity is the ability to restrict a process or thread to a specific set of CPU cores.</p>
+<p>Without an explicit affinity restriction, Linux can generally schedule a process across different eligible CPU cores.</p>
+<p>For many everyday applications, this is perfectly acceptable.</p>
+<p>However, HPC workloads can be more sensitive to where their processes and threads execute.</p>
+<p>Consider a scientific simulation running across 16 CPU cores. If its threads frequently move between cores, this can introduce unnecessary overhead and affect cache efficiency.</p>
+<p>CPU affinity helps control this behaviour by keeping processes or threads within a defined set of CPU cores.</p>
+<p>This is particularly useful for parallel applications where predictable CPU placement can improve performance.</p>
+<h2>Why Does CPU Placement Matter in HPC?</h2>
+<p>To understand why affinity matters, we need to look at how modern processors work.</p>
+<p>A CPU core does not operate independently of the rest of the processor. It uses several levels of cache memory, including L1, L2 and L3, to access frequently needed data more quickly than retrieving it from system memory.</p>
+<p>When a thread executes on a particular core, some of its frequently accessed data may already be available in that core&#8217;s cache.</p>
+<p>If the thread moves to another core, some of that cached information may no longer be available locally. The processor might need to retrieve the data again from another cache or from system memory.</p>
+<p>This can introduce additional latency.</p>
+<p>For a normal desktop application, the difference might not be particularly noticeable.</p>
+<p>For a large scientific simulation executing millions of calculations, small performance differences can accumulate.</p>
+<p>CPU affinity can help reduce unnecessary movement between cores and improve cache locality.</p>
+<p>There is also an important relationship between CPU affinity and NUMA architecture.</p>
+<p>In a multi socket server, each processor socket typically has its own local memory resources. Accessing local memory is generally faster than accessing memory attached to another socket.</p>
+<p>If a process runs on one socket but frequently accesses memory associated with another socket, it may experience additional memory latency.</p>
+<p>This is why CPU placement and memory placement should be considered together.</p>
+<p>CPU affinity alone does not guarantee optimal NUMA placement, but it can be an important part of a broader resource management strategy.</p>
+<h2>Exploring CPU Affinity with Linux Commands</h2>
+<p>Linux provides several utilities for understanding and controlling CPU affinity.</p>
+<p>One of the simplest is <code>taskset</code>.</p>
+<p>To check the CPU affinity of a running process, use:</p>
+<pre><code><code>taskset -cp 1234</code></code></pre>
+<p>Here, <code>1234</code> represents the process ID.</p>
+<p>The command displays the CPU cores on which the process is allowed to execute.</p>
+<p>You can also start a process with a specific CPU affinity.</p>
+<p>For example:</p>
+<pre><code><code>taskset -c 0-3 ./application</code></code></pre>
+<p>This launches the application with access restricted to CPU cores 0 through 3.</p>
+<p>Another useful command is:</p>
+<pre><code><code>lscpu</code></code></pre>
+<p>It provides information about the processor architecture, including CPU counts, sockets, cores, threads and NUMA nodes.</p>
+<p>To inspect the CPU topology in more detail:</p>
+<pre><code><code>lscpu -e</code></code></pre>
+<p>This helps administrators understand how logical CPUs relate to physical cores and NUMA nodes.</p>
+<p>These commands are useful when investigating unexpected performance differences or checking whether an application is running on its intended CPU resources.</p>
+<h2>Where Does Slurm Fit Into CPU Scheduling?</h2>
+<p>In an HPC cluster, Linux does not manage application placement in isolation.</p>
+<p>A workload manager such as Slurm also plays an important role.</p>
+<p>Slurm allocates computing resources to submitted jobs according to cluster configuration, available resources and scheduling policies.</p>
+<p>For example, a user might submit a job requesting 16 CPU cores:</p>
+<pre><code><code>#SBATCH --job-name=simulation
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=16</code></code></pre>
+<p>This requests one task with 16 CPUs on a single compute node.</p>
+<p>However, requesting 16 CPUs does not automatically explain exactly where the application&#8217;s threads will execute.</p>
+<p>That is where CPU binding becomes important.</p>
+<p>Slurm provides CPU binding options that help control how tasks are assigned to CPU resources.</p>
+<p>For example:</p>
+<pre><code><code>srun --cpu-bind=cores ./application</code></code></pre>
+<p>This requests CPU binding at the core level when launching the application through Slurm.</p>
+<p>The actual placement depends on Slurm configuration, available resources and the job&#8217;s allocation.</p>
+<p>It is important to understand the distinction here.</p>
+<p>Slurm decides which resources a job receives, while the Linux kernel scheduler manages the execution of processes and threads within the resources available to them.</p>
+<p>These two mechanisms work together to provide controlled resource allocation in an HPC cluster.</p>
+<h2>What Happens When CPU Affinity Is Poorly Configured?</h2>
+<p>CPU affinity is useful, but incorrect configuration can create problems.</p>
+<p>Imagine a parallel application requesting 32 CPU cores but being restricted to only 8 cores through an incorrectly configured affinity mask.</p>
+<p>The application may still start successfully, but its threads will compete for a smaller number of CPU resources than expected.</p>
+<p>This can increase execution time and reduce overall performance.</p>
+<p>Another example is restricting an application to CPU cores located on one NUMA node while its memory allocation is spread across multiple nodes.</p>
+<p>This can introduce unnecessary remote memory access.</p>
+<p>There is also the risk of overbinding, where multiple demanding threads are unnecessarily restricted to the same CPU cores.</p>
+<p>The result can be reduced parallel efficiency rather than improved performance.</p>
+<p>This is why CPU affinity should be configured with an understanding of the processor topology, application behaviour and workload requirements.</p>
+<h2>A Practical Way to Think About It</h2>
+<p>Consider two HPC compute nodes with identical processors and memory capacity.</p>
+<p>Both run the same scientific simulation using 32 CPU threads.</p>
+<p>On the first node, threads are placed sensibly across available CPU cores, with consideration for processor topology and memory locality.</p>
+<p>On the second node, threads are allowed to move unpredictably across eligible cores, and memory placement is not considered.</p>
+<p>Both systems have the same hardware and are running the same application.</p>
+<p>Yet their execution times may differ.</p>
+<p>This illustrates an important principle in HPC: hardware specifications alone do not determine application performance. How computing resources are allocated and used also matters.</p>
+<p>Of course, CPU affinity is only one part of the picture. Application design, memory bandwidth, NUMA behaviour, storage performance and interconnect communication can all influence the final result.</p>
+<h2>Final Thoughts</h2>
+<p>Linux CPU scheduling and process affinity are fundamental concepts for anyone working with HPC systems.</p>
+<p>CPU scheduling determines how available processing resources are shared between runnable tasks, while CPU affinity helps control where individual processes and threads are allowed to execute.</p>
+<p>In HPC environments, these concepts become particularly important because large parallel applications can be sensitive to processor topology, cache locality and memory access patterns.</p>
+<p>Understanding how Linux schedules processes, how CPU affinity works and how Slurm manages CPU allocation provides a stronger foundation for investigating performance issues and operating efficient computing clusters.</p>
+<p>The next time an HPC application runs slower than expected, it is worth looking beyond the number of allocated CPU cores.</p>
+<p>Sometimes, the more important question is not how many cores the application received, but where its processes and threads are actually running.</p>]]></content><author><name>Muhammad Zubair Bin Akbar</name></author><category term="muhammad-zubair-bin-akbar" /><summary type="html"><![CDATA[Modern High Performance Computing environments are built around powerful processors with dozens or even hundreds of CPU cores. These systems are designed to execute demanding scientific simulations, engineering applications, AI workloads and large scale parallel computations. However, having access to a large number of CPU cores does not automatically mean that an application will use them efficiently. Imagine a compute node with two processor sockets and 128 CPU cores. Several users submit computational jobs, each requesting a certain number of cores. The Linux operating system must decide which processes run on which CPU cores, when they run and how available processing resources are shared. These decisions are part of Linux CPU scheduling. In HPC environments, another important concept comes into play: process affinity. It determines which CPU cores a process or thread is allowed to use. Understanding these two concepts helps explain why some HPC applications perform better than others, even when they run on similar hardware. What Is CPU Scheduling? CPU scheduling is the mechanism Linux uses to decide which process or thread gets access to a CPU core and when. A Linux system can run hundreds or thousands of processes, but the number of available CPU cores is limited. The operating system therefore needs a way to manage access to those resources. Think of a busy research laboratory with several scientists sharing a limited number of workstations. Each scientist needs access to a workstation to complete their work. Someone must coordinate who gets access and for how long. Linux CPU scheduling performs a similar job. When a process is ready to execute, it becomes eligible for CPU time. The Linux scheduler selects runnable tasks and assigns them to available CPU cores. If multiple tasks are competing for the same resources, the scheduler manages their execution according to scheduling policies, priorities and system conditions. The objective is to keep the system responsive while making effective use of available processing resources. How Does the Linux Scheduler Work? Linux uses a scheduling subsystem to manage runnable tasks across available CPU cores. One important component is the Completely Fair Scheduler, traditionally known as CFS. CFS has historically managed normal scheduling tasks by distributing CPU time fairly among competing processes. Modern Linux kernels have also introduced the EEVDF scheduling algorithm, which has progressively replaced CFS as the mechanism for selecting eligible tasks in the fair scheduling class. The important conceptual point is that Linux tries to manage CPU access fairly while considering factors such as task priority and scheduling eligibility. For example, imagine three computational processes competing for CPU resources on a system. Linux must decide which process should execute, how much CPU time it receives and when another process should get an opportunity. This scheduling happens continuously and is largely invisible to the application. In an HPC environment, however, these decisions can influence application performance, particularly when workloads involve many threads or frequent communication between processes. Understanding CPU Affinity CPU affinity is the ability to restrict a process or thread to a specific set of CPU cores. Without an explicit affinity restriction, Linux can generally schedule a process across different eligible CPU cores. For many everyday applications, this is perfectly acceptable. However, HPC workloads can be more sensitive to where their processes and threads execute. Consider a scientific simulation running across 16 CPU cores. If its threads frequently move between cores, this can introduce unnecessary overhead and affect cache efficiency. CPU affinity helps control this behaviour by keeping processes or threads within a defined set of CPU cores. This is particularly useful for parallel applications where predictable CPU placement can improve performance. Why Does CPU Placement Matter in HPC? To understand why affinity matters, we need to look at how modern processors work. A CPU core does not operate independently of the rest of the processor. It uses several levels of cache memory, including L1, L2 and L3, to access frequently needed data more quickly than retrieving it from system memory. When a thread executes on a particular core, some of its frequently accessed data may already be available in that core&#8217;s cache. If the thread moves to another core, some of that cached information may no longer be available locally. The processor might need to retrieve the data again from another cache or from system memory. This can introduce additional latency. For a normal desktop application, the difference might not be particularly noticeable. For a large scientific simulation executing millions of calculations, small performance differences can accumulate. CPU affinity can help reduce unnecessary movement between cores and improve cache locality. There is also an important relationship between CPU affinity and NUMA architecture. In a multi socket server, each processor socket typically has its own local memory resources. Accessing local memory is generally faster than accessing memory attached to another socket. If a process runs on one socket but frequently accesses memory associated with another socket, it may experience additional memory latency. This is why CPU placement and memory placement should be considered together. CPU affinity alone does not guarantee optimal NUMA placement, but it can be an important part of a broader resource management strategy. Exploring CPU Affinity with Linux Commands Linux provides several utilities for understanding and controlling CPU affinity. One of the simplest is taskset. To check the CPU affinity of a running process, use: taskset -cp 1234 Here, 1234 represents the process ID. The command displays the CPU cores on which the process is allowed to execute. You can also start a process with a specific CPU affinity. For example: taskset -c 0-3 ./application This launches the application with access restricted to CPU cores 0 through 3. Another useful command is: lscpu It provides information about the processor architecture, including CPU counts, sockets, cores, threads and NUMA nodes. To inspect the CPU topology in more detail: lscpu -e This helps administrators understand how logical CPUs relate to physical cores and NUMA nodes. These commands are useful when investigating unexpected performance differences or checking whether an application is running on its intended CPU resources. Where Does Slurm Fit Into CPU Scheduling? In an HPC cluster, Linux does not manage application placement in isolation. A workload manager such as Slurm also plays an important role. Slurm allocates computing resources to submitted jobs according to cluster configuration, available resources and scheduling policies. For example, a user might submit a job requesting 16 CPU cores: #SBATCH --job-name=simulation #SBATCH --nodes=1 #SBATCH --ntasks=1 #SBATCH --cpus-per-task=16 This requests one task with 16 CPUs on a single compute node. However, requesting 16 CPUs does not automatically explain exactly where the application&#8217;s threads will execute. That is where CPU binding becomes important. Slurm provides CPU binding options that help control how tasks are assigned to CPU resources. For example: srun --cpu-bind=cores ./application This requests CPU binding at the core level when launching the application through Slurm. The actual placement depends on Slurm configuration, available resources and the job&#8217;s allocation. It is important to understand the distinction here. Slurm decides which resources a job receives, while the Linux kernel scheduler manages the execution of processes and threads within the resources available to them. These two mechanisms work together to provide controlled resource allocation in an HPC cluster. What Happens When CPU Affinity Is Poorly Configured? CPU affinity is useful, but incorrect configuration can create problems. Imagine a parallel application requesting 32 CPU cores but being restricted to only 8 cores through an incorrectly configured affinity mask. The application may still start successfully, but its threads will compete for a smaller number of CPU resources than expected. This can increase execution time and reduce overall performance. Another example is restricting an application to CPU cores located on one NUMA node while its memory allocation is spread across multiple nodes. This can introduce unnecessary remote memory access. There is also the risk of overbinding, where multiple demanding threads are unnecessarily restricted to the same CPU cores. The result can be reduced parallel efficiency rather than improved performance. This is why CPU affinity should be configured with an understanding of the processor topology, application behaviour and workload requirements. A Practical Way to Think About It Consider two HPC compute nodes with identical processors and memory capacity. Both run the same scientific simulation using 32 CPU threads. On the first node, threads are placed sensibly across available CPU cores, with consideration for processor topology and memory locality. On the second node, threads are allowed to move unpredictably across eligible cores, and memory placement is not considered. Both systems have the same hardware and are running the same application. Yet their execution times may differ. This illustrates an important principle in HPC: hardware specifications alone do not determine application performance. How computing resources are allocated and used also matters. Of course, CPU affinity is only one part of the picture. Application design, memory bandwidth, NUMA behaviour, storage performance and interconnect communication can all influence the final result. Final Thoughts Linux CPU scheduling and process affinity are fundamental concepts for anyone working with HPC systems. CPU scheduling determines how available processing resources are shared between runnable tasks, while CPU affinity helps control where individual processes and threads are allowed to execute. In HPC environments, these concepts become particularly important because large parallel applications can be sensitive to processor topology, cache locality and memory access patterns. Understanding how Linux schedules processes, how CPU affinity works and how Slurm manages CPU allocation provides a stronger foundation for investigating performance issues and operating efficient computing clusters. The next time an HPC application runs slower than expected, it is worth looking beyond the number of allocated CPU cores. Sometimes, the more important question is not how many cores the application received, but where its processes and threads are actually running.]]></summary></entry><entry><title type="html">Advanced Linux Kernel Tuning Techniques for High Performance Computing Workloads</title><link href="https://hpc.social/personal-blog/2026/advanced-linux-kernel-tuning-techniques-for-high-performance-computing-workloads/" rel="alternate" type="text/html" title="Advanced Linux Kernel Tuning Techniques for High Performance Computing Workloads" /><published>2026-12-24T13:18:16-07:00</published><updated>2026-12-24T13:18:16-07:00</updated><id>https://hpc.social/personal-blog/2026/advanced-linux-kernel-tuning-techniques-for-high-performance-computing-workloads</id><content type="html" xml:base="https://hpc.social/personal-blog/2026/advanced-linux-kernel-tuning-techniques-for-high-performance-computing-workloads/"><![CDATA[<div class="captioned-image-container"><figure><a class="image-link image2 is-viewable-img" href="https://substackcdn.com/image/fetch/$s_!zL1E!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb211be2b-cc9a-4c79-aa70-ecce2824bbf4_2000x1121.jpeg" target="_blank"><div class="image2-inset"><source type="image/webp" /><img alt="" class="sizing-normal" height="816" src="https://substackcdn.com/image/fetch/$s_!zL1E!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb211be2b-cc9a-4c79-aa70-ecce2824bbf4_2000x1121.jpeg" width="1456" /><div class="image-link-expand"><div class="pencraft pc-display-flex pc-gap-8 pc-reset"><button class="pencraft pc-reset pencraft icon-container restack-image buttonBase-nxj3kw" tabindex="0" type="button"><svg class="icon-noB79L" fill="none" height="20" stroke="var(--color-fg-primary)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><g><path d="M2.53001 7.81595C3.49179 4.73911 6.43281 2.5 9.91173 2.5C13.1684 2.5 15.9537 4.46214 17.0852 7.23684L17.6179 8.67647M17.6179 8.67647L18.5002 4.26471M17.6179 8.67647L13.6473 6.91176M17.4995 12.1841C16.5378 15.2609 13.5967 17.5 10.1178 17.5C6.86118 17.5 4.07589 15.5379 2.94432 12.7632L2.41165 11.3235M2.41165 11.3235L1.5293 15.7353M2.41165 11.3235L6.38224 13.0882"></path></g></svg></button><button class="pencraft pc-reset pencraft icon-container view-image buttonBase-nxj3kw" tabindex="0" type="button"><svg class="lucide lucide-maximize2 lucide-maximize-2 icon-noB79L" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" x2="14" y1="3" y2="10"></line><line x1="3" x2="10" y1="21" y2="14"></line></svg></button></div>
 </div>
 </div>
 </a></figure></div>
@@ -2410,236 +2719,4 @@ some time to share their challenges, opinions, and gossip with me.</p>]]></conte
 <p>Start with the basics and gradually connect the dots.</p>
 <p>The technology industry is much bigger than web development, applications, or programming alone. There is an entire world of computing infrastructure, research, networking, storage, and high performance systems waiting to be explored.</p>
 <p>And with AI becoming such an important part of modern technology, understanding this world has arguably become more relevant than ever.</p>
-<p><strong>Sometimes, to understand where technology is going, we first need to understand what is happening behind the scenes.</strong></p>]]></content><author><name>Muhammad Zubair Bin Akbar</name></author><category term="muhammad-zubair-bin-akbar" /><summary type="html"><![CDATA[Before we begin, I want to make one thing clear. I am not claiming to be an AI expert, nor is this article written from the perspective of someone who has spent years researching artificial intelligence. It is simply based on my observations, the things I have read, and what I have gradually come to understand about how AI is influencing modern computing. My intention is not to get into complicated mathematics, algorithms, or deep technical explanations. Instead, I want to share a broader picture for people who are new to technology, students, and anyone curious about what is happening behind the scenes. AI is everywhere these days. We hear about ChatGPT, large language models, AI assistants, GPUs, and AI data centres almost every day. But have we ever stopped to think about what actually makes all of this possible? What kind of computing infrastructure sits behind these technologies? And why has AI suddenly changed the way we think about computers and data centres? That is what I want to explore in this article. Computing Before the AI Boom For decades, computing has been built around a relatively familiar model. We have computers with processors, memory, storage, and operating systems. We use them to run applications, browse the internet, manage databases, host websites, process business transactions, and perform countless other tasks. Most traditional computing workloads were designed around CPUs (Central Processing Units). A CPU is essentially the general purpose brain of a computer. It handles instructions, makes decisions, manages processes, and coordinates different operations. Think about opening a web browser, running a Linux command, or managing files on your computer. The CPU plays an important role in making these activities happen. Over time, computing became more powerful. Servers started handling thousands of requests, cloud platforms made computing resources available on demand, and data centres grew to support businesses and applications across the world. However, as technology evolved, a new type of workload started demanding much more computing power. That is where AI comes into the picture. What Changed with Artificial Intelligence? Artificial Intelligence itself is not new. Researchers have been working on AI for decades. What has changed significantly in recent years is the scale at which we can develop, train, and use AI models. Modern AI systems can process enormous amounts of information, recognise patterns, understand language, generate images, and assist with complex tasks. Consider a Large Language Model (LLM). Before a model can answer questions, it needs to be trained using enormous datasets. During training, the system performs billions or even trillions of mathematical operations to identify patterns and relationships within the data. This is very different from simply opening an application or running a traditional business workload. AI requires a tremendous amount of computing resources, particularly when training large models. And this brings us to an important question: Are traditional CPUs enough to handle these workloads efficiently? Why GPUs Suddenly Became So Important You have probably heard about NVIDIA GPUs, especially in conversations about AI. Traditionally, GPUs (Graphics Processing Units) were primarily associated with rendering graphics, gaming, and visual applications. However, GPUs have another important capability: they can perform many calculations simultaneously. To understand this, imagine a situation where you need to complete 1,000 mathematical calculations. A CPU is designed to handle a wide variety of tasks, often processing instructions through a relatively small number of powerful cores. A GPU, on the other hand, contains a much larger number of processing cores designed to handle many similar calculations in parallel. AI workloads often involve performing the same mathematical operations across huge amounts of data. This makes GPUs particularly suitable for these tasks. This is one of the major reasons why GPUs have become so important in modern AI infrastructure. Companies are now investing heavily in GPU powered servers and specialised computing platforms to train and run AI models. However, GPUs are only one part of the picture. AI Needs More Than Just GPUs One thing worth understanding is that building an AI system is not simply a matter of installing powerful GPUs inside a server. There is an entire infrastructure behind it. Think about a server containing several high performance GPUs. Those GPUs need CPUs to coordinate work, system memory to support processing, storage systems to provide access to datasets, and high speed networking to communicate with other servers. If multiple servers are working together to train a large AI model, communication between them becomes extremely important. Imagine hundreds or thousands of GPUs distributed across different servers. They need to exchange information, synchronise calculations, and share results throughout the training process. If the networking infrastructure is slow, GPUs might spend valuable time waiting for data instead of performing calculations. The same applies to storage. Large datasets need to be made available to computing systems quickly and efficiently. This is why modern AI infrastructure involves much more than GPUs. It requires a carefully designed combination of: CPUs for general processing and coordination. GPUs and accelerators for parallel computing. RAM and GPU memory for holding data during processing. High performance storage for accessing large datasets. High speed networking for communication between systems. Power and cooling infrastructure to support energy intensive workloads. All these components need to work together. What Exactly Is an AI Data Centre? We often hear the term AI data centre, but what makes it different from a traditional data centre? A traditional data centre might host virtual machines, databases, websites, enterprise applications, and cloud services. An AI data centre is designed with the specific requirements of AI workloads in mind. It may contain large numbers of GPU powered servers, high speed interconnects, specialised storage systems, and advanced cooling solutions. These environments are designed to support demanding workloads such as training large AI models, running inference services, and processing enormous datasets. Power consumption and cooling also become major considerations. High performance GPUs generate considerable heat and consume significant amounts of electricity. When hundreds or thousands of these accelerators operate together, the requirements for power distribution and cooling become even more challenging. This is one reason why modern AI data centres are receiving so much attention. We are no longer talking about simply putting more servers into a room. We are talking about designing entire computing environments around high density, interconnected infrastructure. Where Does High Performance Computing Fit Into All This? This is probably the part I find particularly interesting from an infrastructure perspective. High Performance Computing (HPC) has been solving complex computational problems long before the recent AI boom. HPC environments are commonly used in scientific research, weather forecasting, climate modelling, engineering simulations, molecular research, and many other fields. Instead of relying on a single computer, HPC systems use multiple interconnected computing nodes to solve large problems together. For example, imagine a scientific simulation that would take months to complete on an ordinary computer. An HPC cluster can distribute parts of that workload across multiple compute nodes, allowing the problem to be solved much faster. Technologies such as Linux, Slurm, MPI, InfiniBand, and high performance storage play important roles in these environments. Interestingly, many of these technologies and concepts are also relevant to modern AI infrastructure. Large AI training workloads also require multiple computing systems to work together. They need fast communication, efficient resource management, and carefully designed infrastructure. There are differences between traditional HPC and AI workloads, but there is considerable overlap in the underlying infrastructure. In fact, the boundaries between HPC and AI infrastructure are becoming increasingly blurred. The world of scientific computing and the world of artificial intelligence are finding more common ground than ever before. What Does This Mean for the Future of Computing? I think one of the biggest changes we are witnessing is that computing is becoming increasingly infrastructure driven. For years, much of the technology conversation focused on software applications, websites, cloud services, and programming frameworks. These are still extremely important. But AI is bringing renewed attention to the hardware and infrastructure underneath everything. We are seeing growing interest in GPU computing, high speed networking, advanced storage, specialised processors, and large scale data centre design. Cloud providers are investing in AI infrastructure. Hardware manufacturers are developing specialised accelerators. Organisations are exploring how to build their own AI environments. At the same time, this creates opportunities for people working in different areas of IT. Linux administrators, system engineers, Dev Ops, network engineers, storage specialists, cloud engineers, HPC engineers, and infrastructure architects all have relevant knowledge that can contribute to this evolving environment. You do not necessarily need to become a machine learning researcher to understand or work with AI infrastructure. Understanding how computing systems work together is also an important part of the bigger picture. A Few Thoughts to Take Away Artificial intelligence is changing many things, but perhaps one of the most interesting changes is happening behind the scenes. What looks like a simple interaction with an AI application can involve enormous computing resources, complex networking, specialised hardware, and sophisticated data centre infrastructure. For anyone starting their journey in technology, I think it is worth looking beyond the applications we use every day. Understand what happens underneath them. Learn how processors work, why memory matters, how servers communicate, what storage does, and how computing resources are managed. You do not need to understand everything at once. Start with the basics and gradually connect the dots. The technology industry is much bigger than web development, applications, or programming alone. There is an entire world of computing infrastructure, research, networking, storage, and high performance systems waiting to be explored. And with AI becoming such an important part of modern technology, understanding this world has arguably become more relevant than ever. Sometimes, to understand where technology is going, we first need to understand what is happening behind the scenes.]]></summary></entry><entry><title type="html">What Is RDMA? How Servers Transfer Data Without Involving the CPU</title><link href="https://hpc.social/personal-blog/2026/what-is-rdma-how-servers-transfer-data-without-involving-the-cpu/" rel="alternate" type="text/html" title="What Is RDMA? How Servers Transfer Data Without Involving the CPU" /><published>2026-11-25T17:10:08-07:00</published><updated>2026-11-25T17:10:08-07:00</updated><id>https://hpc.social/personal-blog/2026/what-is-rdma-how-servers-transfer-data-without-involving-the-cpu</id><content type="html" xml:base="https://hpc.social/personal-blog/2026/what-is-rdma-how-servers-transfer-data-without-involving-the-cpu/"><![CDATA[<div class="captioned-image-container"><figure><a class="image-link image2 is-viewable-img" href="https://substackcdn.com/image/fetch/$s_!w6zK!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6e5e73ba-7686-4a9c-ae08-8cd86844c478_6000x4000.jpeg" target="_blank"><div class="image2-inset"><source type="image/webp" /><img alt="" class="sizing-normal" height="971" src="https://substackcdn.com/image/fetch/$s_!w6zK!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6e5e73ba-7686-4a9c-ae08-8cd86844c478_6000x4000.jpeg" width="1456" /><div class="image-link-expand"><div class="pencraft pc-display-flex pc-gap-8 pc-reset"><button class="pencraft pc-reset pencraft icon-container restack-image buttonBase-nxj3kw" tabindex="0" type="button"><svg class="icon-noB79L" fill="none" height="20" stroke="var(--color-fg-primary)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><g><path d="M2.53001 7.81595C3.49179 4.73911 6.43281 2.5 9.91173 2.5C13.1684 2.5 15.9537 4.46214 17.0852 7.23684L17.6179 8.67647M17.6179 8.67647L18.5002 4.26471M17.6179 8.67647L13.6473 6.91176M17.4995 12.1841C16.5378 15.2609 13.5967 17.5 10.1178 17.5C6.86118 17.5 4.07589 15.5379 2.94432 12.7632L2.41165 11.3235M2.41165 11.3235L1.5293 15.7353M2.41165 11.3235L6.38224 13.0882"></path></g></svg></button><button class="pencraft pc-reset pencraft icon-container view-image buttonBase-nxj3kw" tabindex="0" type="button"><svg class="lucide lucide-maximize2 lucide-maximize-2 icon-noB79L" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" x2="14" y1="3" y2="10"></line><line x1="3" x2="10" y1="21" y2="14"></line></svg></button></div>
-</div>
-</div>
-</a></figure></div>
-<p>Imagine you have two servers working together on a large scientific simulation.</p>
-<p>Server A is calculating part of the problem and needs to send a large amount of data to Server B. Server B will use that data to continue the calculation.</p>
-<p>This sounds simple. Server A sends the data, the network carries it, and Server B receives it.</p>
-<p>But there is something interesting happening behind the scenes.</p>
-<p>In traditional networking, the CPU is heavily involved in moving data. It helps process network packets, handles memory operations and manages the communication between applications and the network.</p>
-<p>Now imagine doing this millions of times every second across hundreds or thousands of servers.</p>
-<p>The CPU starts spending a considerable amount of time managing communication instead of performing the actual computation.</p>
-<p>This is where something called <strong>RDMA</strong> comes into the picture.</p>
-<h2>First, How Does Traditional Networking Work?</h2>
-<p>Let&#8217;s go back to our two servers.</p>
-<p>Server A wants to send some data to Server B using a traditional TCP/IP network.</p>
-<p>Here is what happens conceptually.</p>
-<ol><li><p>An application on Server A generates some data.</p>
-</li><li><p>The CPU prepares the data for transmission.</p>
-</li><li><p>The operating system processes the networking operations.</p>
-</li><li><p>The network stack prepares packets and sends them through the network interface card.</p>
-</li><li><p>Server B receives the packets through its network interface card.</p>
-</li><li><p>Its operating system processes the incoming packets.</p>
-</li><li><p>The CPU helps move the received data into the application&#8217;s memory.</p>
-</li></ol>
-<p>Eventually, the application on Server B can access the data.</p>
-<div class="captioned-image-container"><figure><a class="image-link image2 is-viewable-img" href="https://substackcdn.com/image/fetch/$s_!z_6d!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd73e6c6c-8aaf-4d5a-a367-f6b9bd0cc2a8_1672x941.png" target="_blank"><div class="image2-inset"><source type="image/webp" /><img alt="" class="sizing-normal" height="819" src="https://substackcdn.com/image/fetch/$s_!z_6d!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd73e6c6c-8aaf-4d5a-a367-f6b9bd0cc2a8_1672x941.png" width="1456" /><div class="image-link-expand"><div class="pencraft pc-display-flex pc-gap-8 pc-reset"><button class="pencraft pc-reset pencraft icon-container restack-image buttonBase-nxj3kw" tabindex="0" type="button"><svg class="icon-noB79L" fill="none" height="20" stroke="var(--color-fg-primary)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><g><path d="M2.53001 7.81595C3.49179 4.73911 6.43281 2.5 9.91173 2.5C13.1684 2.5 15.9537 4.46214 17.0852 7.23684L17.6179 8.67647M17.6179 8.67647L18.5002 4.26471M17.6179 8.67647L13.6473 6.91176M17.4995 12.1841C16.5378 15.2609 13.5967 17.5 10.1178 17.5C6.86118 17.5 4.07589 15.5379 2.94432 12.7632L2.41165 11.3235M2.41165 11.3235L1.5293 15.7353M2.41165 11.3235L6.38224 13.0882"></path></g></svg></button><button class="pencraft pc-reset pencraft icon-container view-image buttonBase-nxj3kw" tabindex="0" type="button"><svg class="lucide lucide-maximize2 lucide-maximize-2 icon-noB79L" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" x2="14" y1="3" y2="10"></line><line x1="3" x2="10" y1="21" y2="14"></line></svg></button></div>
-</div>
-</div>
-</a></figure></div>
-<p>Notice how many steps involve the CPU and operating system.</p>
-<p>The CPU is not necessarily copying every byte itself in every networking implementation, because techniques such as DMA, checksum offloading and kernel bypass can reduce that work.</p>
-<p>However, traditional networking generally involves more software processing and CPU overhead than RDMA.</p>
-<p>For ordinary applications, this is usually fine.</p>
-<p>But HPC environments are different.</p>
-<p>Imagine 500 compute nodes running a simulation where every node constantly exchanges data with other nodes. Network communication becomes a major part of the workload.</p>
-<p>The more time CPUs spend managing communication, the less time they have available for actual calculations.</p>
-<p>Wouldn&#8217;t it be better if the network hardware could handle much of this work directly?</p>
-<p>That is exactly the idea behind RDMA.</p>
-<h2>So, What Exactly Is RDMA?</h2>
-<p>RDMA stands for <strong>Remote Direct Memory Access</strong>.</p>
-<p>The name itself explains quite a lot.</p>
-<p>Remote means another server.</p>
-<p>Direct means accessing memory without following the traditional operating system networking path for every data transfer.</p>
-<p>Memory means the RAM installed in a server.</p>
-<p>Access means reading or writing data.</p>
-<p>In simple terms, RDMA allows one server to transfer data directly to or from the memory of another server, with minimal CPU involvement on the receiving side.</p>
-<p>Instead of asking the receiving CPU to process every incoming packet and move the data into application memory, the network hardware can place the data directly into a registered memory region.</p>
-<p>This significantly reduces CPU overhead, memory copies and communication latency.</p>
-<div class="captioned-image-container"><figure><a class="image-link image2 is-viewable-img" href="https://substackcdn.com/image/fetch/$s_!0RBF!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff2dcc069-95c7-4a55-91a3-b83ea5b7e84b_1672x484.png" target="_blank"><div class="image2-inset"><source type="image/webp" /><img alt="" class="sizing-normal" height="421" src="https://substackcdn.com/image/fetch/$s_!0RBF!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff2dcc069-95c7-4a55-91a3-b83ea5b7e84b_1672x484.png" width="1456" /><div class="image-link-expand"><div class="pencraft pc-display-flex pc-gap-8 pc-reset"><button class="pencraft pc-reset pencraft icon-container restack-image buttonBase-nxj3kw" tabindex="0" type="button"><svg class="icon-noB79L" fill="none" height="20" stroke="var(--color-fg-primary)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 20 20" width="20" xmlns="http://www.w3.org/2000/svg"><g><path d="M2.53001 7.81595C3.49179 4.73911 6.43281 2.5 9.91173 2.5C13.1684 2.5 15.9537 4.46214 17.0852 7.23684L17.6179 8.67647M17.6179 8.67647L18.5002 4.26471M17.6179 8.67647L13.6473 6.91176M17.4995 12.1841C16.5378 15.2609 13.5967 17.5 10.1178 17.5C6.86118 17.5 4.07589 15.5379 2.94432 12.7632L2.41165 11.3235M2.41165 11.3235L1.5293 15.7353M2.41165 11.3235L6.38224 13.0882"></path></g></svg></button><button class="pencraft pc-reset pencraft icon-container view-image buttonBase-nxj3kw" tabindex="0" type="button"><svg class="lucide lucide-maximize2 lucide-maximize-2 icon-noB79L" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" x2="14" y1="3" y2="10"></line><line x1="3" x2="10" y1="21" y2="14"></line></svg></button></div>
-</div>
-</div>
-</a></figure></div>
-<p>Think about it this way.</p>
-<p>With traditional networking, imagine someone delivering a package to your office reception. The receptionist checks it, processes it and then sends it to your desk.</p>
-<p>With RDMA, you have an authorised delivery system that can place the package directly on your desk.</p>
-<p>The receptionist does not need to handle every individual delivery.</p>
-<p>That is the basic concept.</p>
-<h2>How Does RDMA Actually Work?</h2>
-<p>Let&#8217;s return to our two servers.</p>
-<p>This time, both servers have RDMA capable network adapters, also known as RNICs.</p>
-<p>An RNIC is a Remote Direct Memory Access capable Network Interface Card.</p>
-<p>Unlike a standard network interface card, an RNIC has hardware capabilities designed to handle RDMA operations.</p>
-<p>Here is how the process works.</p>
-<p><strong>Step 1: The application prepares memory</strong></p>
-<p>Before transferring data, the application allocates a memory region that will be used for communication.</p>
-<p>However, RDMA hardware needs permission to access that memory safely.</p>
-<p>This is where memory registration comes in.</p>
-<p>The application registers the memory region with the RDMA subsystem. The operating system and RDMA driver arrange the necessary permissions and memory mappings.</p>
-<p>You can think of memory registration as giving the network adapter an authorised access pass to a particular area of RAM.</p>
-<p><strong>Step 2: The servers establish communication</strong></p>
-<p>The two servers need to establish an RDMA communication connection.</p>
-<p>They create something called a Queue Pair, commonly known as a QP.</p>
-<p>A Queue Pair consists of two queues:</p>
-<p>A Send Queue, where outgoing operations are submitted.</p>
-<p>A Receive Queue, where incoming receive operations are posted for certain types of RDMA communication.</p>
-<p>Think of it as establishing a communication channel between two servers before exchanging data.</p>
-<p><strong>Step 3: The sender initiates the transfer</strong></p>
-<p>Now Server A wants to send data to Server B.</p>
-<p>Its application submits a request to the RDMA interface.</p>
-<p>The CPU is still involved in initiating the operation and preparing the necessary information.</p>
-<p>But here is the important difference.</p>
-<p>Once the operation is submitted, the RDMA network adapter can handle the actual data transfer using its hardware capabilities.</p>
-<p><strong>Step 4: The network adapter transfers the data</strong></p>
-<p>The RNIC on Server A reads the data from its registered memory and transfers it across the network.</p>
-<p>The RNIC on Server B receives the data and can place it directly into the appropriate registered memory region.</p>
-<p>The receiving CPU does not need to process every packet or perform the traditional networking work for that transfer.</p>
-<p><strong>Step 5: The application is notified</strong></p>
-<p>Once the operation completes, the RDMA system can generate a completion notification.</p>
-<p>The application can then check the completion queue and continue working with the transferred data.</p>
-<p>This is the important part to remember.</p>
-<p>RDMA does not mean the CPU disappears completely from networking.</p>
-<p>The CPU still manages applications, prepares memory, establishes communication and submits operations.</p>
-<p>The difference is that the network hardware handles much of the actual data movement without requiring continuous CPU involvement.</p>
-<h2>What Makes RDMA So Fast?</h2>
-<p>You might now be wondering why RDMA is considered such an important technology in HPC.</p>
-<p>There are three major reasons.</p>
-<p><strong>1. Lower CPU overhead</strong></p>
-<p>In traditional networking, the CPU and operating system handle significant networking work.</p>
-<p>RDMA moves much of that responsibility to the network hardware.</p>
-<p>This allows CPUs to spend more time running scientific applications, simulations and calculations.</p>
-<p><strong>2. Lower latency</strong></p>
-<p>Latency is the time it takes for data to travel from one point to another.</p>
-<p>In HPC, even small communication delays can become important when thousands of processes are constantly exchanging information.</p>
-<p>RDMA reduces software processing overhead, helping applications communicate with much lower latency.</p>
-<p><strong>3. Fewer memory copies</strong></p>
-<p>Traditional networking can involve multiple data movement operations between application memory, operating system buffers and network buffers.</p>
-<p>RDMA can avoid many of these extra copies by allowing the network adapter to access registered memory directly.</p>
-<p>Less unnecessary data movement means less overhead.</p>
-<p>Together, these advantages make RDMA particularly useful for workloads that require frequent and fast communication between servers.</p>
-<h2>Where Does InfiniBand Fit Into All This?</h2>
-<p>If you work with HPC infrastructure, you have probably heard about InfiniBand.</p>
-<p>You might also have come across terms such as RoCE and iWARP.</p>
-<p>These are technologies associated with RDMA communication.</p>
-<p>Let&#8217;s understand the relationship.</p>
-<p><strong>InfiniBand</strong></p>
-<p>InfiniBand is a high performance networking technology widely used in HPC clusters and AI infrastructure.</p>
-<p>It supports RDMA natively and is designed for high bandwidth, low latency communication.</p>
-<p>You will commonly find InfiniBand in environments where compute nodes need to exchange large amounts of data efficiently.</p>
-<p><strong>RoCE</strong></p>
-<p>RoCE stands for RDMA over Converged Ethernet.</p>
-<p>It allows RDMA operations to run over Ethernet networks instead of requiring a native InfiniBand fabric.</p>
-<p>This makes it possible to use RDMA capabilities within Ethernet based infrastructure.</p>
-<p><strong>iWARP</strong></p>
-<p>iWARP is another technology that enables RDMA over TCP/IP networks.</p>
-<p>Unlike RoCE, which commonly uses UDP and requires suitable network configuration, iWARP uses TCP for transport.</p>
-<p>All three provide ways to use RDMA, but they differ in their underlying network technologies and deployment requirements.</p>
-<h2>Why Is RDMA Important in HPC?</h2>
-<p>Let&#8217;s imagine a cluster containing 100 compute nodes.</p>
-<p>Each node is running part of a large scientific simulation.</p>
-<p>The application is divided across multiple nodes, and each node needs to exchange information with the others to complete the calculation.</p>
-<p>For example, one node might calculate a particular section of a simulation while another node calculates a neighbouring section.</p>
-<p>They constantly exchange information to keep the overall simulation moving forward.</p>
-<p>This communication is essential.</p>
-<p>If the network becomes a bottleneck, the compute nodes might spend more time waiting for data instead of performing calculations.</p>
-<p>This is where RDMA makes a difference.</p>
-<p>It reduces communication overhead and allows compute nodes to exchange information more efficiently.</p>
-<p>RDMA is particularly useful with MPI, or Message Passing Interface, which is widely used in distributed HPC applications.</p>
-<p>For example, OpenMPI can use RDMA capable network transports through components such as UCX.</p>
-<p>This allows MPI applications to take advantage of high performance networking technologies such as InfiniBand.</p>
-<p>RDMA is also important in modern AI infrastructure.</p>
-<p>Training large AI models often involves multiple GPUs distributed across several servers.</p>
-<p>These GPUs need to exchange large amounts of data during training.</p>
-<p>Technologies such as NVIDIA GPUDirect RDMA can allow supported network adapters to transfer data directly between network hardware and GPU memory, reducing unnecessary CPU and system memory involvement.</p>
-<p>This is one of the reasons high performance networking is so important in modern AI clusters.</p>
-<h2>What Happens When RDMA Has a Problem?</h2>
-<p>Now let&#8217;s look at this from a practical infrastructure support perspective.</p>
-<p>Imagine you have an HPC cluster using InfiniBand and RDMA.</p>
-<p>Everything is working perfectly, and users are running MPI jobs across multiple compute nodes.</p>
-<p>Suddenly, users start reporting that their applications are running slower than usual.</p>
-<p>Some jobs take longer to complete, while others fail during communication between nodes.</p>
-<p>What could be happening?</p>
-<p>There are several possibilities.</p>
-<p><strong>Network interface problems</strong></p>
-<p>An RDMA capable network adapter might have errors, link issues or configuration problems.</p>
-<p><strong>InfiniBand fabric issues</strong></p>
-<p>Problems with switches, links or fabric connectivity can affect communication between compute nodes.</p>
-<p><strong>RDMA configuration problems</strong></p>
-<p>Incorrect RDMA configuration, driver issues or incompatible software components can prevent applications from using the expected communication path.</p>
-<p><strong>UCX or MPI issues</strong></p>
-<p>If applications use UCX or OpenMPI, configuration problems or incompatible versions can affect RDMA communication.</p>
-<p><strong>Memory registration problems</strong></p>
-<p>RDMA depends on registered memory regions. If an application encounters problems registering or accessing memory, communication operations may fail.</p>
-<p>From an administrator&#8217;s perspective, this is why understanding the relationship between RDMA, InfiniBand, UCX and MPI is important.</p>
-<p>A problem that appears to be an application performance issue might actually be related to the underlying network communication.</p>
-<h2>A Few Commands Worth Knowing</h2>
-<p>If you are working with an InfiniBand based HPC environment, these commands can help you understand the network and RDMA setup.</p>
-<p><strong>Check InfiniBand devices:</strong></p>
-<pre><code><code>ibstat</code></code></pre>
-<p>Displays information about InfiniBand devices, ports and their states.</p>
-<p><strong>Check available RDMA devices:</strong></p>
-<pre><code><code>rdma dev show</code></code></pre>
-<p>Displays RDMA devices available on the server.</p>
-<p><strong>Check RDMA link information:</strong></p>
-<pre><code><code>rdma link show</code></code></pre>
-<p>Displays RDMA link information and associated states.</p>
-<p><strong>Check InfiniBand port counters:</strong></p>
-<pre><code><code>perfquery</code></code></pre>
-<p>Displays performance and error counters for an InfiniBand port.</p>
-<p><strong>Check UCX configuration:</strong></p>
-<pre><code><code>ucx_info -d</code></code></pre>
-<p>Displays available UCX transport devices and capabilities.</p>
-<p>These commands are useful starting points when investigating RDMA and InfiniBand connectivity.</p>
-<h2>Final Thoughts</h2>
-<p>RDMA is one of those technologies that becomes much easier to understand when you look at the problem it was designed to solve.</p>
-<p>Traditional networking requires considerable software involvement when servers exchange data. This works well for many applications but in HPC environments, where thousands of processes communicate continuously, that overhead can become significant.</p>
-<p>RDMA changes the approach.</p>
-<p>It allows network adapters to move data directly between registered memory regions, reducing CPU involvement, avoiding unnecessary memory copies and lowering communication latency.</p>
-<p>The CPU still has an important role but it no longer needs to manage every part of the data transfer.</p>
-<p>And that is what makes RDMA so valuable in modern HPC and AI infrastructure.</p>
-<p><strong>The next time you hear someone talking about InfiniBand, UCX or RDMA in an HPC environment, remember one simple idea: the goal is not just to transfer data faster, but to make the entire process more efficient by reducing the work required from the CPU.</strong></p>]]></content><author><name>Muhammad Zubair Bin Akbar</name></author><category term="muhammad-zubair-bin-akbar" /><summary type="html"><![CDATA[Imagine you have two servers working together on a large scientific simulation. Server A is calculating part of the problem and needs to send a large amount of data to Server B. Server B will use that data to continue the calculation. This sounds simple. Server A sends the data, the network carries it, and Server B receives it. But there is something interesting happening behind the scenes. In traditional networking, the CPU is heavily involved in moving data. It helps process network packets, handles memory operations and manages the communication between applications and the network. Now imagine doing this millions of times every second across hundreds or thousands of servers. The CPU starts spending a considerable amount of time managing communication instead of performing the actual computation. This is where something called RDMA comes into the picture. First, How Does Traditional Networking Work? Let&#8217;s go back to our two servers. Server A wants to send some data to Server B using a traditional TCP/IP network. Here is what happens conceptually. An application on Server A generates some data. The CPU prepares the data for transmission. The operating system processes the networking operations. The network stack prepares packets and sends them through the network interface card. Server B receives the packets through its network interface card. Its operating system processes the incoming packets. The CPU helps move the received data into the application&#8217;s memory. Eventually, the application on Server B can access the data. Notice how many steps involve the CPU and operating system. The CPU is not necessarily copying every byte itself in every networking implementation, because techniques such as DMA, checksum offloading and kernel bypass can reduce that work. However, traditional networking generally involves more software processing and CPU overhead than RDMA. For ordinary applications, this is usually fine. But HPC environments are different. Imagine 500 compute nodes running a simulation where every node constantly exchanges data with other nodes. Network communication becomes a major part of the workload. The more time CPUs spend managing communication, the less time they have available for actual calculations. Wouldn&#8217;t it be better if the network hardware could handle much of this work directly? That is exactly the idea behind RDMA. So, What Exactly Is RDMA? RDMA stands for Remote Direct Memory Access. The name itself explains quite a lot. Remote means another server. Direct means accessing memory without following the traditional operating system networking path for every data transfer. Memory means the RAM installed in a server. Access means reading or writing data. In simple terms, RDMA allows one server to transfer data directly to or from the memory of another server, with minimal CPU involvement on the receiving side. Instead of asking the receiving CPU to process every incoming packet and move the data into application memory, the network hardware can place the data directly into a registered memory region. This significantly reduces CPU overhead, memory copies and communication latency. Think about it this way. With traditional networking, imagine someone delivering a package to your office reception. The receptionist checks it, processes it and then sends it to your desk. With RDMA, you have an authorised delivery system that can place the package directly on your desk. The receptionist does not need to handle every individual delivery. That is the basic concept. How Does RDMA Actually Work? Let&#8217;s return to our two servers. This time, both servers have RDMA capable network adapters, also known as RNICs. An RNIC is a Remote Direct Memory Access capable Network Interface Card. Unlike a standard network interface card, an RNIC has hardware capabilities designed to handle RDMA operations. Here is how the process works. Step 1: The application prepares memory Before transferring data, the application allocates a memory region that will be used for communication. However, RDMA hardware needs permission to access that memory safely. This is where memory registration comes in. The application registers the memory region with the RDMA subsystem. The operating system and RDMA driver arrange the necessary permissions and memory mappings. You can think of memory registration as giving the network adapter an authorised access pass to a particular area of RAM. Step 2: The servers establish communication The two servers need to establish an RDMA communication connection. They create something called a Queue Pair, commonly known as a QP. A Queue Pair consists of two queues: A Send Queue, where outgoing operations are submitted. A Receive Queue, where incoming receive operations are posted for certain types of RDMA communication. Think of it as establishing a communication channel between two servers before exchanging data. Step 3: The sender initiates the transfer Now Server A wants to send data to Server B. Its application submits a request to the RDMA interface. The CPU is still involved in initiating the operation and preparing the necessary information. But here is the important difference. Once the operation is submitted, the RDMA network adapter can handle the actual data transfer using its hardware capabilities. Step 4: The network adapter transfers the data The RNIC on Server A reads the data from its registered memory and transfers it across the network. The RNIC on Server B receives the data and can place it directly into the appropriate registered memory region. The receiving CPU does not need to process every packet or perform the traditional networking work for that transfer. Step 5: The application is notified Once the operation completes, the RDMA system can generate a completion notification. The application can then check the completion queue and continue working with the transferred data. This is the important part to remember. RDMA does not mean the CPU disappears completely from networking. The CPU still manages applications, prepares memory, establishes communication and submits operations. The difference is that the network hardware handles much of the actual data movement without requiring continuous CPU involvement. What Makes RDMA So Fast? You might now be wondering why RDMA is considered such an important technology in HPC. There are three major reasons. 1. Lower CPU overhead In traditional networking, the CPU and operating system handle significant networking work. RDMA moves much of that responsibility to the network hardware. This allows CPUs to spend more time running scientific applications, simulations and calculations. 2. Lower latency Latency is the time it takes for data to travel from one point to another. In HPC, even small communication delays can become important when thousands of processes are constantly exchanging information. RDMA reduces software processing overhead, helping applications communicate with much lower latency. 3. Fewer memory copies Traditional networking can involve multiple data movement operations between application memory, operating system buffers and network buffers. RDMA can avoid many of these extra copies by allowing the network adapter to access registered memory directly. Less unnecessary data movement means less overhead. Together, these advantages make RDMA particularly useful for workloads that require frequent and fast communication between servers. Where Does InfiniBand Fit Into All This? If you work with HPC infrastructure, you have probably heard about InfiniBand. You might also have come across terms such as RoCE and iWARP. These are technologies associated with RDMA communication. Let&#8217;s understand the relationship. InfiniBand InfiniBand is a high performance networking technology widely used in HPC clusters and AI infrastructure. It supports RDMA natively and is designed for high bandwidth, low latency communication. You will commonly find InfiniBand in environments where compute nodes need to exchange large amounts of data efficiently. RoCE RoCE stands for RDMA over Converged Ethernet. It allows RDMA operations to run over Ethernet networks instead of requiring a native InfiniBand fabric. This makes it possible to use RDMA capabilities within Ethernet based infrastructure. iWARP iWARP is another technology that enables RDMA over TCP/IP networks. Unlike RoCE, which commonly uses UDP and requires suitable network configuration, iWARP uses TCP for transport. All three provide ways to use RDMA, but they differ in their underlying network technologies and deployment requirements. Why Is RDMA Important in HPC? Let&#8217;s imagine a cluster containing 100 compute nodes. Each node is running part of a large scientific simulation. The application is divided across multiple nodes, and each node needs to exchange information with the others to complete the calculation. For example, one node might calculate a particular section of a simulation while another node calculates a neighbouring section. They constantly exchange information to keep the overall simulation moving forward. This communication is essential. If the network becomes a bottleneck, the compute nodes might spend more time waiting for data instead of performing calculations. This is where RDMA makes a difference. It reduces communication overhead and allows compute nodes to exchange information more efficiently. RDMA is particularly useful with MPI, or Message Passing Interface, which is widely used in distributed HPC applications. For example, OpenMPI can use RDMA capable network transports through components such as UCX. This allows MPI applications to take advantage of high performance networking technologies such as InfiniBand. RDMA is also important in modern AI infrastructure. Training large AI models often involves multiple GPUs distributed across several servers. These GPUs need to exchange large amounts of data during training. Technologies such as NVIDIA GPUDirect RDMA can allow supported network adapters to transfer data directly between network hardware and GPU memory, reducing unnecessary CPU and system memory involvement. This is one of the reasons high performance networking is so important in modern AI clusters. What Happens When RDMA Has a Problem? Now let&#8217;s look at this from a practical infrastructure support perspective. Imagine you have an HPC cluster using InfiniBand and RDMA. Everything is working perfectly, and users are running MPI jobs across multiple compute nodes. Suddenly, users start reporting that their applications are running slower than usual. Some jobs take longer to complete, while others fail during communication between nodes. What could be happening? There are several possibilities. Network interface problems An RDMA capable network adapter might have errors, link issues or configuration problems. InfiniBand fabric issues Problems with switches, links or fabric connectivity can affect communication between compute nodes. RDMA configuration problems Incorrect RDMA configuration, driver issues or incompatible software components can prevent applications from using the expected communication path. UCX or MPI issues If applications use UCX or OpenMPI, configuration problems or incompatible versions can affect RDMA communication. Memory registration problems RDMA depends on registered memory regions. If an application encounters problems registering or accessing memory, communication operations may fail. From an administrator&#8217;s perspective, this is why understanding the relationship between RDMA, InfiniBand, UCX and MPI is important. A problem that appears to be an application performance issue might actually be related to the underlying network communication. A Few Commands Worth Knowing If you are working with an InfiniBand based HPC environment, these commands can help you understand the network and RDMA setup. Check InfiniBand devices: ibstat Displays information about InfiniBand devices, ports and their states. Check available RDMA devices: rdma dev show Displays RDMA devices available on the server. Check RDMA link information: rdma link show Displays RDMA link information and associated states. Check InfiniBand port counters: perfquery Displays performance and error counters for an InfiniBand port. Check UCX configuration: ucx_info -d Displays available UCX transport devices and capabilities. These commands are useful starting points when investigating RDMA and InfiniBand connectivity. Final Thoughts RDMA is one of those technologies that becomes much easier to understand when you look at the problem it was designed to solve. Traditional networking requires considerable software involvement when servers exchange data. This works well for many applications but in HPC environments, where thousands of processes communicate continuously, that overhead can become significant. RDMA changes the approach. It allows network adapters to move data directly between registered memory regions, reducing CPU involvement, avoiding unnecessary memory copies and lowering communication latency. The CPU still has an important role but it no longer needs to manage every part of the data transfer. And that is what makes RDMA so valuable in modern HPC and AI infrastructure. The next time you hear someone talking about InfiniBand, UCX or RDMA in an HPC environment, remember one simple idea: the goal is not just to transfer data faster, but to make the entire process more efficient by reducing the work required from the CPU.]]></summary></entry><entry><title type="html">Building my own RasQberry Two</title><link href="https://hpc.social/personal-blog/2026/building-my-own-rasqberry-two/" rel="alternate" type="text/html" title="Building my own RasQberry Two" /><published>2026-11-25T14:20:58-07:00</published><updated>2026-11-25T14:20:58-07:00</updated><id>https://hpc.social/personal-blog/2026/building-my-own-rasqberry-two</id><content type="html" xml:base="https://hpc.social/personal-blog/2026/building-my-own-rasqberry-two/"><![CDATA[<p>There&rsquo;s a new resident on my desk, and it has been quietly blinking away for a few months now. It&rsquo;s called <a href="https://rasqberry.org/">RasQberry Two</a>, and with <a href="https://sc26.supercomputing.org/">SC26</a> wrapped up, it&rsquo;s high time I wrote about it. What on earth is a RasQberry Two, you might ask? Those who I mentioned it to assumed I mispronounced Raspberry Pi. And although Raspberry Pi is an integral piece of the project, it goes much beyond that.</p>
-
-<p>In simple terms, the RasQberry Two is a functional model of an <a href="https://www.ibm.com/quantum">IBM Quantum System Two</a>. It brings together a very cool 3D printed model with a Raspberry Pi and the <a href="https://www.ibm.com/quantum/qiskit">Qiskit SDK</a> for, in the words of the site, &ldquo;teaching, meetups and demo booths.&rdquo; What they neglect to mention is that it also happens to make an exceedingly cool item for your desk!</p>
-
-<p>And my interest in quantum computing isn&rsquo;t new. Those who have been following me closely will note that a year ago at #SC25 our team showcased #IBM LSF managing a hybrid quantum-classical workflow, which was the result of a collaboration between IBM Research and the LSF team. Since #SC25 that work has evolved. Read the latest on the LSF integration with the Quantum Resource Management Interface (QRMI) <a href="https://community.ibm.com/community/user/blogs/gbor-samu/2026/11/19/how-ibm-lsf-brings-qpus-into-enterprise-hpc">here</a>.</p>
-
-<p>This writeup is not intended to provide detailed information on the bill of materials nor exhaustive steps on assembly, as that is very well covered on the <a href="https://rasqberry.org/">RasQberry Two site</a>, along with photos. Rather, it&rsquo;s meant to highlight my experience with the build.</p>
-
-<p>Building the RasQberry Two required sourcing parts from several companies, including Amazon for the magnets and 90 degree USB-C elbow for power, AliExpress for the LED panels, the local country RPi shop for the Raspberry Pi 5, power supply and cooling fan, and finally there was the model itself, which needed to be 3D printed.</p>
-
-<ul>
-<li>Raspberry Pi 5 16GB</li>
-<li>Raspberry Pi 27W USB-C Power Supply (White US)</li>
-<li>Raspberry Pi Active Cooler</li>
-<li>Duttek Right Angle USB-C Male to USB-C Female</li>
-<li>4 x WS2812IC 4x12 LED matrix 5V</li>
-<li>Requisite magnets</li>
-<li>Nylon nuts and bolts to fasten the floor pieces</li>
-</ul>
-<p>As I don&rsquo;t own a 3D printer at home, I turned to a local maker space called <a href="https://www.newmakeit.com/">NewMakeIt</a>, based in Newmarket, Ontario. A big shout-out to Ryan Dibisch at NewMakeIt for helping to make the process as smooth as possible. Ryan was even able to source the Prusa PLA Galaxy Black translucent filament that was needed for part of the model, and commented that the 3D models themselves were of exceptional quality.</p>
-
-<p>Fresh from becoming an <a href="https://www.credly.com/badges/61bacbe0-2014-42e3-b1ef-a4b44fff1b50">IBM Associate Quantum Ambassador</a> in June 2026, I embarked on assembling all the components to build my very own RasQberry Two. I started by writing the RasQberry Two software image to an SD card and tested the operation of the Raspberry Pi 5. Next, I began the assembly of the model from the 3D printed parts. Overall, I found the instructions to be very straightforward, from building the base and Quantum System Two model to wiring up the LED panels and installing the RPi 5.</p>
-
-<p>After starting with the collection of parts shown in the following X post…</p>
-
-<blockquote class="twitter-tweet"><p dir="ltr" lang="en">This collection of components is the starting point for a RasQberry Two — for exploring <a href="https://x.com/hashtag/quantumcomputing?src=hash&amp;ref_src=twsrc%5Etfw">#quantumcomputing</a> and <a href="https://x.com/hashtag/Qiskit?src=hash&amp;ref_src=twsrc%5Etfw">#Qiskit</a> with a <a href="https://x.com/hashtag/RaspberryPi?src=hash&amp;ref_src=twsrc%5Etfw">#RaspberryPi</a> and 3D printed parts. Looking forward to assembling it over the next week during the evenings. Learn more here <a href="https://t.co/aHbo1x0HKy">https://t.co/aHbo1x0HKy</a> <a href="https://x.com/hashtag/IBM?src=hash&amp;ref_src=twsrc%5Etfw">#IBM</a> <a href="https://t.co/Fk6dDW3kiF">pic.twitter.com/Fk6dDW3kiF</a></p>
-&mdash; Gábor SAMU (@gabor_samu) <a href="https://x.com/gabor_samu/status/2065067567497007113?ref_src=twsrc%5Etfw">June 11, 2026</a></blockquote>
-
-<p>…I ended up with the following deskside companion!</p>
-
-<figure><img alt="My completed RasQberry Two model" src="https://www.gaborsamu.com/images/rasqberry-two.jpg" /><figcaption>
-      <p>My completed RasQberry Two</p>
-
-    </figcaption>
-</figure>
-
-<p>Late in August 2026, I had the opportunity to see the Quantum System Two in person at IBM TJ Watson Research Center in Yorktown Heights, NY.</p>
-
-<blockquote class="twitter-tweet"><p dir="ltr" lang="en">Had the privilege to visit the <a href="https://x.com/hashtag/IBM?src=hash&amp;ref_src=twsrc%5Etfw">#IBM</a> TJ Watson Research Center last week. Seeing IBM Quantum System Two in person was a highlight. Amazing technology and an exciting glimpse into the future of computing ⚛️🚀 <a href="https://x.com/hashtag/QuantumComputing?src=hash&amp;ref_src=twsrc%5Etfw">#QuantumComputing</a> <a href="https://x.com/hashtag/IBMQuantum?src=hash&amp;ref_src=twsrc%5Etfw">#IBMQuantum</a> <a href="https://x.com/hashtag/IBMResearch?src=hash&amp;ref_src=twsrc%5Etfw">#IBMResearch</a> <a href="https://t.co/TwTr8sIoZP">pic.twitter.com/TwTr8sIoZP</a></p>
-&mdash; Gábor SAMU (@gabor_samu) <a href="https://x.com/gabor_samu/status/2092236188081873348?ref_src=twsrc%5Etfw">August 25, 2026</a></blockquote>
-
-<p>So, you may be wondering what I&rsquo;ve been up to on this RPi 5 powered IBM Quantum System Two model? Well, a hint comes in the following blog from the recent SC26 event regarding the integration of QPUs into enterprise HPC using #IBM LSF and QRMI: <a href="https://community.ibm.com/community/user/blogs/gbor-samu/2026/11/19/how-ibm-lsf-brings-qpus-into-enterprise-hpc">How IBM LSF brings QPUs into enterprise HPC</a>.</p>
-
-<p>And with that, stay tuned for another chapter in the story of my own RasQberry Two!</p>]]></content><author><name>Ramblings of a supercomputing enthusiast.</name></author><category term="gaborsamu" /><summary type="html"><![CDATA[There&rsquo;s a new resident on my desk, and it has been quietly blinking away for a few months now. It&rsquo;s called RasQberry Two, and with SC26 wrapped up, it&rsquo;s high time I wrote about it. What on earth is a RasQberry Two, you might ask? Those who I mentioned it to assumed I mispronounced Raspberry Pi. And although Raspberry Pi is an integral piece of the project, it goes much beyond that.]]></summary></entry></feed>
+<p><strong>Sometimes, to understand where technology is going, we first need to understand what is happening behind the scenes.</strong></p>]]></content><author><name>Muhammad Zubair Bin Akbar</name></author><category term="muhammad-zubair-bin-akbar" /><summary type="html"><![CDATA[Before we begin, I want to make one thing clear. I am not claiming to be an AI expert, nor is this article written from the perspective of someone who has spent years researching artificial intelligence. It is simply based on my observations, the things I have read, and what I have gradually come to understand about how AI is influencing modern computing. My intention is not to get into complicated mathematics, algorithms, or deep technical explanations. Instead, I want to share a broader picture for people who are new to technology, students, and anyone curious about what is happening behind the scenes. AI is everywhere these days. We hear about ChatGPT, large language models, AI assistants, GPUs, and AI data centres almost every day. But have we ever stopped to think about what actually makes all of this possible? What kind of computing infrastructure sits behind these technologies? And why has AI suddenly changed the way we think about computers and data centres? That is what I want to explore in this article. Computing Before the AI Boom For decades, computing has been built around a relatively familiar model. We have computers with processors, memory, storage, and operating systems. We use them to run applications, browse the internet, manage databases, host websites, process business transactions, and perform countless other tasks. Most traditional computing workloads were designed around CPUs (Central Processing Units). A CPU is essentially the general purpose brain of a computer. It handles instructions, makes decisions, manages processes, and coordinates different operations. Think about opening a web browser, running a Linux command, or managing files on your computer. The CPU plays an important role in making these activities happen. Over time, computing became more powerful. Servers started handling thousands of requests, cloud platforms made computing resources available on demand, and data centres grew to support businesses and applications across the world. However, as technology evolved, a new type of workload started demanding much more computing power. That is where AI comes into the picture. What Changed with Artificial Intelligence? Artificial Intelligence itself is not new. Researchers have been working on AI for decades. What has changed significantly in recent years is the scale at which we can develop, train, and use AI models. Modern AI systems can process enormous amounts of information, recognise patterns, understand language, generate images, and assist with complex tasks. Consider a Large Language Model (LLM). Before a model can answer questions, it needs to be trained using enormous datasets. During training, the system performs billions or even trillions of mathematical operations to identify patterns and relationships within the data. This is very different from simply opening an application or running a traditional business workload. AI requires a tremendous amount of computing resources, particularly when training large models. And this brings us to an important question: Are traditional CPUs enough to handle these workloads efficiently? Why GPUs Suddenly Became So Important You have probably heard about NVIDIA GPUs, especially in conversations about AI. Traditionally, GPUs (Graphics Processing Units) were primarily associated with rendering graphics, gaming, and visual applications. However, GPUs have another important capability: they can perform many calculations simultaneously. To understand this, imagine a situation where you need to complete 1,000 mathematical calculations. A CPU is designed to handle a wide variety of tasks, often processing instructions through a relatively small number of powerful cores. A GPU, on the other hand, contains a much larger number of processing cores designed to handle many similar calculations in parallel. AI workloads often involve performing the same mathematical operations across huge amounts of data. This makes GPUs particularly suitable for these tasks. This is one of the major reasons why GPUs have become so important in modern AI infrastructure. Companies are now investing heavily in GPU powered servers and specialised computing platforms to train and run AI models. However, GPUs are only one part of the picture. AI Needs More Than Just GPUs One thing worth understanding is that building an AI system is not simply a matter of installing powerful GPUs inside a server. There is an entire infrastructure behind it. Think about a server containing several high performance GPUs. Those GPUs need CPUs to coordinate work, system memory to support processing, storage systems to provide access to datasets, and high speed networking to communicate with other servers. If multiple servers are working together to train a large AI model, communication between them becomes extremely important. Imagine hundreds or thousands of GPUs distributed across different servers. They need to exchange information, synchronise calculations, and share results throughout the training process. If the networking infrastructure is slow, GPUs might spend valuable time waiting for data instead of performing calculations. The same applies to storage. Large datasets need to be made available to computing systems quickly and efficiently. This is why modern AI infrastructure involves much more than GPUs. It requires a carefully designed combination of: CPUs for general processing and coordination. GPUs and accelerators for parallel computing. RAM and GPU memory for holding data during processing. High performance storage for accessing large datasets. High speed networking for communication between systems. Power and cooling infrastructure to support energy intensive workloads. All these components need to work together. What Exactly Is an AI Data Centre? We often hear the term AI data centre, but what makes it different from a traditional data centre? A traditional data centre might host virtual machines, databases, websites, enterprise applications, and cloud services. An AI data centre is designed with the specific requirements of AI workloads in mind. It may contain large numbers of GPU powered servers, high speed interconnects, specialised storage systems, and advanced cooling solutions. These environments are designed to support demanding workloads such as training large AI models, running inference services, and processing enormous datasets. Power consumption and cooling also become major considerations. High performance GPUs generate considerable heat and consume significant amounts of electricity. When hundreds or thousands of these accelerators operate together, the requirements for power distribution and cooling become even more challenging. This is one reason why modern AI data centres are receiving so much attention. We are no longer talking about simply putting more servers into a room. We are talking about designing entire computing environments around high density, interconnected infrastructure. Where Does High Performance Computing Fit Into All This? This is probably the part I find particularly interesting from an infrastructure perspective. High Performance Computing (HPC) has been solving complex computational problems long before the recent AI boom. HPC environments are commonly used in scientific research, weather forecasting, climate modelling, engineering simulations, molecular research, and many other fields. Instead of relying on a single computer, HPC systems use multiple interconnected computing nodes to solve large problems together. For example, imagine a scientific simulation that would take months to complete on an ordinary computer. An HPC cluster can distribute parts of that workload across multiple compute nodes, allowing the problem to be solved much faster. Technologies such as Linux, Slurm, MPI, InfiniBand, and high performance storage play important roles in these environments. Interestingly, many of these technologies and concepts are also relevant to modern AI infrastructure. Large AI training workloads also require multiple computing systems to work together. They need fast communication, efficient resource management, and carefully designed infrastructure. There are differences between traditional HPC and AI workloads, but there is considerable overlap in the underlying infrastructure. In fact, the boundaries between HPC and AI infrastructure are becoming increasingly blurred. The world of scientific computing and the world of artificial intelligence are finding more common ground than ever before. What Does This Mean for the Future of Computing? I think one of the biggest changes we are witnessing is that computing is becoming increasingly infrastructure driven. For years, much of the technology conversation focused on software applications, websites, cloud services, and programming frameworks. These are still extremely important. But AI is bringing renewed attention to the hardware and infrastructure underneath everything. We are seeing growing interest in GPU computing, high speed networking, advanced storage, specialised processors, and large scale data centre design. Cloud providers are investing in AI infrastructure. Hardware manufacturers are developing specialised accelerators. Organisations are exploring how to build their own AI environments. At the same time, this creates opportunities for people working in different areas of IT. Linux administrators, system engineers, Dev Ops, network engineers, storage specialists, cloud engineers, HPC engineers, and infrastructure architects all have relevant knowledge that can contribute to this evolving environment. You do not necessarily need to become a machine learning researcher to understand or work with AI infrastructure. Understanding how computing systems work together is also an important part of the bigger picture. A Few Thoughts to Take Away Artificial intelligence is changing many things, but perhaps one of the most interesting changes is happening behind the scenes. What looks like a simple interaction with an AI application can involve enormous computing resources, complex networking, specialised hardware, and sophisticated data centre infrastructure. For anyone starting their journey in technology, I think it is worth looking beyond the applications we use every day. Understand what happens underneath them. Learn how processors work, why memory matters, how servers communicate, what storage does, and how computing resources are managed. You do not need to understand everything at once. Start with the basics and gradually connect the dots. The technology industry is much bigger than web development, applications, or programming alone. There is an entire world of computing infrastructure, research, networking, storage, and high performance systems waiting to be explored. And with AI becoming such an important part of modern technology, understanding this world has arguably become more relevant than ever. Sometimes, to understand where technology is going, we first need to understand what is happening behind the scenes.]]></summary></entry></feed>

@@ -4,13 +4,340 @@
  <title>hpc.social - Aggregated Personal Blog</title>
  <link href="https://hpc.social/atom.xml" rel="self"/>
  <link href="https://hpc.social/"/>
- <updated>2026-12-28T03:04:45-07:00</updated>
+ <updated>2026-12-29T02:49:44-07:00</updated>
  <id>https://hpc.social</id>
  <author>
    <name>hpc.social</name>
    <email>info@hpc.social</email>
  </author>
 
+ 
+ <entry>
+   <title>The Never-Endian Story- Reviving my Efika 5200B</title>
+   <link href="https://hpc.social/2026/the-never-endian-story-reviving-my-efika-5200b/"/>
+   <updated>2026-12-28T22:38:10-07:00</updated>
+   <id>https://hpc.social/2026/the-never-endian-story-reviving-my-efika-5200b</id>
+   <content type="html">&lt;p&gt;What&amp;rsquo;s an Efika? One possible answer is that it&amp;rsquo;s an Esperanto word meaning &amp;ldquo;effective&amp;rdquo;. But in this case, it&amp;rsquo;s referring to a small, PowerPC based board from the mid-2000s with a 396 MHz processor and 128 MB of memory from Genesi, known as the &lt;a href=&quot;https://genesi.company/products/efika/5200b&quot;&gt;EfikaPPC or Efika 5200B&lt;/a&gt;.&lt;/p&gt;
+
+&lt;p&gt;Around the holiday season, I invariably found a bit of downtime and decided to power on my old Efika system, which had been sitting on a shelf collecting dust for almost a decade. I had long given up on ever running a modern Linux on it. Of course, I&amp;rsquo;d be remiss to not mention &lt;a href=&quot;https://www.morphos-team.net/&quot;&gt;MorphOS&lt;/a&gt;, which it runs well. But that is a topic for another blog. The good folks at Genesi back in the day did provide a Linux image for the Efika, but that is based on a now old version of the Linux kernel.&lt;/p&gt;
+
+&lt;p&gt;I&amp;rsquo;m happy to say that my Efika is now running kernel 6.18 with a graphical desktop, sound and a graphics card. I&amp;rsquo;ve even managed to get Doom running at a reasonable framerate. Crysis though remains out of reach :)&lt;/p&gt;
+
+&lt;p&gt;I do want to say up front here that this work was done with some help from AI. Claude helped to put together a lot of the code including the Yocto recipes, the patches and the scripts. It was an iterative process with runs on the real board, some trial and error and working through the steps with Claude. It wasn&amp;rsquo;t magic by any means, and in some cases I ended up with kernels that would hang or panic. But this got me much further than my attempts in vain from a decade ago. And it was a real learning experience overall.&lt;/p&gt;
+
+&lt;p&gt;And to add an interesting twist, the whole system for Efika was built using &lt;a href=&quot;https://www.yoctoproject.org/&quot;&gt;Yocto&lt;/a&gt;, which in simple terms makes a complete Linux from source, with only those specific bits that I need. This helped to squeeze things down for the modest memory that the Efika has. Of course, I didn&amp;rsquo;t build it on the Efika - as that would have taken forever. So I called up my dual-socket IBM POWER9 system. It was cool to use a POWER9 system to build Linux for one of its small, distant relatives :)&lt;/p&gt;
+
+&lt;h2 id=&quot;specifications&quot;&gt;Specifications&lt;/h2&gt;
+&lt;p&gt;Check out these specifications! At the heart of the Efika is the Freescale (now NXP) &lt;a href=&quot;https://www.nxp.com/products/MPC5200B&quot;&gt;MPC5200B&lt;/a&gt;, a 32-bit PowerPC chip based on the 603e core, made for embedded and industrial use. It packs the processor, network, USB, sound and memory &amp;amp; storage controllers into a system on a chip (SoC). And this all fits into the surface area of a small paperback book.&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Component&lt;/th&gt;
+          &lt;th&gt;Details&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;strong&gt;Board&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;bplan/Genesi Efika 5200B&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;strong&gt;Processor&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;Freescale MPC5200B, a PowerPC G2_LE core (603e family) at 396 MHz&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;strong&gt;Byte order&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;Big-endian, 32-bit&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;strong&gt;Memory&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;128 MB&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;strong&gt;Graphics&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;ATI Radeon 7000, 64 MB&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;strong&gt;Network&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;100 Mbit/s Ethernet&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;strong&gt;USB&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;1.1&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;strong&gt;Storage&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;80 GB Fujitsu laptop drive (MorphOS) and a USB stick (Linux)&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;strong&gt;Firmware&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;SmartFirmware 1.3, a version of Open Firmware&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;strong&gt;Linux&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;Kernel 6.18.59, built with Yocto&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;strong&gt;Desktop&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;a href=&quot;https://i3wm.org/&quot;&gt;i3&lt;/a&gt;&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h2 id=&quot;small-board-big-endian&quot;&gt;Small board, big endian&lt;/h2&gt;
+&lt;p&gt;A few words about endianness. Most common computing platforms today based on x86 and Arm are little-endian. The small Efika runs in big-endian mode. And as it turns out, this posed a snag during this effort. The package manager rejected perfectly good packages because it got the checksums wrong on Efika, in big-endian mode.&lt;/p&gt;
+
+&lt;h2 id=&quot;speeds-and-feeds&quot;&gt;Speeds and feeds&lt;/h2&gt;
+&lt;p&gt;For those who are looking for a bit more detail, you can find the output of &lt;em&gt;cat /proc/cpu&lt;/em&gt;, &lt;em&gt;lscpu&lt;/em&gt; and &lt;em&gt;free -m&lt;/em&gt;:&lt;/p&gt;
+
+&lt;pre tabindex=&quot;0&quot;&gt;&lt;code&gt;root@efika5k2:/# cat /proc/cpuinfo
+processor	: 0
+cpu		: G2_LE
+clock		: 396.000000MHz
+revision	: 1.4 (pvr 8082 2014)
+bogomips	: 66.00
+
+timebase	: 33000000
+platform	: Efika
+model		: EFIKA5K2
+machine		: Efika 5200B PowerPC System
+revision	: 2B3
+vendor		: bplan
+Memory		: 128 MB
+root@efika5k2:/# lscpu
+Architecture:          ppc
+  CPU op-mode(s):      32-bit
+  Byte Order:          Big Endian
+CPU(s):                1
+  On-line CPU(s) list: 0
+Model name:            G2_LE
+  Model:               1.4 (pvr 8082 2014)
+  Thread(s) per core:  0
+  Core(s) per socket:  0
+  Socket(s):           0
+  BogoMIPS:            66.00
+Model name:            -
+  Model:               2B3
+  Thread(s) per core:  1
+  Core(s) per socket:  1
+  Socket(s):           1
+Caches (sum of all):   
+  L1d:                 16 KiB (1 instance)
+  L1i:                 16 KiB (1 instance)
+root@efika5k2:/# free -m
+               total        used        free      shared  buff/cache   available
+Mem:             114          50          21           1          48          63
+Swap:             57          14          42
+&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Of course, I wasn&amp;rsquo;t going to let it off easy. In the interest of stability testing, here are a few speeds and feeds from some testing I&amp;rsquo;ve performed.&lt;/p&gt;
+
+&lt;table&gt;
+  &lt;thead&gt;
+      &lt;tr&gt;
+          &lt;th&gt;Test&lt;/th&gt;
+          &lt;th&gt;Tool&lt;/th&gt;
+          &lt;th&gt;Result&lt;/th&gt;
+          &lt;th&gt;What it means&lt;/th&gt;
+      &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;strong&gt;Processor&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;a href=&quot;https://github.com/eembc/coremark&quot;&gt;coremark&lt;/a&gt;&lt;/td&gt;
+          &lt;td&gt;524&lt;/td&gt;
+          &lt;td&gt;1.32 per MHz, on one core at 396 MHz&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;strong&gt;Network, one way&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;a href=&quot;https://github.com/esnet/iperf&quot;&gt;iperf3&lt;/a&gt;&lt;/td&gt;
+          &lt;td&gt;88 Mbit/s&lt;/td&gt;
+          &lt;td&gt;About 94% of what its 100 Mbit port can carry&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;strong&gt;Network, both ways, 3¼ hours&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;iperf3 (bidir mode)&lt;/td&gt;
+          &lt;td&gt;127 GB moved&lt;/td&gt;
+          &lt;td&gt;About 92 Mbit/s in total, with no slowdown&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;strong&gt;Stress test&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;a href=&quot;https://github.com/ColinIanKing/stress-ng&quot;&gt;stress-ng&lt;/a&gt;&lt;/td&gt;
+          &lt;td&gt;Almost 4 hours, 0 errors&lt;/td&gt;
+          &lt;td&gt;Old, but solid&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;strong&gt;ChaCha20-Poly1305&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;&lt;a href=&quot;https://github.com/openssl/openssl&quot;&gt;openssl speed&lt;/a&gt;&lt;/td&gt;
+          &lt;td&gt;130 Mbit/s&lt;/td&gt;
+          &lt;td&gt;Modern encryption, faster than its network port&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;strong&gt;AES-128-GCM&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;openssl speed&lt;/td&gt;
+          &lt;td&gt;31 Mbit/s&lt;/td&gt;
+          &lt;td&gt;Four times slower, with no AES hardware to help&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;strong&gt;Doom, 640×480&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;doom -timedemo&lt;/td&gt;
+          &lt;td&gt;70 fps&lt;/td&gt;
+          &lt;td&gt;Twice the original&amp;rsquo;s 35 fps limit&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;strong&gt;Doom, 1920×1200&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;doom -keepres -timedemo&lt;/td&gt;
+          &lt;td&gt;35 fps&lt;/td&gt;
+          &lt;td&gt;The graphics card is the limit here&lt;/td&gt;
+      &lt;/tr&gt;
+      &lt;tr&gt;
+          &lt;td&gt;&lt;strong&gt;Crysis&lt;/strong&gt;&lt;/td&gt;
+          &lt;td&gt;Say what?&lt;/td&gt;
+          &lt;td&gt;LOL&lt;/td&gt;
+          &lt;td&gt;LOL x2&lt;/td&gt;
+      &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;&lt;em&gt;CoreMark 1.0 : 523.809524 / GCC15.3.0 -O2 -lrt / Heap&lt;/em&gt;&lt;/p&gt;
+
+&lt;figure&gt;&lt;img alt=&quot;Efika and Dillo&quot; src=&quot;https://www.gaborsamu.com/images/efika_image1.png&quot; /&gt;&lt;figcaption&gt;
+      &lt;p&gt;Efika running Dillo and a nifty ATI RV100 top utility&lt;/p&gt;
+
+    &lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;figure&gt;&lt;img alt=&quot;Efika and Doom&quot; src=&quot;https://www.gaborsamu.com/images/efika_image6.png&quot; /&gt;&lt;figcaption&gt;
+      &lt;p&gt;Efika running Doom&lt;/p&gt;
+
+    &lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;h2 id=&quot;conclusion&quot;&gt;Conclusion&lt;/h2&gt;
+&lt;p&gt;So, a long neglected board is now happily running a recent Linux kernel and has found a new life. And at the same time this taught me more than any new device could have. Not bad for something that was gathering dust! Up next is installing the latest MorphOS — once I sort out my license key, and also moving to a CF to IDE adapter to have a completely silent running system.&lt;/p&gt;
+
+&lt;p&gt;What&amp;rsquo;s sitting on your shelf?&lt;/p&gt;
+</content>
+ </entry>
+ 
+ <entry>
+   <title>Understanding Linux CPU Scheduling and Process Affinity in HPC Environments</title>
+   <link href="https://hpc.social/2026/understanding-linux-cpu-scheduling-and-process-affinity-in-hpc-environments/"/>
+   <updated>2026-12-27T11:54:54-07:00</updated>
+   <id>https://hpc.social/2026/understanding-linux-cpu-scheduling-and-process-affinity-in-hpc-environments</id>
+   <content type="html">&lt;div class=&quot;captioned-image-container&quot;&gt;&lt;figure&gt;&lt;a class=&quot;image-link image2 is-viewable-img&quot; href=&quot;https://substackcdn.com/image/fetch/$s_!P0T8!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb6ccd2a0-a29f-423a-b8fc-d4938e0ae4f7_7008x4672.jpeg&quot; target=&quot;_blank&quot;&gt;&lt;div class=&quot;image2-inset&quot;&gt;&lt;source type=&quot;image/webp&quot; /&gt;&lt;img alt=&quot;&quot; class=&quot;sizing-normal&quot; height=&quot;971&quot; src=&quot;https://substackcdn.com/image/fetch/$s_!P0T8!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb6ccd2a0-a29f-423a-b8fc-d4938e0ae4f7_7008x4672.jpeg&quot; width=&quot;1456&quot; /&gt;&lt;div class=&quot;image-link-expand&quot;&gt;&lt;div class=&quot;pencraft pc-display-flex pc-gap-8 pc-reset&quot;&gt;&lt;button class=&quot;pencraft pc-reset pencraft icon-container restack-image buttonBase-nxj3kw&quot; tabindex=&quot;0&quot; type=&quot;button&quot;&gt;&lt;svg class=&quot;icon-noB79L&quot; fill=&quot;none&quot; height=&quot;20&quot; stroke=&quot;var(--color-fg-primary)&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 20 20&quot; width=&quot;20&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;g&gt;&lt;path d=&quot;M2.53001 7.81595C3.49179 4.73911 6.43281 2.5 9.91173 2.5C13.1684 2.5 15.9537 4.46214 17.0852 7.23684L17.6179 8.67647M17.6179 8.67647L18.5002 4.26471M17.6179 8.67647L13.6473 6.91176M17.4995 12.1841C16.5378 15.2609 13.5967 17.5 10.1178 17.5C6.86118 17.5 4.07589 15.5379 2.94432 12.7632L2.41165 11.3235M2.41165 11.3235L1.5293 15.7353M2.41165 11.3235L6.38224 13.0882&quot;&gt;&lt;/path&gt;&lt;/g&gt;&lt;/svg&gt;&lt;/button&gt;&lt;button class=&quot;pencraft pc-reset pencraft icon-container view-image buttonBase-nxj3kw&quot; tabindex=&quot;0&quot; type=&quot;button&quot;&gt;&lt;svg class=&quot;lucide lucide-maximize2 lucide-maximize-2 icon-noB79L&quot; fill=&quot;none&quot; height=&quot;20&quot; stroke=&quot;currentColor&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; viewBox=&quot;0 0 24 24&quot; width=&quot;20&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;polyline points=&quot;15 3 21 3 21 9&quot;&gt;&lt;/polyline&gt;&lt;polyline points=&quot;9 21 3 21 3 15&quot;&gt;&lt;/polyline&gt;&lt;line x1=&quot;21&quot; x2=&quot;14&quot; y1=&quot;3&quot; y2=&quot;10&quot;&gt;&lt;/line&gt;&lt;line x1=&quot;3&quot; x2=&quot;10&quot; y1=&quot;21&quot; y2=&quot;14&quot;&gt;&lt;/line&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/a&gt;&lt;/figure&gt;&lt;/div&gt;
+&lt;p&gt;Modern High Performance Computing environments are built around powerful processors with dozens or even hundreds of CPU cores. These systems are designed to execute demanding scientific simulations, engineering applications, AI workloads and large scale parallel computations.&lt;/p&gt;
+&lt;p&gt;However, having access to a large number of CPU cores does not automatically mean that an application will use them efficiently.&lt;/p&gt;
+&lt;p&gt;Imagine a compute node with two processor sockets and 128 CPU cores. Several users submit computational jobs, each requesting a certain number of cores. The Linux operating system must decide which processes run on which CPU cores, when they run and how available processing resources are shared.&lt;/p&gt;
+&lt;p&gt;These decisions are part of Linux CPU scheduling.&lt;/p&gt;
+&lt;p&gt;In HPC environments, another important concept comes into play: process affinity. It determines which CPU cores a process or thread is allowed to use.&lt;/p&gt;
+&lt;p&gt;Understanding these two concepts helps explain why some HPC applications perform better than others, even when they run on similar hardware.&lt;/p&gt;
+&lt;h2&gt;What Is CPU Scheduling?&lt;/h2&gt;
+&lt;p&gt;CPU scheduling is the mechanism Linux uses to decide which process or thread gets access to a CPU core and when.&lt;/p&gt;
+&lt;p&gt;A Linux system can run hundreds or thousands of processes, but the number of available CPU cores is limited. The operating system therefore needs a way to manage access to those resources.&lt;/p&gt;
+&lt;p&gt;Think of a busy research laboratory with several scientists sharing a limited number of workstations. Each scientist needs access to a workstation to complete their work. Someone must coordinate who gets access and for how long.&lt;/p&gt;
+&lt;p&gt;Linux CPU scheduling performs a similar job.&lt;/p&gt;
+&lt;p&gt;When a process is ready to execute, it becomes eligible for CPU time. The Linux scheduler selects runnable tasks and assigns them to available CPU cores.&lt;/p&gt;
+&lt;p&gt;If multiple tasks are competing for the same resources, the scheduler manages their execution according to scheduling policies, priorities and system conditions.&lt;/p&gt;
+&lt;p&gt;The objective is to keep the system responsive while making effective use of available processing resources.&lt;/p&gt;
+&lt;h2&gt;How Does the Linux Scheduler Work?&lt;/h2&gt;
+&lt;p&gt;Linux uses a scheduling subsystem to manage runnable tasks across available CPU cores.&lt;/p&gt;
+&lt;p&gt;One important component is the Completely Fair Scheduler, traditionally known as CFS.&lt;/p&gt;
+&lt;p&gt;CFS has historically managed normal scheduling tasks by distributing CPU time fairly among competing processes. Modern Linux kernels have also introduced the EEVDF scheduling algorithm, which has progressively replaced CFS as the mechanism for selecting eligible tasks in the fair scheduling class.&lt;/p&gt;
+&lt;p&gt;The important conceptual point is that Linux tries to manage CPU access fairly while considering factors such as task priority and scheduling eligibility.&lt;/p&gt;
+&lt;p&gt;For example, imagine three computational processes competing for CPU resources on a system.&lt;/p&gt;
+&lt;p&gt;Linux must decide which process should execute, how much CPU time it receives and when another process should get an opportunity.&lt;/p&gt;
+&lt;p&gt;This scheduling happens continuously and is largely invisible to the application.&lt;/p&gt;
+&lt;p&gt;In an HPC environment, however, these decisions can influence application performance, particularly when workloads involve many threads or frequent communication between processes.&lt;/p&gt;
+&lt;h2&gt;Understanding CPU Affinity&lt;/h2&gt;
+&lt;p&gt;CPU affinity is the ability to restrict a process or thread to a specific set of CPU cores.&lt;/p&gt;
+&lt;p&gt;Without an explicit affinity restriction, Linux can generally schedule a process across different eligible CPU cores.&lt;/p&gt;
+&lt;p&gt;For many everyday applications, this is perfectly acceptable.&lt;/p&gt;
+&lt;p&gt;However, HPC workloads can be more sensitive to where their processes and threads execute.&lt;/p&gt;
+&lt;p&gt;Consider a scientific simulation running across 16 CPU cores. If its threads frequently move between cores, this can introduce unnecessary overhead and affect cache efficiency.&lt;/p&gt;
+&lt;p&gt;CPU affinity helps control this behaviour by keeping processes or threads within a defined set of CPU cores.&lt;/p&gt;
+&lt;p&gt;This is particularly useful for parallel applications where predictable CPU placement can improve performance.&lt;/p&gt;
+&lt;h2&gt;Why Does CPU Placement Matter in HPC?&lt;/h2&gt;
+&lt;p&gt;To understand why affinity matters, we need to look at how modern processors work.&lt;/p&gt;
+&lt;p&gt;A CPU core does not operate independently of the rest of the processor. It uses several levels of cache memory, including L1, L2 and L3, to access frequently needed data more quickly than retrieving it from system memory.&lt;/p&gt;
+&lt;p&gt;When a thread executes on a particular core, some of its frequently accessed data may already be available in that core&amp;#8217;s cache.&lt;/p&gt;
+&lt;p&gt;If the thread moves to another core, some of that cached information may no longer be available locally. The processor might need to retrieve the data again from another cache or from system memory.&lt;/p&gt;
+&lt;p&gt;This can introduce additional latency.&lt;/p&gt;
+&lt;p&gt;For a normal desktop application, the difference might not be particularly noticeable.&lt;/p&gt;
+&lt;p&gt;For a large scientific simulation executing millions of calculations, small performance differences can accumulate.&lt;/p&gt;
+&lt;p&gt;CPU affinity can help reduce unnecessary movement between cores and improve cache locality.&lt;/p&gt;
+&lt;p&gt;There is also an important relationship between CPU affinity and NUMA architecture.&lt;/p&gt;
+&lt;p&gt;In a multi socket server, each processor socket typically has its own local memory resources. Accessing local memory is generally faster than accessing memory attached to another socket.&lt;/p&gt;
+&lt;p&gt;If a process runs on one socket but frequently accesses memory associated with another socket, it may experience additional memory latency.&lt;/p&gt;
+&lt;p&gt;This is why CPU placement and memory placement should be considered together.&lt;/p&gt;
+&lt;p&gt;CPU affinity alone does not guarantee optimal NUMA placement, but it can be an important part of a broader resource management strategy.&lt;/p&gt;
+&lt;h2&gt;Exploring CPU Affinity with Linux Commands&lt;/h2&gt;
+&lt;p&gt;Linux provides several utilities for understanding and controlling CPU affinity.&lt;/p&gt;
+&lt;p&gt;One of the simplest is &lt;code&gt;taskset&lt;/code&gt;.&lt;/p&gt;
+&lt;p&gt;To check the CPU affinity of a running process, use:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;taskset -cp 1234&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Here, &lt;code&gt;1234&lt;/code&gt; represents the process ID.&lt;/p&gt;
+&lt;p&gt;The command displays the CPU cores on which the process is allowed to execute.&lt;/p&gt;
+&lt;p&gt;You can also start a process with a specific CPU affinity.&lt;/p&gt;
+&lt;p&gt;For example:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;taskset -c 0-3 ./application&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This launches the application with access restricted to CPU cores 0 through 3.&lt;/p&gt;
+&lt;p&gt;Another useful command is:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;lscpu&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;It provides information about the processor architecture, including CPU counts, sockets, cores, threads and NUMA nodes.&lt;/p&gt;
+&lt;p&gt;To inspect the CPU topology in more detail:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;lscpu -e&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This helps administrators understand how logical CPUs relate to physical cores and NUMA nodes.&lt;/p&gt;
+&lt;p&gt;These commands are useful when investigating unexpected performance differences or checking whether an application is running on its intended CPU resources.&lt;/p&gt;
+&lt;h2&gt;Where Does Slurm Fit Into CPU Scheduling?&lt;/h2&gt;
+&lt;p&gt;In an HPC cluster, Linux does not manage application placement in isolation.&lt;/p&gt;
+&lt;p&gt;A workload manager such as Slurm also plays an important role.&lt;/p&gt;
+&lt;p&gt;Slurm allocates computing resources to submitted jobs according to cluster configuration, available resources and scheduling policies.&lt;/p&gt;
+&lt;p&gt;For example, a user might submit a job requesting 16 CPU cores:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;#SBATCH --job-name=simulation
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=16&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This requests one task with 16 CPUs on a single compute node.&lt;/p&gt;
+&lt;p&gt;However, requesting 16 CPUs does not automatically explain exactly where the application&amp;#8217;s threads will execute.&lt;/p&gt;
+&lt;p&gt;That is where CPU binding becomes important.&lt;/p&gt;
+&lt;p&gt;Slurm provides CPU binding options that help control how tasks are assigned to CPU resources.&lt;/p&gt;
+&lt;p&gt;For example:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;srun --cpu-bind=cores ./application&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This requests CPU binding at the core level when launching the application through Slurm.&lt;/p&gt;
+&lt;p&gt;The actual placement depends on Slurm configuration, available resources and the job&amp;#8217;s allocation.&lt;/p&gt;
+&lt;p&gt;It is important to understand the distinction here.&lt;/p&gt;
+&lt;p&gt;Slurm decides which resources a job receives, while the Linux kernel scheduler manages the execution of processes and threads within the resources available to them.&lt;/p&gt;
+&lt;p&gt;These two mechanisms work together to provide controlled resource allocation in an HPC cluster.&lt;/p&gt;
+&lt;h2&gt;What Happens When CPU Affinity Is Poorly Configured?&lt;/h2&gt;
+&lt;p&gt;CPU affinity is useful, but incorrect configuration can create problems.&lt;/p&gt;
+&lt;p&gt;Imagine a parallel application requesting 32 CPU cores but being restricted to only 8 cores through an incorrectly configured affinity mask.&lt;/p&gt;
+&lt;p&gt;The application may still start successfully, but its threads will compete for a smaller number of CPU resources than expected.&lt;/p&gt;
+&lt;p&gt;This can increase execution time and reduce overall performance.&lt;/p&gt;
+&lt;p&gt;Another example is restricting an application to CPU cores located on one NUMA node while its memory allocation is spread across multiple nodes.&lt;/p&gt;
+&lt;p&gt;This can introduce unnecessary remote memory access.&lt;/p&gt;
+&lt;p&gt;There is also the risk of overbinding, where multiple demanding threads are unnecessarily restricted to the same CPU cores.&lt;/p&gt;
+&lt;p&gt;The result can be reduced parallel efficiency rather than improved performance.&lt;/p&gt;
+&lt;p&gt;This is why CPU affinity should be configured with an understanding of the processor topology, application behaviour and workload requirements.&lt;/p&gt;
+&lt;h2&gt;A Practical Way to Think About It&lt;/h2&gt;
+&lt;p&gt;Consider two HPC compute nodes with identical processors and memory capacity.&lt;/p&gt;
+&lt;p&gt;Both run the same scientific simulation using 32 CPU threads.&lt;/p&gt;
+&lt;p&gt;On the first node, threads are placed sensibly across available CPU cores, with consideration for processor topology and memory locality.&lt;/p&gt;
+&lt;p&gt;On the second node, threads are allowed to move unpredictably across eligible cores, and memory placement is not considered.&lt;/p&gt;
+&lt;p&gt;Both systems have the same hardware and are running the same application.&lt;/p&gt;
+&lt;p&gt;Yet their execution times may differ.&lt;/p&gt;
+&lt;p&gt;This illustrates an important principle in HPC: hardware specifications alone do not determine application performance. How computing resources are allocated and used also matters.&lt;/p&gt;
+&lt;p&gt;Of course, CPU affinity is only one part of the picture. Application design, memory bandwidth, NUMA behaviour, storage performance and interconnect communication can all influence the final result.&lt;/p&gt;
+&lt;h2&gt;Final Thoughts&lt;/h2&gt;
+&lt;p&gt;Linux CPU scheduling and process affinity are fundamental concepts for anyone working with HPC systems.&lt;/p&gt;
+&lt;p&gt;CPU scheduling determines how available processing resources are shared between runnable tasks, while CPU affinity helps control where individual processes and threads are allowed to execute.&lt;/p&gt;
+&lt;p&gt;In HPC environments, these concepts become particularly important because large parallel applications can be sensitive to processor topology, cache locality and memory access patterns.&lt;/p&gt;
+&lt;p&gt;Understanding how Linux schedules processes, how CPU affinity works and how Slurm manages CPU allocation provides a stronger foundation for investigating performance issues and operating efficient computing clusters.&lt;/p&gt;
+&lt;p&gt;The next time an HPC application runs slower than expected, it is worth looking beyond the number of allocated CPU cores.&lt;/p&gt;
+&lt;p&gt;Sometimes, the more important question is not how many cores the application received, but where its processes and threads are actually running.&lt;/p&gt;
+</content>
+ </entry>
  
  <entry>
    <title>Advanced Linux Kernel Tuning Techniques for High Performance Computing Workloads</title>
