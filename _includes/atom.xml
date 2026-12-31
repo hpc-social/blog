@@ -4,13 +4,177 @@
  <title>hpc.social - Aggregated Personal Blog</title>
  <link href="https://hpc.social/atom.xml" rel="self"/>
  <link href="https://hpc.social/"/>
- <updated>2026-12-30T02:41:08-07:00</updated>
+ <updated>2026-12-31T02:42:14-07:00</updated>
  <id>https://hpc.social</id>
  <author>
    <name>hpc.social</name>
    <email>info@hpc.social</email>
  </author>
 
+ 
+ <entry>
+   <title>HugePages and Transparent HugePages- Optimizing Memory Management for HPC Workloads</title>
+   <link href="https://hpc.social/2026/hugepages-and-transparent-hugepages-optimizing-memory-management-for-hpc-workloads/"/>
+   <updated>2026-12-30T21:32:20-07:00</updated>
+   <id>https://hpc.social/2026/hugepages-and-transparent-hugepages-optimizing-memory-management-for-hpc-workloads</id>
+   <content type="html">&lt;div class=&quot;captioned-image-container&quot;&gt;&lt;figure&gt;&lt;a class=&quot;image-link image2 is-viewable-img&quot; href=&quot;https://substackcdn.com/image/fetch/$s_!YIRj!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5e584c6f-4da0-4cde-a97f-bfedc3d04d36_4096x3072.jpeg&quot; target=&quot;_blank&quot;&gt;&lt;div class=&quot;image2-inset&quot;&gt;&lt;source type=&quot;image/webp&quot; /&gt;&lt;img alt=&quot;&quot; class=&quot;sizing-normal&quot; height=&quot;1092&quot; src=&quot;https://substackcdn.com/image/fetch/$s_!YIRj!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5e584c6f-4da0-4cde-a97f-bfedc3d04d36_4096x3072.jpeg&quot; width=&quot;1456&quot; /&gt;&lt;div class=&quot;image-link-expand&quot;&gt;&lt;div class=&quot;pencraft pc-display-flex pc-gap-8 pc-reset&quot;&gt;&lt;button class=&quot;pencraft pc-reset pencraft icon-container restack-image buttonBase-nxj3kw&quot; tabindex=&quot;0&quot; type=&quot;button&quot;&gt;&lt;svg class=&quot;icon-noB79L&quot; fill=&quot;none&quot; height=&quot;20&quot; stroke=&quot;var(--color-fg-primary)&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;1.5&quot; viewBox=&quot;0 0 20 20&quot; width=&quot;20&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;g&gt;&lt;path d=&quot;M2.53001 7.81595C3.49179 4.73911 6.43281 2.5 9.91173 2.5C13.1684 2.5 15.9537 4.46214 17.0852 7.23684L17.6179 8.67647M17.6179 8.67647L18.5002 4.26471M17.6179 8.67647L13.6473 6.91176M17.4995 12.1841C16.5378 15.2609 13.5967 17.5 10.1178 17.5C6.86118 17.5 4.07589 15.5379 2.94432 12.7632L2.41165 11.3235M2.41165 11.3235L1.5293 15.7353M2.41165 11.3235L6.38224 13.0882&quot;&gt;&lt;/path&gt;&lt;/g&gt;&lt;/svg&gt;&lt;/button&gt;&lt;button class=&quot;pencraft pc-reset pencraft icon-container view-image buttonBase-nxj3kw&quot; tabindex=&quot;0&quot; type=&quot;button&quot;&gt;&lt;svg class=&quot;lucide lucide-maximize2 lucide-maximize-2 icon-noB79L&quot; fill=&quot;none&quot; height=&quot;20&quot; stroke=&quot;currentColor&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; stroke-width=&quot;2&quot; viewBox=&quot;0 0 24 24&quot; width=&quot;20&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;&lt;polyline points=&quot;15 3 21 3 21 9&quot;&gt;&lt;/polyline&gt;&lt;polyline points=&quot;9 21 3 21 3 15&quot;&gt;&lt;/polyline&gt;&lt;line x1=&quot;21&quot; x2=&quot;14&quot; y1=&quot;3&quot; y2=&quot;10&quot;&gt;&lt;/line&gt;&lt;line x1=&quot;3&quot; x2=&quot;10&quot; y1=&quot;21&quot; y2=&quot;14&quot;&gt;&lt;/line&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;/a&gt;&lt;/figure&gt;&lt;/div&gt;
+&lt;p&gt;A compute node can have hundreds of CPU cores and several terabytes of RAM, yet applications may still spend a surprising amount of time waiting for memory operations.&lt;/p&gt;
+&lt;p&gt;Sometimes, the problem is not the amount of available memory. It is how efficiently the processor can translate virtual memory addresses into physical memory addresses.&lt;/p&gt;
+&lt;p&gt;Every time an application accesses memory, the CPU needs to translate its virtual address into a physical address. This process relies on page tables and a hardware component called the Translation Lookaside Buffer (TLB).&lt;/p&gt;
+&lt;p&gt;When applications work with large datasets, scientific simulations and memory intensive workloads, these translations can become an important performance consideration.&lt;/p&gt;
+&lt;p&gt;This is where Linux HugePages come into the picture.&lt;/p&gt;
+&lt;h2&gt;Understanding How Linux Manages Memory Pages&lt;/h2&gt;
+&lt;p&gt;Linux divides physical memory into smaller units called pages. These pages are the basic building blocks used by the operating system to manage memory.&lt;/p&gt;
+&lt;p&gt;On most x86_64 Linux systems, the standard memory page size is 4 KB.&lt;/p&gt;
+&lt;p&gt;For example, consider an application using 1 GB of memory. With 4 KB pages, Linux needs approximately 262,144 individual pages to represent that memory.&lt;/p&gt;
+&lt;p&gt;Managing large numbers of pages introduces additional overhead. The CPU needs to maintain and access page table entries, while the TLB has a limited capacity for storing recently used address translations.&lt;/p&gt;
+&lt;p&gt;When an application frequently accesses a large memory region, TLB misses can increase. A TLB miss requires the processor to perform additional address translation work.&lt;/p&gt;
+&lt;p&gt;This does not automatically mean an application will become slow, but for certain memory intensive workloads, translation overhead can affect performance.&lt;/p&gt;
+&lt;p&gt;HugePages address this by allowing Linux to manage memory using larger page sizes.&lt;/p&gt;
+&lt;h2&gt;What Are HugePages?&lt;/h2&gt;
+&lt;p&gt;HugePages allow Linux to use memory pages that are significantly larger than the standard 4 KB pages.&lt;/p&gt;
+&lt;p&gt;On x86_64 systems, commonly supported sizes include:&lt;/p&gt;
+&lt;p&gt;&amp;#8226; 4 KB: Standard memory pages.&lt;/p&gt;
+&lt;p&gt;&amp;#8226; 2 MB: Large memory pages.&lt;/p&gt;
+&lt;p&gt;&amp;#8226; 1 GB: Gigantic pages, where supported by the processor and kernel configuration.&lt;/p&gt;
+&lt;p&gt;Consider the earlier example of an application using 1 GB of memory.&lt;/p&gt;
+&lt;p&gt;With standard 4 KB pages, approximately 262,144 pages are required.&lt;/p&gt;
+&lt;p&gt;With 2 MB HugePages, only 512 pages are required.&lt;/p&gt;
+&lt;p&gt;With 1 GB HugePages, a single page can represent the entire memory region.&lt;/p&gt;
+&lt;p&gt;Reducing the number of pages can reduce page table overhead and improve TLB coverage. This can be particularly useful when applications repeatedly access large memory regions.&lt;/p&gt;
+&lt;p&gt;However, HugePages are not a universal performance solution. Their benefits depend on application memory access patterns, hardware architecture and workload behaviour.&lt;/p&gt;
+&lt;h2&gt;Understanding the Difference Between HugePages and Transparent HugePages&lt;/h2&gt;
+&lt;p&gt;Linux provides two main approaches to working with large memory pages.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;1. Static HugePages&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Static HugePages are explicitly reserved by the administrator or allocated by an application through supported memory interfaces.&lt;/p&gt;
+&lt;p&gt;The administrator can configure the number of pages available to applications.&lt;/p&gt;
+&lt;p&gt;For example, a system can reserve 2 MB HugePages for applications that require predictable large page allocations.&lt;/p&gt;
+&lt;p&gt;One important consideration is that reserved HugePages are taken from the system&amp;#8217;s normal memory pool. If applications do not use them, that memory may remain unavailable for ordinary memory allocations.&lt;/p&gt;
+&lt;p&gt;Static HugePages are useful when workloads have known memory requirements and predictable allocation patterns.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;2. Transparent HugePages (THP)&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Transparent HugePages take a more automatic approach.&lt;/p&gt;
+&lt;p&gt;Instead of requiring administrators to reserve a fixed number of large pages, the Linux kernel attempts to use larger pages for suitable memory regions.&lt;/p&gt;
+&lt;p&gt;The kernel can promote suitable memory regions into larger pages and, where necessary, split them back into smaller pages.&lt;/p&gt;
+&lt;p&gt;This makes THP easier to introduce because applications generally do not need to be modified to benefit from it.&lt;/p&gt;
+&lt;p&gt;However, automatic allocation and memory compaction can introduce additional latency.&lt;/p&gt;
+&lt;p&gt;For latency sensitive HPC applications, these behaviours need to be evaluated carefully.&lt;/p&gt;
+&lt;p&gt;The important distinction is that static HugePages provide explicit reservations, whereas THP allows the kernel to manage large page usage dynamically.&lt;/p&gt;
+&lt;h2&gt;Why HugePages Matter in HPC Environments&lt;/h2&gt;
+&lt;p&gt;HPC applications frequently work with large memory allocations.&lt;/p&gt;
+&lt;p&gt;Scientific simulations, computational fluid dynamics, molecular dynamics, numerical modelling and large scale data processing can involve substantial memory footprints.&lt;/p&gt;
+&lt;p&gt;In these environments, memory access efficiency can influence overall application performance.&lt;/p&gt;
+&lt;p&gt;There are several reasons why HugePages can be beneficial.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Reduced TLB pressure&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Larger pages allow the CPU to cover more memory with fewer TLB entries. This can reduce address translation overhead for workloads with suitable memory access patterns.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Reduced page table overhead&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Managing fewer pages can reduce the amount of memory required for page tables.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Improved performance consistency&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;For applications using preallocated HugePages, memory allocation can become more predictable because the required pages are reserved in advance.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Better suitability for large memory workloads&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;Applications that repeatedly access large contiguous memory regions may benefit from the increased TLB coverage provided by larger pages.&lt;/p&gt;
+&lt;p&gt;However, HugePages do not directly increase memory bandwidth or eliminate NUMA related performance problems. CPU placement, memory locality and application behaviour remain important.&lt;/p&gt;
+&lt;h2&gt;Configuring Static HugePages on RHEL&lt;/h2&gt;
+&lt;p&gt;Let&amp;#8217;s look at a practical example using Red Hat Enterprise Linux.&lt;/p&gt;
+&lt;p&gt;Before making any changes, check the existing memory configuration.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;grep -i huge /proc/meminfo&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This provides information about the system&amp;#8217;s HugePages configuration, including:&lt;/p&gt;
+&lt;ul&gt;&lt;li&gt;&lt;p&gt;HugePages_Total&lt;/p&gt;
+&lt;/li&gt;&lt;li&gt;&lt;p&gt;HugePages_Free&lt;/p&gt;
+&lt;/li&gt;&lt;li&gt;&lt;p&gt;HugePages_Rsvd&lt;/p&gt;
+&lt;/li&gt;&lt;li&gt;&lt;p&gt;HugePages_Surp&lt;/p&gt;
+&lt;/li&gt;&lt;li&gt;&lt;p&gt;Hugepagesize&lt;/p&gt;
+&lt;/li&gt;&lt;li&gt;&lt;p&gt;AnonHugePages&lt;/p&gt;
+&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;The following example reserves 512 HugePages of 2 MB each.&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;sysctl -w vm.nr_hugepages=512&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;The total reserved memory will be:&lt;/p&gt;
+&lt;p&gt;512 &amp;#215; 2 MB = 1024 MB&lt;/p&gt;
+&lt;p&gt;To make the configuration persistent across reboots, create a configuration file:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;vi /etc/sysctl.d/90-hugepages.conf&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Add:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;vm.nr_hugepages = 512&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Apply the configuration:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;sysctl --system&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Verify the result:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;grep -i huge /proc/meminfo&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Keep in mind that allocating HugePages requires suitable physical memory availability. Reservation can fail or result in fewer pages being allocated, particularly when memory is fragmented.&lt;/p&gt;
+&lt;p&gt;For this reason, administrators should verify the actual allocation rather than assuming the requested number was reserved successfully.&lt;/p&gt;
+&lt;p&gt;For workloads requiring 1 GB pages, additional kernel boot configuration may be necessary and hardware support must be verified first.&lt;/p&gt;
+&lt;h2&gt;Understanding NUMA and HugePages&lt;/h2&gt;
+&lt;p&gt;HugePages should not be considered independently of NUMA architecture.&lt;/p&gt;
+&lt;p&gt;In multi socket HPC systems, each CPU socket generally has access to its own local memory, while accessing memory attached to another socket introduces additional latency.&lt;/p&gt;
+&lt;p&gt;HugePages can be reserved across NUMA nodes, but their placement matters.&lt;/p&gt;
+&lt;p&gt;For example, a system may have two NUMA nodes, each with its own local memory.&lt;/p&gt;
+&lt;p&gt;If an application runs primarily on the first NUMA node but its HugePages are allocated on the second node, the application may experience remote memory access.&lt;/p&gt;
+&lt;p&gt;This can reduce the expected performance benefits.&lt;/p&gt;
+&lt;p&gt;Administrators can inspect HugePages allocation per NUMA node using:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;for node in /sys/devices/system/node/node*; do
+    echo &quot;$node&quot;
+    cat &quot;$node&quot;/hugepages/hugepages-2048kB/nr_hugepages
+    cat &quot;$node&quot;/hugepages/hugepages-2048kB/free_hugepages
+done&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;This provides visibility into how 2 MB HugePages are distributed across the NUMA nodes.&lt;/p&gt;
+&lt;p&gt;The goal is to align CPU placement, memory allocation and application execution wherever possible.&lt;/p&gt;
+&lt;p&gt;This is particularly important for multi socket HPC systems running memory intensive workloads.&lt;/p&gt;
+&lt;h2&gt;Monitoring and Troubleshooting HugePages&lt;/h2&gt;
+&lt;p&gt;Configuring HugePages is only one part of the process. Administrators also need to understand whether applications are actually using them.&lt;/p&gt;
+&lt;p&gt;Start by checking the system memory information:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;grep -i huge /proc/meminfo&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Check the HugePages configuration:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;sysctl vm.nr_hugepages&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Check the available page sizes:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;grep -i huge /proc/meminfo&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Some useful indicators include:&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;HugePages_Total:&lt;/strong&gt; The total number of reserved HugePages.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;HugePages_Free:&lt;/strong&gt; The number of currently unused HugePages.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;HugePages_Rsvd:&lt;/strong&gt; Pages committed to applications but not yet faulted into use.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;HugePages_Surp:&lt;/strong&gt; Pages allocated beyond the configured persistent reservation.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;AnonHugePages:&lt;/strong&gt; Memory currently backed by anonymous transparent huge pages.&lt;/p&gt;
+&lt;p&gt;If HugePages are reserved but applications cannot allocate them, investigate whether the requested page size is correct, whether sufficient pages are available and whether the application has the necessary memory configuration.&lt;/p&gt;
+&lt;p&gt;For THP, inspect the current settings:&lt;/p&gt;
+&lt;pre&gt;&lt;code&gt;&lt;code&gt;cat /sys/kernel/mm/transparent_hugepage/enabled&lt;/code&gt;&lt;/code&gt;&lt;/pre&gt;
+&lt;p&gt;Possible modes include:&lt;/p&gt;
+&lt;ul&gt;&lt;li&gt;&lt;p&gt;always&lt;/p&gt;
+&lt;/li&gt;&lt;li&gt;&lt;p&gt;madvise&lt;/p&gt;
+&lt;/li&gt;&lt;li&gt;&lt;p&gt;never&lt;/p&gt;
+&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;The available modes and defaults can vary by kernel version and distribution.&lt;/p&gt;
+&lt;p&gt;The &lt;code&gt;madvise&lt;/code&gt; mode allows applications to request THP behaviour through supported memory interfaces, rather than having the kernel attempt to use THP for all suitable regions.&lt;/p&gt;
+&lt;h2&gt;HugePages and Slurm Managed HPC Clusters&lt;/h2&gt;
+&lt;p&gt;In a shared HPC environment, HugePages introduce another resource management consideration.&lt;/p&gt;
+&lt;p&gt;Slurm controls CPU, memory and other resources allocated to jobs. However, reserving HugePages at the operating system level does not automatically mean Slurm understands or manages those reservations as a separate consumable resource.&lt;/p&gt;
+&lt;p&gt;Cluster administrators should therefore consider how HugePages are allocated between jobs.&lt;/p&gt;
+&lt;p&gt;For example, if several users submit memory intensive workloads to the same compute node, applications may compete for the available HugePages.&lt;/p&gt;
+&lt;p&gt;A production environment should establish clear allocation policies, including whether HugePages are reserved for particular workloads, dedicated nodes or specific application requirements.&lt;/p&gt;
+&lt;p&gt;Where necessary, administrators can integrate HugePages requirements into job submission policies and application launch procedures.&lt;/p&gt;
+&lt;p&gt;The objective is to avoid situations where an application requests large pages but the required resources are unavailable when the job starts.&lt;/p&gt;
+&lt;h2&gt;When Should HPC Administrators Use HugePages?&lt;/h2&gt;
+&lt;p&gt;HugePages should be introduced based on workload characteristics rather than enabled simply because a server has substantial RAM.&lt;/p&gt;
+&lt;p&gt;They are worth evaluating when:&lt;/p&gt;
+&lt;ul&gt;&lt;li&gt;&lt;p&gt;Applications repeatedly access large memory regions.&lt;/p&gt;
+&lt;/li&gt;&lt;li&gt;&lt;p&gt;TLB misses contribute to measurable performance overhead.&lt;/p&gt;
+&lt;/li&gt;&lt;li&gt;&lt;p&gt;Workloads benefit from predictable memory allocation.&lt;/p&gt;
+&lt;/li&gt;&lt;li&gt;&lt;p&gt;Applications explicitly support HugePages.&lt;/p&gt;
+&lt;/li&gt;&lt;li&gt;&lt;p&gt;Performance testing demonstrates improvements with larger pages.&lt;/p&gt;
+&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;On the other hand, applications with small or irregular memory allocations may see little benefit.&lt;/p&gt;
+&lt;p&gt;THP can also introduce memory compaction activity and latency variation, which may be undesirable for certain HPC workloads.&lt;/p&gt;
+&lt;p&gt;The best approach is to benchmark the application under controlled conditions, compare standard pages with HugePages, and evaluate both performance and memory utilisation.&lt;/p&gt;
+&lt;h2&gt;Final Thoughts&lt;/h2&gt;
+&lt;p&gt;Memory performance is not determined by capacity alone. How Linux manages memory pages, how the CPU translates addresses and where memory is physically located can all influence application performance.&lt;/p&gt;
+&lt;p&gt;HugePages provide an important mechanism for reducing memory translation overhead and supporting large memory workloads.&lt;/p&gt;
+&lt;p&gt;For HPC engineers, understanding the difference between static HugePages and Transparent HugePages is essential when designing, configuring and troubleshooting compute nodes.&lt;/p&gt;
+&lt;p&gt;More importantly, HugePages should be considered alongside NUMA placement, CPU affinity, application memory behaviour and scheduler resource management.&lt;/p&gt;
+&lt;p&gt;A well configured HPC system is not simply one with more memory. It is one where memory is managed efficiently and applications can access the resources they need with minimal unnecessary overhead.&lt;/p&gt;
+&lt;div&gt;&lt;hr /&gt;&lt;/div&gt;
+&lt;p&gt;&lt;strong&gt;HPC Pulse | Linux Internals for HPC Engineers&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;Making complex computing simple.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Next in the series:&lt;/strong&gt; Understanding Linux Memory Management and Resource Allocation in High Performance Computing Environments.&lt;/p&gt;
+</content>
+ </entry>
  
  <entry>
    <title>The Never-Endian Story- Reviving my Efika 5200B</title>
